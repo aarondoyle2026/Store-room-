@@ -25,3 +25,4 @@
 @media(max-width:1050px){.hero-art .hero-actor{width:314px;height:425px}.setup-actor{width:105px;height:142px}.setup-performance{gap:5px}.live-actor{width:132px;height:179px}.live-performance{gap:10px}}
 @media(max-width:740px){.hero-art .hero-actor{width:180px;height:244px;bottom:15px}.setup-actor{width:90px;height:122px}.setup-performance .qr-link{width:176px;height:176px}.setup-performance .qr-link img,.setup-performance .qr-link canvas{width:146px!important;height:146px!important}.live-actor{width:90px;height:122px}.live-performance{align-items:flex-start}.live-actor{margin-top:15px}}
 .hero-preview-link{display:inline-block;margin-top:12px;color:var(--yellow);font-size:11px;text-underline-offset:4px}
+.play-mode button{min-width:0;white-space:normal}.play-mode{max-width:510px}@media(max-width:740px){.play-mode button{font-size:10px;padding:10px 8px}.play-mode{max-width:none}}

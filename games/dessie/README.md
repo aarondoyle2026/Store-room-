@@ -2,6 +2,16 @@
 
 Open `/games/` for the shared menu. Every selection has its own game setup and room; players and teams do not carry between games. Saved preferences are retained. The existing game engines still handle scoring, turns, marking and judging.
 
+## Linked laptop locations
+
+Select **Linked laptops + cameras** at `/games/?mode=laptop`. Every location uses a laptop as a public display and can join a separate, explicit camera/microphone call. Players still use phones for buzzers and private controls. `/games/laptops.html` explains the setup.
+
+For Hit the Buzzer, the first laptop starts the authoritative studio. Other laptops open the invitation to the same four-letter show code and use a read-only public watcher; phones at every location join that studio. The watcher receives public questions, scores and speech sequence IDs, so Dessie's existing recordings play locally without capturing the host laptop's game sound through its microphone.
+
+For the other games, a phone creates a room and controls the game. Each laptop connects its existing read-only TV companion to that same five-letter room. Laptop invitations and phone invitations have separate links. The camera call can be left without leaving the game.
+
+`camera.js` is shared by the laptop location panels and the six original optional game calls. Media starts only on an explicit join action and browser permission. The module stops tracks, peer connections and signaling on leave, including cancelled permission requests. The existing public configuration supplies STUN and any configured relay service; this change does not provision a TURN service. Tests with synthetic media verify browser behavior; restrictive real-world network combinations may still require configured TURN servers.
+
 ## Playing on a TV
 
 The Android/Google TV app opens `/games/?app=1` and uses the remote's arrows, OK and Back. Browser users can select **Dessie on TV** in the menu.
@@ -32,7 +42,7 @@ Animation pauses off screen and on hidden pages, cleans up when a stage is remov
 ## Checks
 
 ```sh
-node --test quizshow/voice/*.test.js games/dessie/*.test.js quizshow/dessie2d.test.js
+node --test quizshow/voice/*.test.js games/dessie/*.test.js quizshow/*.test.js
 ```
 
 The tests cover private-data projection, phase hooks, fresh room entry, voice cancellation/fallback, room subscription cleanup and version ordering, routes and remote navigation.

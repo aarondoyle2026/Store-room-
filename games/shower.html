@@ -140,6 +140,7 @@ mark{background:var(--x-gold);color:#0b0f17}
 .status span{background:var(--x-s1)}.status span.czar{background:var(--x-gold)}.status span.done{background:#4f9a77;color:#fff}
 .dots i.on{background:var(--x-gold)}
 </style>
+<link rel="stylesheet" href="dessie/camera.css?v=dessie-cameras-1">
 </head>
 <body>
 <script src="dessie/shower.js"></script>
@@ -150,6 +151,7 @@ mark{background:var(--x-gold);color:#0b0f17}
 
 <script>window.HB_ONLINE=window.HB_ONLINE||null;</script>
 <script src="online-config.js"></script>
+<script src="dessie/camera.js?v=dessie-cameras-1"></script>
 <script>
 /* ===== Games Press online layer: rooms (Supabase) + live video (WebRTC) ===== */
 (function(){
@@ -288,7 +290,7 @@ Room.prototype.update=function(mut){
   this.queue=this.queue.then(()=>run(0)).catch(e=>{console.error(e);toast("Connection problem. Trying again…");setTimeout(()=>this.refresh(),1500)});
   return this.queue;
 };
-Room.prototype.leave=function(){if(this.chan&&SB)SB.removeChannel(this.chan);this.chan=null;lsSet("room_"+this.game,null);this.code=null;this.state=null;this.ver=0;if(Video.on)Video.stop()};
+Room.prototype.leave=function(){if(this.chan&&SB)SB.removeChannel(this.chan);this.chan=null;lsSet("room_"+this.game,null);this.code=null;this.state=null;this.ver=0;Video.stop()};
 Room.prototype.me=function(){return this.state&&this.state.players?this.state.players.find(p=>p.id===myId):null};
 Room.prototype.isHost=function(){return !!(this.state&&this.state.host===myId)};
 Room.prototype.saved=function(){return lsGet("room_"+this.game,null)};
@@ -339,129 +341,12 @@ function playersHTML(room,o){
 }
 function setHash(code){try{history.replaceState(null,"",code?"#"+code:location.pathname+location.search)}catch(e){}}
 
-/* ---------- live video ---------- */
-const Video={on:false,local:null,peers:{},chan:null,code:null,name:"",ice:null,el:null,mic:true,cam:true,_q:{}};
-async function iceServers(){
-  const list=[{urls:["stun:stun.l.google.com:19302","stun:stun1.l.google.com:19302"]}];
-  if(CFG&&CFG.relayUrl){try{const r=await fetch(CFG.relayUrl);const j=await r.json();if(Array.isArray(j))list.push(...j)}catch(e){}}
-  if(CFG&&Array.isArray(CFG.iceServers))list.push(...CFG.iceServers);
-  return list;
-}
-Video.start=async function(code,name){
-  if(this.on)return; injectCSS(); await sb();
-  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)throw new Error("This browser can't do video calls. Try Chrome or Safari.");
-  const AUD={echoCancellation:true,noiseSuppression:true,autoGainControl:true}; let camOk=true;
-  try{this.local=await navigator.mediaDevices.getUserMedia({video:{width:{ideal:640},height:{ideal:480},facingMode:"user"},audio:AUD})}
-  catch(e){ if(e&&e.name==="NotAllowedError")throw new Error("Camera and microphone are blocked. Allow them for this site in your browser settings, then try again.");
-    try{this.local=await navigator.mediaDevices.getUserMedia({audio:AUD});camOk=false;toast("No camera found. You're on voice only.")}catch(e2){throw new Error("Couldn't start your microphone.")} }
-  this.ice=await iceServers(); this.code=code; this.name=name; this.on=true; this.mic=true; this.cam=camOk;
-  this._ui(); this._split(true); this._tile(myId,name,this.local,true); if(!camOk){const t=this.el.querySelector(`[data-id="${myId}"]`);if(t)t.classList.add("off");const cb=this.el.querySelector('[data-a="cam"]');if(cb){cb.classList.add("off");cb.disabled=true}}
-  this._levels();
-  this.chan=SB.channel("vid_"+code,{config:{broadcast:{self:false}}});
-  this.chan.on("broadcast",{event:"sig"},m=>this._sig(m.payload)).subscribe(st=>{if(st==="SUBSCRIBED")this._send({t:"hello",from:myId,name:this.name})});
-  this._iv=setInterval(()=>this._checkAll(),8000);
-  document.body.classList.add("has-video"); Video._fire();
-};
-Video.stop=function(){
-  if(!this.on)return; this._send({t:"bye",from:myId});
-  Object.keys(this.peers).forEach(id=>this._drop(id));
-  if(this.local)this.local.getTracks().forEach(t=>t.stop());
-  if(this.chan&&SB)SB.removeChannel(this.chan); clearInterval(this._iv);
-  this.chan=null;this.local=null;this.on=false; if(this.el)this.el.remove(); this.el=null; this._split(false); clearInterval(this._lv); try{this._ac&&this._ac.close()}catch(e){} this._ac=null;
-  document.body.classList.remove("has-video","vmin"); Video._fire();
-};
-Video.toggle=async function(code,name){ if(this.on)return this.stop(); try{await this.start(code,name)}catch(e){toast(e.message||String(e))} };
-Video._listeners=[]; Video.onChange=fn=>Video._listeners.push(fn); Video._fire=()=>Video._listeners.forEach(f=>{try{f(Video.on)}catch(e){}});
-Video._send=function(p){if(!this.chan)return;try{const r=this.chan.send({type:"broadcast",event:"sig",payload:p});if(r&&r.catch)r.catch(()=>{})}catch(e){}};
-Video._peer=function(id,name){
-  let P=this.peers[id]; if(P){if(name)P.name=name;return P}
-  const pc=new RTCPeerConnection({iceServers:this.ice});
-  P=this.peers[id]={pc,name:name||"Friend",q:[],stream:null,making:false};
-  this.local.getTracks().forEach(t=>pc.addTrack(t,this.local));
-  pc.onicecandidate=e=>{if(e.candidate)this._send({t:"ice",from:myId,to:id,c:e.candidate.toJSON?e.candidate.toJSON():e.candidate})};
-  pc.ontrack=e=>{P.stream=e.streams[0]||new MediaStream([e.track]);this._tile(id,P.name,P.stream,false)};
-  pc.onconnectionstatechange=()=>{const s=pc.connectionState;this._status(id,s==="connected"?"":s==="failed"?"Reconnecting…":s==="disconnected"?"Reconnecting…":"Connecting…");
-    if(s==="failed")this._restart(id); if(s==="disconnected")setTimeout(()=>{if(pc.connectionState==="disconnected")this._restart(id)},4000)};
-  this._tile(id,P.name,null,false); this._status(id,"Connecting…");
-  return P;
-};
-Video._offer=async function(id,restart){
-  const P=this.peers[id]; if(!P||P.making)return; P.making=true;
-  try{const o=await P.pc.createOffer({iceRestart:!!restart});await P.pc.setLocalDescription(o);this._send({t:"offer",from:myId,to:id,name:this.name,sdp:P.pc.localDescription})}catch(e){}
-  P.making=false;
-};
-Video._restart=function(id){ if(myId<id)this._offer(id,true); else this._send({t:"restart",from:myId,to:id}) };
-Video._reconnectAll=function(){this._send({t:"hello",from:myId,name:this.name});Object.keys(this.peers).forEach(id=>this._restart(id))};
-Video._checkAll=function(){Object.keys(this.peers).forEach(id=>{const s=this.peers[id].pc.connectionState;if(s==="failed"||s==="disconnected")this._restart(id)})};
-Video._sig=async function(p){
-  if(!p||p.from===myId||(p.to&&p.to!==myId)||!this.on)return; const from=p.from;
-  try{
-    if(p.t==="hello"){const had=!!this.peers[from];this._send({t:"here",from:myId,to:from,name:this.name});if(had){this._drop(from)}this._peer(from,p.name);if(myId<from)this._offer(from);return}
-    if(p.t==="here"){this._peer(from,p.name);if(myId<from)this._offer(from);return}
-    if(p.t==="bye"){this._drop(from);return}
-    if(p.t==="restart"){if(this.peers[from])this._offer(from,true);return}
-    const P=this._peer(from,p.name),pc=P.pc;
-    if(p.t==="offer"){await pc.setRemoteDescription(p.sdp);const a=await pc.createAnswer();await pc.setLocalDescription(a);this._send({t:"answer",from:myId,to:from,sdp:pc.localDescription});this._flush(from)}
-    else if(p.t==="answer"){if(pc.signalingState==="have-local-offer"){await pc.setRemoteDescription(p.sdp);this._flush(from)}}
-    else if(p.t==="ice"){if(pc.remoteDescription&&pc.remoteDescription.type)await pc.addIceCandidate(p.c).catch(()=>{});else P.q.push(p.c)}
-  }catch(e){console.warn("video signal",e)}
-};
-Video._flush=function(id){const P=this.peers[id];if(!P)return;const q=P.q.splice(0);q.forEach(c=>P.pc.addIceCandidate(c).catch(()=>{}))};
-Video._drop=function(id){const P=this.peers[id];if(P){try{P.pc.close()}catch(e){}delete this.peers[id]}const t=this.el&&this.el.querySelector(`[data-id="${id}"]`);if(t)t.remove();this._count()};
-Video._ui=function(){
-  const el=document.createElement("div");el.className="vbar";el.setAttribute("role","region");el.setAttribute("aria-label","Video call");
-  el.innerHTML=`<div class="vtiles"></div><div class="vctl"><button data-a="mic" title="Mute or unmute" aria-label="Microphone">🎤</button><button data-a="cam" title="Camera on or off" aria-label="Camera">📷</button><button data-a="min" title="Hide faces" aria-label="Hide or show faces">▾</button><button data-a="leave" class="red" title="Leave video" aria-label="Leave video">✕</button></div>`;
-  el.querySelector(".vctl").onclick=e=>{const b=e.target.closest("button");if(!b)return;const a=b.dataset.a;
-    if(a==="mic"){this.mic=!this.mic;this.local.getAudioTracks().forEach(t=>t.enabled=this.mic);b.classList.toggle("off",!this.mic);b.textContent=this.mic?"🎤":"🔇"}
-    if(a==="cam"){this.cam=!this.cam;this.local.getVideoTracks().forEach(t=>t.enabled=this.cam);b.classList.toggle("off",!this.cam);const me=el.querySelector(`[data-id="${myId}"]`);if(me)me.classList.toggle("off",!this.cam)}
-    if(a==="min"){const m=document.body.classList.toggle("vmin");b.textContent=m?"▴":"▾";b.title=m?"Show faces":"Hide faces"}
-    if(a==="leave")this.stop()};
-  document.body.appendChild(el); this.el=el;
-};
-Video._tile=function(id,name,stream,me){
-  if(!this.el)return; let t=this.el.querySelector(`[data-id="${id}"]`);
-  if(!t){t=document.createElement("div");t.className="vt"+(me?" me":"");t.dataset.id=id;t.dataset.initial=(name||"?").trim().charAt(0).toUpperCase();
-    t.innerHTML=`<video autoplay playsinline ${me?"muted":""}></video><span class="nm"></span><span class="st" hidden></span>`;
-    const box=this.el.querySelector(".vtiles"); if(me)box.prepend(t); else box.appendChild(t)}
-  t.querySelector(".nm").textContent=me?name+" (you)":name;
-  if(stream){const v=t.querySelector("video");if(v.srcObject!==stream){v.srcObject=stream;this._play(v)}
-    if(!me){const chk=()=>t.classList.toggle("off",!stream.getVideoTracks().some(x=>x.readyState==="live"&&!x.muted));chk();stream.onaddtrack=chk;stream.getVideoTracks().forEach(x=>{x.onmute=chk;x.onunmute=chk})}
-    if(!me)this._watch(id,stream)}
-  this._count();
-};
-/* phones block sound until a tap: offer a button that starts everyone's audio */
-Video._play=function(v){const p=v.play();if(p&&p.catch)p.catch(()=>this._needTap())};
-Video._needTap=function(){ if(!this.el||this.el.querySelector(".vsound"))return;
-  const b=document.createElement("button");b.className="vsound";b.textContent="🔊 Tap to hear everyone";
-  b.onclick=()=>{this.el.querySelectorAll("video").forEach(v=>{const p=v.play();if(p&&p.catch)p.catch(()=>{})});try{this._ac&&this._ac.resume()}catch(e){}b.remove()};
-  this.el.insertBefore(b,this.el.querySelector(".vctl")) };
-/* green ring round whoever is talking */
-Video._levels=function(){ try{this._ac=new (window.AudioContext||window.webkitAudioContext)()}catch(e){return} this._an={};
-  this._watch(myId,this.local);
-  this._lv=setInterval(()=>{Object.entries(this._an).forEach(([id,a])=>{a.n.getByteFrequencyData(a.buf);let sum=0;for(let i=0;i<a.buf.length;i++)sum+=a.buf[i];
-    const t=this.el&&this.el.querySelector(`[data-id="${id}"]`);if(t)t.classList.toggle("talk",sum/a.buf.length>18&&(id!==myId||this.mic))})},200) };
-Video._watch=function(id,stream){ if(!this._ac||!stream||!stream.getAudioTracks().length)return; try{const src=this._ac.createMediaStreamSource(stream),n=this._ac.createAnalyser();n.fftSize=256;src.connect(n);this._an[id]={n,buf:new Uint8Array(n.frequencyBinCount)}}catch(e){} };
-/* move the game into its own half of the screen */
-Video._split=function(on){
-  const b=document.body, skip=n=>n.nodeType!==1||/^(SCRIPT|STYLE|LINK|META|TITLE)$/.test(n.tagName)||n===this.el||n.id==="po-stage"||n.classList.contains("po-net");
-  if(on){ if(this.stage)return; const outer=document.createElement("div");outer.id="po-stage";const inner=document.createElement("div");inner.id="po-scroll";outer.appendChild(inner);
-    const y=scrollY; [...b.childNodes].forEach(n=>{if(!skip(n)||n.nodeType===3)inner.appendChild(n)}); b.prepend(outer); this.stage=outer; inner.scrollTop=y;
-    this._mo=new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(n=>{if(!skip(n))inner.appendChild(n)})));this._mo.observe(b,{childList:true});
-    const st=window.scrollTo; window.scrollTo=function(x,yy){if(Video.stage){const i=Video.stage.firstChild;if(typeof x==="object")i.scrollTo(x);else i.scrollTo(x||0,yy||0)}else st.apply(window,arguments)};
-  } else { if(!this.stage)return; this._mo&&this._mo.disconnect(); const inner=this.stage.firstChild; [...inner.childNodes].forEach(n=>b.insertBefore(n,this.stage)); this.stage.remove(); this.stage=null }
-};
-Video._status=function(id,txt){const t=this.el&&this.el.querySelector(`[data-id="${id}"] .st`);if(t){t.textContent=txt;t.hidden=!txt}};
-Video._count=function(){ if(!this.el)return; const box=this.el.querySelector(".vtiles"), n=box.querySelectorAll(".vt:not(.me)").length, port=matchMedia("(orientation:portrait)").matches;
-  const c=n<=1?1:port?(n<=4?2:3):(n<=2?1:n<=6?2:3), spare=c*Math.ceil(n/c)>n;
-  box.classList.toggle("pip",n>0&&!spare); box.style.setProperty("--vc",c);
-  const me=box.querySelector(".vt.me"); if(me){if(spare)box.appendChild(me);else box.prepend(me)} };
-addEventListener("resize",()=>Video.on&&Video._count());
-function videoButtonHTML(){return ready()?`<button class="po-vbtn${Video.on?" on":""}" id="po-video">${Video.on?"🎥 Leave video":"🎥 Join video"}</button>`:""}
-function wireVideoButton(room,getName){
-  const b=document.getElementById("po-video");if(!b)return;
-  b.onclick=async()=>{b.disabled=true;await Video.toggle(room.code,getName());b.disabled=false;b.classList.toggle("on",Video.on);b.textContent=Video.on?"🎥 Leave video":"🎥 Join video"};
-}
-Video.onChange(()=>{const b=document.getElementById("po-video");if(b){b.classList.toggle("on",Video.on);b.textContent=Video.on?"🎥 Leave video":"🎥 Join video"}});
+/* ---------- shared live video ---------- */
+const Video=window.DessieCamera?window.DessieCamera.create({
+  getClient:async()=>{await sb();return SB},config:CFG,myId,toast,channelPrefix:"vid_"
+}):{on:false,pending:false,stop(){},_reconnectAll(){},_checkAll(){},videoButtonHTML(){return ""},wireVideoButton(){}};
+function videoButtonHTML(){return Video.videoButtonHTML()}
+function wireVideoButton(room,getName){return Video.wireVideoButton(room,getName)}
 
 window.Online={ready,myId,Room,toast,esc,joinPanelHTML,wireJoinPanel,shareHTML,wireShare,playersHTML,setHash,Video,videoButtonHTML,wireVideoButton,injectCSS,lsGet,lsSet};
 injectCSS();

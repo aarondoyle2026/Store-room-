@@ -19,10 +19,10 @@ function node(tag = "DIV") {
     fire(type, event = {}) { for (const fn of handlers[type] || []) fn({ target: this, ...event }); }
   };
 }
-function harness({ search = "", clips = true, rejectAudio = false, externalActors = 0, deferEngine = false } = {}) {
+function harness({ search = "", clips = true, rejectAudio = false, externalActors = 0, deferEngine = false, customManifest = null, missingClip = "", deferClips = false } = {}) {
   const doc = node(), win = node(), played = [], spoken = [], timers = new Map(), storage = {};
   let serial = 0, panel, cancelled = 0;
-  const actorCalls = [], actors = [], externals = Array.from({ length: externalActors }, () => node()), scripts = [];
+  const actorCalls = [], actors = [], externals = Array.from({ length: externalActors }, () => node()), scripts = [], clipFetches = [];
   const firstText = allLines.thirty.intro;
   doc.currentScript = { src: "https://example.test/games/dessie/host.js", getAttribute: name => name === "data-dessie-game" ? "thirty" : null };
   doc.readyState = "loading"; doc.head = node(); doc.body = node();
@@ -38,8 +38,8 @@ function harness({ search = "", clips = true, rejectAudio = false, externalActor
       box.dessieActor = actor; actors.push(actor); return true;
     } };
   }
-  const manifest = { clips: {}, durations: {} };
-  if (clips) for (const [i, text] of Object.values(allLines.thirty).entries()) {
+  const manifest = customManifest || { clips: {}, durations: {} };
+  if (clips && !customManifest) for (const [i, text] of Object.values(allLines.thirty).entries()) {
     const file = (i + 1).toString(16).padStart(16, "0") + ".mp3";
     manifest.clips[text] = file; manifest.durations[file] = 12;
   }
@@ -53,7 +53,15 @@ function harness({ search = "", clips = true, rejectAudio = false, externalActor
     localStorage: { getItem: key => storage[key], setItem: (key, value) => { storage[key] = value; } },
     URL, URLSearchParams, Audio, Date, Promise,
     setTimeout: (fn, delay) => { timers.set(++serial, { fn, delay }); return serial; }, clearTimeout: id => timers.delete(id),
-    fetch: async url => ({ ok: true, json: async () => url.endsWith("lines.json") ? allLines : manifest }),
+    fetch: async url => {
+      if (url.endsWith(".mp3")) {
+        const reply = { ok: !url.endsWith(missingClip || "__none__"), arrayBuffer: async () => Uint8Array.from([1, 2, 3]).buffer };
+        const item = { url, reply }; clipFetches.push(item);
+        if (deferClips) return new Promise(resolve => { item.resolve = () => resolve(reply); });
+        return reply;
+      }
+      return { ok: true, json: async () => url.endsWith("lines.json") ? allLines : manifest };
+    },
     SpeechSynthesisUtterance: function (text) { this.text = text; }
   };
   Object.assign(win, {
@@ -64,7 +72,7 @@ function harness({ search = "", clips = true, rejectAudio = false, externalActor
   if (!deferEngine) installEngine();
   vm.createContext(context); vm.runInContext(source, context);
   return {
-    api: win.DessieHost, doc, win, played, spoken, storage, timers, firstText, actors, actorCalls, externals,
+    api: win.DessieHost, doc, win, played, spoken, storage, timers, firstText, actors, actorCalls, externals, clipFetches,
     loadEngine() { installEngine(); scripts.find(el => el.src && el.src.includes("dessie2d.js")).onload(); },
     get panel() { return panel; }, get caption() { return panel.children[".dh-caption"]; },
     get voice() { return panel.children[".dh-voice"]; }, get cancelled() { return cancelled; },
@@ -216,4 +224,122 @@ test("returning through the browser cache remounts idle figures without replayin
   assert.equal(h.actors.length, before + 2);
   assert.equal(h.played.length, count);
   assert.equal(h.actors.slice(before).some(actor => actor.calls.some(call => call.method === "setCue" && call.value === "winner")), false);
+});
+
+const realManifest = JSON.parse(fs.readFileSync(path.join(__dirname, "../../quizshow/voice/manifest.json"), "utf8"));
+const catalog = require("../../quizshow/voice/catalog").load({ env: {} });
+function display(template) {
+  const names = { n: "Áine O'Brien", v: "C.J. (Junior)", s: "1,250", c: "Science & Nature" };
+  return template.replace(/\{([nvsc])\}/g, (_, key) => names[key]);
+}
+async function settle() { for (let i = 0; i < 20; i++) await Promise.resolve(); }
+function tick(h, delay) {
+  const found = [...h.timers.entries()].find(([, timer]) => timer.delay === delay);
+  assert.ok(found, "Expected a " + delay + "ms timer");
+  h.timers.delete(found[0]); found[1].fn();
+}
+
+test("all 181 catalog captions, including player names, use their exact Ed recording", async () => {
+  const h = harness({ customManifest: realManifest }); await h.ready(); h.unlock();
+  assert.equal(catalog.items.length, 181);
+  for (const [index, item] of catalog.items.entries()) {
+    const text = display(item.t);
+    h.api.say(text, { key: "catalog:" + index });
+    assert.equal(h.caption.textContent, text);
+    assert.equal(h.played.at(-1).src, "https://example.test/quizshow/voice/" + item.file, item.t);
+    h.played.at(-1).onended();
+  }
+  assert.equal(h.played.length, 181);
+  assert.equal(h.spoken.length, 0);
+});
+
+test("joined named captions preflight every clip, preserve names and play the recordings in order", async () => {
+  const first = catalog.items.find(item => item.group === "joined");
+  const second = catalog.items.find(item => item.group === "ready");
+  const text = display(first.t) + " " + display(second.t);
+  const h = harness({ customManifest: realManifest, externalActors: 1 }); await h.ready(); h.unlock();
+  h.api.say(text, { key: "joined" });
+  assert.equal(h.played.length, 0, "Wait until the complete sequence is available");
+  await settle();
+  assert.deepEqual(h.clipFetches.map(item => item.url.split("/").at(-1)), [first.file, second.file]);
+  assert.equal(h.played.length, 1);
+  assert.ok(h.played[0].src.endsWith(first.file));
+  const lateError = h.played[0].onerror, latePlaying = h.played[0].onplaying;
+  h.played[0].onplaying(); h.played[0].onended();
+  assert.equal(h.actors[0].calls.at(-1).value, false, "The mouth closes between recordings");
+  tick(h, 180);
+  assert.equal(h.played.length, 2);
+  assert.ok(h.played[1].src.endsWith(second.file));
+  lateError(); latePlaying();
+  assert.equal(h.spoken.length, 0, "An old clip cannot fail or animate over the next clip");
+  h.played[1].onended();
+  assert.equal(h.caption.textContent, text);
+  assert.equal(h.spoken.length, 0);
+});
+
+test("a missing joined clip falls back once to the complete caption before playing either file", async () => {
+  const first = catalog.items.find(item => item.group === "outro");
+  const second = catalog.items.find(item => item.group === "again");
+  const text = display(first.t) + " " + display(second.t);
+  const h = harness({ customManifest: realManifest, missingClip: second.file }); await h.ready(); h.unlock();
+  h.api.say(text, { key: "missing" }); await settle();
+  assert.equal(h.played.length, 0);
+  assert.equal(h.spoken.length, 1);
+  assert.equal(h.spoken[0].text, text);
+  await settle(); assert.equal(h.spoken.length, 1);
+});
+
+test("an unmatched suffix and an unsafe manifest filename use full device speech without fetching arbitrary URLs", async () => {
+  const known = catalog.items.find(item => item.group === "open");
+  const h = harness({ customManifest: realManifest }); await h.ready(); h.unlock();
+  const full = known.t + " Please check the spare laptop before continuing.";
+  h.api.say(full, { key: "suffix" });
+  assert.equal(h.played.length, 0); assert.equal(h.spoken[0].text, full);
+  const unsafe = harness({ customManifest: { clips: { "Hello.": "../../private.txt" }, durations: {} } });
+  await unsafe.ready(); unsafe.unlock(); unsafe.api.say("Hello.", { key: "unsafe" });
+  assert.equal(unsafe.played.length, 0); assert.equal(unsafe.clipFetches.length, 0); assert.equal(unsafe.spoken[0].text, "Hello.");
+});
+
+test("late joined preload results and a cancelled gap cannot restart narration during timed play", async () => {
+  const first = catalog.items.find(item => item.group === "open");
+  const second = catalog.items.find(item => item.group === "lobby");
+  const text = first.t + " " + second.t;
+  const pending = harness({ customManifest: realManifest, deferClips: true }); await pending.ready(); pending.unlock();
+  pending.api.say(text, { key: "old" });
+  assert.equal(pending.clipFetches.length, 2);
+  pending.api.event({ type: "turn", key: "active", timed: true });
+  pending.clipFetches.forEach(item => item.resolve()); await settle();
+  assert.equal(pending.played.length, 0); assert.equal(pending.spoken.length, 0); assert.equal(pending.timers.size, 0);
+
+  const gap = harness({ customManifest: realManifest }); await gap.ready(); gap.unlock();
+  gap.api.say(text, { key: "gap" }); await settle();
+  const oldPlaying = gap.played[0].onplaying;
+  gap.played[0].onended();
+  const next = [...gap.timers.values()].find(timer => timer.delay === 180).fn;
+  gap.api.event({ type: "turn", key: "active", timed: true });
+  next(); oldPlaying();
+  assert.equal(gap.played.length, 1); assert.equal(gap.timers.size, 0);
+  assert.equal(gap.actorCalls.some(call => call.method === "setTalking" && call.value === true), false);
+});
+
+test('old laptop commentary keeps its caption without speaking after voice is enabled', async () => {
+  const h = harness(); await h.ready();
+  h.api.say(h.firstText, { key: 'old-caption', silent: true, expiresAt: Date.now() - 1 });
+  h.unlock(); assert.equal(h.played.length, 0); assert.equal(h.caption.textContent, h.firstText);
+  h.voice.fire('click'); h.voice.fire('click'); assert.equal(h.played.length, 0);
+});
+test('a laptop speech cue that expires before the user unlocks sound is discarded', async () => {
+  const h = harness(); await h.ready();
+  h.api.say(h.firstText, { key: 'expired-queue', expiresAt: Date.now() + 10 });
+  await new Promise(resolve => setTimeout(resolve, 30));
+  h.unlock(); assert.equal(h.played.length, 0); assert.equal(h.caption.textContent, h.firstText);
+});
+
+test('public laptop commentary can cue its reaction while expired captions do not replay a gesture', async () => {
+  const h = harness(); await h.ready();
+  h.api.say(h.firstText, { key: 'public-win', type: 'winner' });
+  assert.ok(h.actorCalls.some(call => call.method === 'setCue' && call.value === 'winner'));
+  const count = h.actorCalls.filter(call => call.method === 'setCue').length;
+  h.api.say(h.firstText, { key: 'old-win', type: 'winner', silent: true, expiresAt: Date.now() - 1 });
+  assert.equal(h.actorCalls.filter(call => call.method === 'setCue').length, count);
 });

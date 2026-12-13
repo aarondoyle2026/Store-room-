@@ -17,6 +17,7 @@
   function get(slug) { return Object.prototype.hasOwnProperty.call(games, slug) ? games[slug] : null; }
   function route(slug, mode, app) {
     var game = get(slug); if (!game) { return null; }
+    if (mode === "laptop") { return slug === "buzzer" ? "../quizshow/laptop.html" : "laptop.html?game=" + slug; }
     if (slug === "buzzer") { return game.path + (app ? "?app=1" : ""); }
     if (mode === "tv") { return "tv.html?game=" + slug + (app ? "&app=1" : ""); }
     return game.path + "?dessie=1&fresh=1";

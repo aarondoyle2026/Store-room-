@@ -1,0 +1,15 @@
+/* Shared call controls, including self-contained location panels. */
+.vbar{box-sizing:border-box;font-family:"Manrope",system-ui,sans-serif;color:#eef1f7;background:#0d1020;display:flex;flex-direction:column;gap:8px;padding:8px;isolation:isolate}
+.vbar .vtiles{position:relative;display:grid;grid-template-columns:repeat(var(--vc,1),minmax(0,1fr));grid-auto-rows:minmax(0,1fr);flex:1;min-height:0;gap:7px}
+.vbar .vt{position:relative;min-width:0;min-height:0;overflow:hidden;border-radius:12px;background:#1a2032}
+.vbar .vt video{display:block;width:100%;height:100%;object-fit:cover}.vbar .vt.me video{transform:scaleX(-1)}
+.vbar .vt .nm{position:absolute;left:8px;bottom:7px;right:8px;color:#fff;font-size:12px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-shadow:0 1px 5px #000}
+.vbar .vt .st{position:absolute;inset:0;display:grid;place-items:center;z-index:2;padding:12px;background:#121827d9;font-size:12px;text-align:center;line-height:1.6}.vbar .vt .st[hidden]{display:none}
+.vbar .vt.off video{visibility:hidden}.vbar .vt.off:after{content:attr(data-initial);position:absolute;inset:0;display:grid;place-items:center;font-size:40px;font-weight:800;color:#ffc442}
+.vbar .vt.talk{box-shadow:0 0 0 3px #8ad9c0}.vbar .vtiles.pip .vt.me{position:absolute;right:9px;bottom:9px;width:25%;max-width:145px;aspect-ratio:3/4;z-index:3;box-shadow:0 0 0 2px #ffffff66,0 5px 20px #0008}
+.vbar .vctl{display:flex;gap:5px;flex:none;flex-wrap:wrap}.vbar .vctl button{font:600 11px/1.3 system-ui,sans-serif;flex:1;min-width:63px;min-height:38px;border:1px solid #ffffff24;border-radius:9px;padding:8px 7px;background:#ffffff0b;color:inherit;cursor:pointer}
+.vbar .vctl button.off{background:#5b3e22}.vbar .vctl button.red{background:#67313a}.vbar .vctl button:disabled{opacity:.5;cursor:default}.vbar button:focus-visible{outline:3px solid #ffc442;outline-offset:3px}
+.vbar .vsound{border:0;border-radius:9px;padding:11px;background:#ffc442;color:#211733;font:700 12px system-ui,sans-serif;cursor:pointer}
+.vbar.dc-inline{position:relative;inset:auto;width:100%;height:100%;min-height:250px;z-index:auto;box-shadow:none;border-radius:14px;padding:10px}
+.vbar.dc-inline .vtiles{min-height:190px}.vbar.dc-inline.dc-minimized{height:auto;min-height:0}.vbar.dc-minimized .vtiles{display:none}
+@media(max-width:650px){.vbar.dc-inline{min-height:230px}.vbar.dc-inline .vtiles{min-height:170px}.vbar .vctl button{font-size:10px;padding:7px 5px}}
