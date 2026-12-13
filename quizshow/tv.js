@@ -300,6 +300,10 @@
   function say(text, m) {
     if (!text) { return; }
     S.msg = text; mood(m);
+    S.speechSeq = (S.speechSeq || 0) + 1;
+    S.speech = { key: String(Date.now()) + "_" + S.speechSeq, at: Date.now(), text: String(text).slice(0, 2000), mood: String(m || "").slice(0, 20) };
+    // Joined laptop locations receive the same public line immediately, once per utterance.
+    if (typeof bcast === "function" && net) { bcast(); }
     var b = $("bubble"), t = $("btext"), i = 0; b.classList.remove("hide"); clearInterval(typeI); t.textContent = "";
     typeI = setInterval(function () { i += 2; t.textContent = text.slice(0, i); if (i >= text.length) { clearInterval(typeI); } }, 28);
     talking(false); clearTimeout(talkT);
@@ -349,12 +353,19 @@
     var pk = null; if (S.pickOpts) { pk = []; for (i = 0; i < S.pickOpts.length; i++) { var d = deck(S.pickOpts[i]); pk.push({ id: d.id, name: d.name, c: d.c }); } }
     return {
       code: S.code, ph: S.ph, len: S.len, cap: cap(), ri: S.ri, rt: r, rname: r ? RNAME[r] : "", qn: S.qn, qcount: S.qcount, players: ps,
-      q: q && (S.ph === "q" || S.ph === "rev") ? { seq: q.seq, text: q.text, opts: q.opts, cat: q.cat, dur: q.dur, elig: q.elig || null } : null,
+      q: q && (S.ph === "q" || S.ph === "rev") ? { seq: q.seq, text: q.text, opts: q.opts, cat: q.cat, dur: q.dur, startedAt: q.t0, elig: q.elig || null } : null,
       right: S.ph === "rev" && q ? q.right : null, picker: S.picker || null, pickOpts: pk, picked: S.picked, thief: S.ph === "steal" ? S.thief : null,
-      bomb: S.bomb ? { holder: S.bomb.holder } : null, msg: S.msg || "", order: S.order || null
+      bomb: S.bomb ? { holder: S.bomb.holder } : null, msg: S.msg || "", order: S.order || null,
+      speech: S.speech ? { key: S.speech.key, at: S.speech.at, text: S.speech.text, mood: S.speech.mood } : null,
+      sentAt: Date.now()
     };
   }
-  function bcast() { if (net) { net.send({ k: "st", s: pub() }); } }
+  function bcast() {
+    if (net) { net.send({ k: "st", s: pub() }); }
+    if (/[?&]laptop=1/.test(location.search) && window.parent !== window) {
+      try { window.parent.postMessage({ type: "dessie:buzzer:studio", code: S.code, phase: S.ph }, location.origin); } catch (e) {}
+    }
+  }
   function sync() { save(); bcast(); render(); }
 
   /* ---------- room ---------- */

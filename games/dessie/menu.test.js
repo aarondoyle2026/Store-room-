@@ -40,7 +40,7 @@ function fixture(search) {
     const attrs = game ? { "data-game": game } : {};
     return { attrs, href: "tv.html?game=thirty", textContent: "", setAttribute(key, value) { attrs[key] = value; }, getAttribute(key) { return attrs[key]; } };
   }
-  const elements = { "mode-device": element(), "mode-tv": element(), "mode-hint": element(), "tv-help-link": element() };
+  const elements = { "mode-device": element(), "mode-laptop": element(), "mode-tv": element(), "mode-hint": element(), "tv-help-link": element() };
   const links = Object.keys(games.games).map(element);
   const calls = [];
   const context = {
@@ -73,4 +73,18 @@ test("browser menu defaults to device play without inheriting a native app flag"
   assert.equal(f.elements["mode-device"].attrs["aria-pressed"], "true");
   f.elements["mode-tv"].onclick();
   assert.equal(f.links.find(link => link.attrs["data-game"] === "quiz").href, "tv.html?game=quiz");
+});
+
+test("linked laptops share display rooms while phones keep their private control links", () => {
+  const f = fixture("?mode=laptop");
+  assert.equal(f.elements["mode-laptop"].attrs["aria-pressed"], "true");
+  assert.equal(f.elements["tv-help-link"].href, "laptops.html");
+  for (const link of f.links) {
+    const slug = link.attrs["data-game"];
+    assert.equal(link.href, slug === "buzzer" ? "../quizshow/laptop.html" : "laptop.html?game=" + slug);
+  }
+  assert.equal(games.phoneURL("thirty", "https://example.test/games/tv.html", "ABCDE"), "https://example.test/games/thirty.html?dessie=1&quiet=1#ABCDE");
+  f.elements["mode-tv"].onclick();
+  assert.equal(f.elements["mode-laptop"].attrs["aria-pressed"], "false");
+  assert.equal(f.elements["tv-help-link"].href, "tv.html?game=thirty");
 });

@@ -15,4 +15,4 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: '20' }
       - name: Check voice, animation and game behavior
-        run: node --test games/dessie/*.test.js quizshow/voice/*.test.js quizshow/dessie2d.test.js
+        run: node --test games/dessie/*.test.js quizshow/voice/*.test.js quizshow/*.test.js

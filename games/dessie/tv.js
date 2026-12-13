@@ -67,6 +67,11 @@
   function mount(win) {
     var doc = win.document, params = new win.URLSearchParams(win.location.search), slug = params.get("game") || "thirty", app = params.get("app") === "1";
     var game = win.DessieGames.get(slug), host = win.DessieHost;
+    var embedded = params.get("embed") === "1" && params.get("location") === "1";
+    if (embedded) { doc.body.setAttribute("data-location-embedded", "true"); }
+    function notifyRoom(connected, code) {
+      if (embedded && win.parent !== win) { win.parent.postMessage({ type: "dessie:location-room", game: slug, connected: !!connected, code: connected ? code : "" }, win.location.origin); }
+    }
     if (!game) { win.location.replace("./" + (app ? "?app=1" : "")); return; }
     if (slug === "buzzer") { win.location.replace(win.DessieGames.route(slug, "tv", app)); return; }
     var input = doc.getElementById("room-code"), button = doc.getElementById("connect-button"), status = doc.getElementById("connect-status"), setup = doc.getElementById("tv-setup"), live = doc.getElementById("tv-live");
@@ -97,6 +102,7 @@
     }
     function render(view, code) {
       setup.hidden = true; live.hidden = false;
+      notifyRoom(true, code);
       doc.getElementById("live-code").textContent = code;
       doc.getElementById("live-title").textContent = view.title || game.name;
       doc.getElementById("live-phase").textContent = String(view.phase || "Game in progress").replace(/([a-z])([A-Z])/g, "$1 $2");
@@ -145,6 +151,7 @@
     });
     [["Delete", function () { input.value = input.value.slice(0, -1); }], ["Clear", function () { input.value = ""; }]].forEach(function (item) { var key = doc.createElement("button"); key.type = "button"; key.textContent = item[0]; key.className = "key-wide"; key.onclick = item[1]; keypad.appendChild(key); });
     doc.getElementById("disconnect-button").onclick = function () {
+      notifyRoom(false, "");
       connectEpoch++; connecting = false; button.disabled = false; if (viewer) { viewer.stop(); }
       if (host && host.stop) { host.stop(); } if (tick) { win.clearInterval(tick); tick = null; } end = 0;
       if (host) { host.event({ game: slug, type: "lobby", key: "tv:reset:" + connectEpoch, timed: false, speaker: true }); }
@@ -152,7 +159,7 @@
       qr("setup-qr", "setup-phone-link", ""); message("Create or join another room on your phone, then enter its code.", false);
       if (win.DessieRemote && app) { win.DessieRemote.focus(keypad.querySelector("button")); } else { input.focus(); }
     };
-    win.addEventListener("pagehide", function () { connectEpoch++; if (viewer) { viewer.stop(); } if (tick) { win.clearInterval(tick); } if (host && host.stop) { host.stop(); } });
+    win.addEventListener("pagehide", function () { notifyRoom(false, ""); connectEpoch++; if (viewer) { viewer.stop(); } if (tick) { win.clearInterval(tick); } if (host && host.stop) { host.stop(); } });
     var initial = cleanCode(win.location.hash.slice(1)); if (initial.length === 5) { input.value = initial; connect(); }
   }
   return { cleanCode: cleanCode, stateMatches: stateMatches, readRoom: readRoom, createViewer: createViewer, mount: mount };
