@@ -76,9 +76,9 @@
     if (slug === "buzzer") { win.location.replace(win.DessieGames.route(slug, "tv", app)); return; }
     var input = doc.getElementById("room-code"), button = doc.getElementById("connect-button"), status = doc.getElementById("connect-status"), setup = doc.getElementById("tv-setup"), live = doc.getElementById("tv-live");
     var viewer = null, connecting = false, connectEpoch = 0, tick = null, end = 0, duration = 0;
-    doc.title = game.name + " · Dessie on TV";
+    doc.title = game.name + " · Seanie on TV";
     doc.getElementById("game-title").textContent = game.name;
-    doc.getElementById("game-description").textContent = game.short + " Dessie and the scores here; game controls on your phones.";
+    doc.getElementById("game-description").textContent = game.short + " Seanie and the scores here; game controls on your phones.";
     doc.getElementById("back-menu").href = "./" + (app ? "?app=1" : "");
     doc.querySelector(".night-brand").href = "./" + (app ? "?app=1" : "");
     doc.documentElement.style.setProperty("--yellow", game.color);

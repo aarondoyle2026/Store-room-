@@ -1,4 +1,4 @@
-/* Records Dessie's lines with ElevenLabs. Run by the "Build Dessie voice" GitHub job.
+/* Records Seanie's lines with ElevenLabs. Run by the "Build Seanie voice" GitHub job.
    Needs ELEVENLABS_API_KEY (secret). Voice/model default to config.json; environment variables may override them. Only new or changed lines are recorded. */
 var fs = require("fs"), path = require("path");
 /* Sum MPEG audio frames, skipping ID3 tags. Returns null for a malformed or unsupported MP3. */
@@ -45,7 +45,7 @@ var chars = items.reduce(function (a, x) { return a + x.say.length; }, 0);
 console.log(items.length + " lines, " + chars + " characters in total");
 if (DRY) { items.forEach(function (x) { console.log("- " + x.say); }); process.exit(0); }
 function missingConfiguration() {
-  fs.writeSync(2, "Dessie has not been configured. Add the ELEVENLABS_API_KEY repository Actions secret. Set the voice and model in voice/config.json, then run Build Dessie voice again.\n");
+  fs.writeSync(2, "Seanie has not been configured. Add the ELEVENLABS_API_KEY repository Actions secret. Set the voice and model in voice/config.json, then run Build Seanie voice again.\n");
 }
 if (!VOICE) {
   missingConfiguration();
@@ -114,7 +114,7 @@ function sleep(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
     console.error("The previous voice remains active until every line for the new voice is ready.");
   }
   if (complete) { fs.readdirSync(DIR).forEach(function (f) { if (/\.mp3$/.test(f) && !keep[f]) { fs.unlinkSync(path.join(DIR, f)); } }); }
-  console.log("Recorded " + n + " lines (" + used + " characters). " + Object.keys(clips).length + " of " + items.length + " lines now have Dessie's voice.");
+  console.log("Recorded " + n + " lines (" + used + " characters). " + Object.keys(clips).length + " of " + items.length + " lines now have Seanie's voice.");
   if (failed || !complete) { process.exitCode = 1; }
 })().catch(function (e) { console.error("Voice build failed: " + e.message); process.exitCode = 1; });
 

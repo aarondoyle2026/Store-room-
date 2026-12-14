@@ -171,7 +171,7 @@ test("the buzzer catalog keeps all 117 name-free lines and the selected opening 
   const catalog = require("./catalog").load({ env: {}, includeParty: false });
   assert.equal(catalog.items.length, 117);
   assert.ok(catalog.items.every(item => !/[{}]/.test(item.say)));
-  assert.equal(catalog.items[0].say, "[dramatically] Hello, hello, HELLO and welcome to Hit the Buzzer! [mischievously] I'm your host, Dessie, and no, the hair is not a wig.");
+  assert.equal(catalog.items[0].say, "[dramatically] Hello, hello, HELLO and welcome to Hit the Buzzer! [mischievously] I'm your host, Seanie, and no, the hair is not a wig.");
   assert.ok(catalog.items.some(item => item.group === "wrong" && item.say.startsWith("[sarcastic]")));
   assert.ok(catalog.items.some(item => item.group === "round" && item.say.startsWith("[dramatically]")));
 });

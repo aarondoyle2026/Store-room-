@@ -1,13 +1,13 @@
-DESSIE'S LINES FOR ELEVENLABS
+SEANIE'S LINES FOR ELEVENLABS
 
 Voice choice: Ed - Late Night Announcer (comic American game-show announcer).
 181 lines; 11,906 spoken characters. Players' names are left out of the audio.
 Performance tags in the recording prompts are delivery directions, not spoken words.
-The lines below are the name-free spoken text, grouped by when Dessie says them.
+The lines below are the name-free spoken text, grouped by when Seanie says them.
 
 OPENING THE SHOW
-- Hello, hello, HELLO and welcome to Hit the Buzzer! I'm your host, Dessie, and no, the hair is not a wig.
-- Good evening and welcome to Hit the Buzzer! I'm Dessie. Grab your phones, they're your buzzers tonight.
+- Hello, hello, HELLO and welcome to Hit the Buzzer! I'm your host, Seanie, and no, the hair is not a wig.
+- Good evening and welcome to Hit the Buzzer! I'm Seanie. Grab your phones, they're your buzzers tonight.
 - Good evening! Eight contestants, one winner, and seven people about to blame the questions.
 - Welcome! Please put your phones away. If you're going to guess wildly, at least do it yourself. Well, apart from the buzzer bit.
 - Tonight we'll discover who knows a little about everything, and who's been very convincing up until now.
@@ -190,8 +190,8 @@ OTHER
 
 SHARED MENU AND OTHER GAME CUES
 
-DESSIE'S GAME NIGHT MENU
-- Welcome to Dessie's Games Room! Seven games, one host, and absolutely no refunds on your dignity.
+SEANIE'S GAME NIGHT MENU
+- Welcome to Seanie's Games Room! Seven games, one host, and absolutely no refunds on your dignity.
 - Pick a game, choose local play or invite your friends, and follow the on-screen rules. I'll handle the unnecessary commentary.
 - Phones ready? Good. Confidence is optional, but apparently plentiful.
 - The floor is yours. Try to make it look like we rehearsed.

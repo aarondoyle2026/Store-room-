@@ -1,4 +1,4 @@
-# Dessie's Game Night
+# Seanie's Game Night
 
 Open `/games/` for the shared menu. Every selection has its own game setup and room; players and teams do not carry between games. Saved preferences are retained. The existing game engines still handle scoring, turns, marking and judging.
 
@@ -6,7 +6,7 @@ Open `/games/` for the shared menu. Every selection has its own game setup and r
 
 Select **Linked laptops + cameras** at `/games/?mode=laptop`. Every location uses a laptop as a public display and can join a separate, explicit camera/microphone call. Players still use phones for buzzers and private controls. `/games/laptops.html` explains the setup.
 
-For Hit the Buzzer, the first laptop starts the authoritative studio. Other laptops open the invitation to the same four-letter show code and use a read-only public watcher; phones at every location join that studio. The watcher receives public questions, scores and speech sequence IDs, so Dessie's existing recordings play locally without capturing the host laptop's game sound through its microphone.
+For Hit the Buzzer, the first laptop starts the authoritative studio. Other laptops open the invitation to the same four-letter show code and use a read-only public watcher; phones at every location join that studio. The watcher receives public questions, scores and speech sequence IDs, so Seanie's existing recordings play locally without capturing the host laptop's game sound through its microphone.
 
 For the other games, a phone creates a room and controls the game. Each laptop connects its existing read-only TV companion to that same five-letter room. Laptop invitations and phone invitations have separate links. The camera call can be left without leaving the game.
 
@@ -14,7 +14,7 @@ For the other games, a phone creates a room and controls the game. Each laptop c
 
 ## Playing on a TV
 
-The Android/Google TV app opens `/games/?app=1` and uses the remote's arrows, OK and Back. Browser users can select **Dessie on TV** in the menu.
+The Android/Google TV app opens `/games/?app=1` and uses the remote's arrows, OK and Back. Browser users can select **Seanie on TV** in the menu.
 
 Hit the Buzzer has its original TV display and phone buzzers. For another game:
 
@@ -25,7 +25,7 @@ Hit the Buzzer has its original TV display and phone buzzers. For another game:
 
 The TV companion subscribes to an existing `hb_rooms` row without adding a player or changing state. Realtime updates are backed by five-second polling. Public projectors explicitly select scores, player names, phase and timer metadata. Secret words, private roles, hands, questions and answer sheets never enter the rendered view. Phones opened from the TV link use `quiet=1` to avoid duplicate commentary.
 
-## Dessie's voice
+## Seanie's voice
 
 `host.js` provides captions, the voice switch, game rules and menu navigation on the six other game pages. Narration uses phase cues from `lines.json`; it does not read arbitrary game data. Timed guessing cancels speech and hides the panel immediately. In online play the designated game host is the speaker. Browsers require a tap or keypress before playing sound.
 
@@ -33,7 +33,7 @@ All games use the recorded voice manifest in `/quizshow/voice/`. Ed's catalog co
 
 ## Animated host
 
-`/games/dessie/preview.html` demonstrates the entrance, speech, rules, time-up and winner reactions without creating a game room. The menu and TV companion mount the same illustrated actor at `[data-dessie-actor]` stages.
+`/games/seanie/preview.html` demonstrates the entrance, speech, rules, time-up and winner reactions without creating a game room. The menu and TV companion mount the same illustrated actor at `[data-dessie-actor]` stages.
 
 `quizshow/dessie2d.js` articulates the existing art with a continuous Canvas 2D mesh: head, free hand and microphone move around independent joints, with short blends between body poses. The shared host passes only public phase cues and actual speech playback state. Hit the Buzzer supplies the current voice clip's amplitude for mouth intensity. Mouth shapes are speech-timed rather than phoneme matched.
 

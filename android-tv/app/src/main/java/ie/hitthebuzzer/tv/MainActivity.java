@@ -18,8 +18,8 @@ import android.webkit.WebViewClient;
 import android.widget.Toast;
 import java.util.Locale;
 
-/* Dessie's Game Night for Android TV / Google TV.
-   Loads the shared live menu and provides the TV's fallback voice for Dessie. */
+/* Seanie's Game Night for Android TV / Google TV.
+   Loads the shared live menu and provides the TV's fallback voice for Seanie. */
 public class MainActivity extends Activity implements TextToSpeech.OnInitListener {
     static final String URL = "https://aarondoyle2026.github.io/games/?app=1";
     WebView web;
@@ -49,7 +49,7 @@ public class MainActivity extends Activity implements TextToSpeech.OnInitListene
             @Override
             public void onReceivedError(WebView v, int code, String desc, String failing) {
                 v.loadData("<html><body style='background:#120f2a;color:#fff;font-family:sans-serif;text-align:center;padding-top:20vh'>"
-                    + "<h1 style='color:#ffd23f'>Dessie's Game Night</h1><h2>Can't reach the internet.</h2><p style='font-size:24px'>Check the Wi-Fi, then press OK to try again.</p></body></html>", "text/html", "utf-8");
+                    + "<h1 style='color:#ffd23f'>Seanie's Game Night</h1><h2>Can't reach the internet.</h2><p style='font-size:24px'>Check the Wi-Fi, then press OK to try again.</p></body></html>", "text/html", "utf-8");
             }
         });
         web.addJavascriptInterface(new Bridge(), "AndroidTTS");
