@@ -4,7 +4,7 @@
     <uses-feature android:name="android.software.leanback" android:required="false" />
     <uses-feature android:name="android.hardware.touchscreen" android:required="false" />
     <queries><intent><action android:name="android.intent.action.TTS_SERVICE" /></intent></queries>
-    <application android:label="Dessie’s Game Night" android:icon="@drawable/icon" android:banner="@drawable/banner"
+    <application android:label="Seanie’s Game Night" android:icon="@drawable/icon" android:banner="@drawable/banner"
         android:theme="@android:style/Theme.Black.NoTitleBar.Fullscreen" android:usesCleartextTraffic="false">
         <activity android:name=".MainActivity" android:exported="true" android:screenOrientation="landscape"
             android:configChanges="orientation|screenSize|keyboard|keyboardHidden|navigation|uiMode">

@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en-IE">
+<head>
+<meta charset="utf-8">
+<base href="../dessie/">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#171033">
+<title>Meet Seanie · Game Night</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shell.css?v=dessie-motion-1">
+<style>
+.meet-shell{max-width:980px;margin:auto;padding:0 24px 28px}.meet-stage{display:flex;align-items:center;gap:40px;min-height:480px;padding:24px 0}.meet-copy{flex:1;min-width:0}.meet-copy h1{font-size:clamp(38px,7vw,68px);letter-spacing:-1.5px;margin:18px 0}.meet-copy p{color:var(--muted);font-size:16px;max-width:30em}.meet-actor{width:310px;height:420px;flex:none;position:relative;filter:drop-shadow(0 16px 20px #0004)}.meet-buttons{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}.meet-buttons button{font-size:13px}.meet-note{font-size:12px!important}.meet-shell .dessie-host{width:100%;margin:12px 0}.meet-shell .night-header{min-height:80px}
+@media(max-width:650px){.meet-stage{gap:10px;min-height:350px}.meet-copy h1{font-size:37px}.meet-copy p{font-size:13px}.meet-actor{width:156px;height:211px}.meet-buttons{margin-top:16px;gap:8px}.meet-buttons button{font-size:12px;padding:11px 13px}.meet-note{font-size:10px!important}.meet-copy{padding:10px 0}.meet-shell{padding:0 18px 22px}.meet-shell .night-brand{font-size:10px;letter-spacing:.7px}}
+</style>
+</head>
+<body data-dessie-view="tv" data-dessie-menu="../">
+<script src="host.js?v=seanie-1" data-dessie-game="hub"></script>
+<div class="meet-shell">
+<header class="night-header"><a class="night-brand" href="../"><span class="brand-star" aria-hidden="true">✦</span> SEANIE'S <b>GAME NIGHT</b></a><a class="back-menu" href="../">Play the games →</a></header>
+<main>
+<section class="meet-stage" aria-labelledby="meet-title"><div class="meet-copy"><span class="eyebrow">YOUR HOST, IN FULL SWING</span><h1 id="meet-title">Meet<br><em>Seanie.</em></h1><p>A grand entrance. A quick remark. A completely unnecessary victory dance.</p><p class="meet-note">Tap a button to hear him and see the reactions.</p></div><div class="meet-actor" data-dessie-actor data-face="left" aria-hidden="true"><svg class="host" xmlns="http://www.w3.org/2000/svg"></svg><img class="spr" src="../../quizshow/host/main.webp" alt=""></div></section>
+<div class="meet-buttons" role="group" aria-label="Try Seanie's performance"><button class="night-btn" data-cue="intro" data-remote-default>Say hello</button><button class="night-btn secondary" data-cue="rules">Explain the rules</button><button class="night-btn secondary" data-cue="timeup">Time's up!</button><button class="night-btn secondary" data-cue="winner">We have a winner</button></div>
+<div data-dessie-host-slot></div>
+</main>
+</div>
+<script src="preview.js"></script>
+<script src="remote.js"></script>
+</body>
+</html>

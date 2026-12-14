@@ -38,8 +38,8 @@
         title = view.question.text; summary = view.question.category + (view.phase === "q" ? " · Answer on your phone." : " · The answer is revealed.");
         var colors = ["#307baa", "#b14365", "#987326", "#3a8b73"];
         view.question.options.forEach(function (answer, index) { var box = doc.createElement("div"), letter = doc.createElement("small"), label = doc.createElement("span"); box.className = "watch-option" + (view.phase === "rev" && view.right !== null ? index === view.right ? " right" : " wrong" : ""); box.style.background = colors[index]; letter.textContent = "ABCD"[index]; label.textContent = answer; box.appendChild(letter); box.appendChild(label); options.appendChild(box); }); options.hidden = false;
-      } else if (view.phase === "intro") { title = "Here we go!"; summary = "Dessie is opening the show. Phones at the ready."; }
-      else if (view.phase === "title") { title = view.round || "Next round"; summary = "Listen to Dessie, then answer on your phones."; }
+      } else if (view.phase === "intro") { title = "Here we go!"; summary = "Seanie is opening the show. Phones at the ready."; }
+      else if (view.phase === "title") { title = view.round || "Next round"; summary = "Listen to Seanie, then answer on your phones."; }
       else if (view.phase === "pick") { title = currentName(view.picker, view.players) + " is choosing"; summary = view.categories.map(function (x) { return x.name; }).join(" · "); }
       else if (view.phase === "steal") { title = currentName(view.thief, view.players) + " is choosing who to rob"; summary = "The choice is made on their phone."; }
       else if (view.phase === "board") { title = "The scores are in"; summary = "The captain can start the next round from their phone."; }

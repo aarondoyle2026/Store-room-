@@ -79,7 +79,7 @@
       finally { if (!leaving && camera === requestedCamera) { button.disabled = !confirmed; } }
     };
     $("voice-button").onclick = function () {
-      try { var voice = $("show-frame").contentDocument.querySelector(".dh-voice"); if (voice && voice.getAttribute("aria-pressed") !== "true") { voice.click(); } status(voice ? "Dessie's voice is enabled on this laptop." : "Use Enable voice inside the show display."); }
+      try { var voice = $("show-frame").contentDocument.querySelector(".dh-voice"); if (voice && voice.getAttribute("aria-pressed") !== "true") { voice.click(); } status(voice ? "Seanie's voice is enabled on this laptop." : "Use Enable voice inside the show display."); }
       catch (e) { status("Use Enable voice inside the show display."); }
     };
     $("location-name").addEventListener("input", function () { if (camera && camera.on && camera.setName) { camera.setName(this.value.trim() || "Our location"); } });

@@ -1,4 +1,4 @@
-name: Check Dessie games
+name: Check Seanie games
 on:
   pull_request:
     paths: ['games/**', 'quizshow/**/*.js', '.github/workflows/check-games.yml']

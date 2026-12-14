@@ -1,0 +1,271 @@
+SEANIE'S LINES FOR ELEVENLABS
+
+Voice choice: Ed - Late Night Announcer (comic American game-show announcer).
+181 lines; 11,906 spoken characters. Players' names are left out of the audio.
+Performance tags in the recording prompts are delivery directions, not spoken words.
+The lines below are the name-free spoken text, grouped by when Seanie says them.
+
+OPENING THE SHOW
+- Hello, hello, HELLO and welcome to Hit the Buzzer! I'm your host, Seanie, and no, the hair is not a wig.
+- Good evening and welcome to Hit the Buzzer! I'm Seanie. Grab your phones, they're your buzzers tonight.
+- Good evening! Eight contestants, one winner, and seven people about to blame the questions.
+- Welcome! Please put your phones away. If you're going to guess wildly, at least do it yourself. Well, apart from the buzzer bit.
+- Tonight we'll discover who knows a little about everything, and who's been very convincing up until now.
+- The rules are simple. Which is encouraging, because I've met the contestants.
+- Remember, it's only a bit of fun. Unless I win, in which case it's a serious measure of intelligence.
+
+WAITING FOR PLAYERS
+- Come on, come on, join in! Scan the code or type it in on your phone.
+- The studio's waiting. Scan the code on screen with your phone camera.
+- I've seen faster joiners at a funeral. Scan that code!
+
+WHEN SOMEONE JOINS
+- Welcome! Lovely to have you.
+- Here's another one! Fair play, you made it.
+- Ah. I've heard things. Mostly good.
+- Someone new has entered the building! Calm yourselves.
+- Hello! That's a great look on you.
+
+READY TO START
+- Right, when the captain presses Start, we're off!
+- Everyone in? The captain's phone has the big Start button.
+
+STARTING THE SHOW
+- Let's get this show on the road!
+- Phones at the ready. Fingers on buzzers. Dignity at the door.
+
+ROUND INTRODUCTIONS
+- Round one, Easy Money! Everyone answers every question. Get it right and it's a hundred points in the bank.
+- Quick on the Draw! Everyone answers, but the quicker you are, the more you get. Speed is everything!
+- Ooh, it's the Hot Spud! This spud has a fuse. Answer right to pass it on. Whoever's holding it when it goes bang loses two hundred points.
+- Beat the Clock! The points start at three hundred and drain away. Lock in your answer fast to keep more of them.
+- Daylight Robbery! Get it right for fifty points, and the fastest right answer gets to rob a hundred and fifty from anyone they like!
+- This is it. The Last Gasp! Your points become seconds on your clock. Your clock only stops when you get one right. Run out and you're gone. Last one standing wins!
+
+PICKING A CATEGORY
+- You're bottom of the pile, so you can pick the category. Take your time. Not too much time.
+- As our current underdog, you choose the category.
+- Over to you. Pick a category on your phone.
+
+AFTER A CATEGORY IS PICKED
+- Brave choice.
+- Ooh, interesting.
+- I love this one.
+- Someone's been studying.
+
+EVERYONE GOT IT RIGHT
+- Everyone got it! Was it too easy? Don't answer that.
+- Full marks all round! Ye're making me look bad.
+- All correct! I'll have to find harder ones.
+
+NOBODY GOT IT RIGHT
+- Not one of yeh! I'm embarrassed for yeh.
+- Zero. Nobody. Nada. Shocking stuff.
+- Wow. Not a single right answer. My granny would've got that.
+- Nobody! I'll pretend that didn't happen.
+
+SOMEONE GOT IT RIGHT
+- Well done!
+- Somebody knew that one. Smarty pants.
+- Nice one!
+- Fair play, you're on fire!
+
+ONLY ONE GOT IT RIGHT
+- Only one of yeh got it! Take a bow.
+- The only genius in the room!
+- Just the one! The rest of yeh, hang your heads.
+
+FASTEST FINGER
+- Lightning fingers on that one!
+- Speedy fingers take the big points!
+- That was fast. Did you even read the question?
+
+WRONG ANSWERS
+- A brilliant answer to a completely different question.
+- You were in the right ballpark. Unfortunately, the match was in another county.
+- Wrong, but I admire how quickly you committed.
+- You delivered that like someone who'd checked.
+- Would you like to blame the wording, the lighting, or the person beside you?
+- Bold choice. Were the other answers too sensible?
+- Somewhere, a teacher has just sighed without knowing why.
+- You've given us something to think about. Mainly how you got there.
+- I'll give you a moment to distance yourself from that answer.
+- Fair play. Most people would need longer to get it that wrong.
+
+RIGHT ANSWERS
+- Correct! You've ruined a perfectly good opportunity for me to slag you.
+- That's right. You may now look smug for five seconds.
+- Correct, and nobody looks more surprised than you.
+- Well done! We'll keep going before anyone asks you to explain it.
+
+TAKING AGES
+- Take your time. I've only got a mortgage and a life.
+- I can hear the cogs turning. One of them needs oil.
+- Are you thinking, or waiting for the question to change?
+- The clock's ticking. At this stage, even the clock has a guess.
+
+NOBODY ANSWERED
+- Hello? Is anyone there? You have to actually press something.
+- Not a single answer. Did the phones fall asleep?
+
+HOT SPUD STARTS
+- You're holding the spud first. Hot hot hot!
+- Here's the spud. Careful now.
+
+SPUD PASSED ON
+- Passed on!
+- Over to you!
+- Catch!
+- Hot spud, coming through!
+
+SPUD STAYS
+- Wrong! Keep holding it.
+- Nope, it's still yours!
+- Ha! You're stuck with it.
+
+SPUD EXPLODES
+- BOOM! You've been spudded! Minus two hundred.
+- Kaboom! Unlucky, that's mash now.
+- BANG! Chips everywhere!
+
+PICK A VICTIM
+- You were quickest! Who are you robbing?
+- Pick your victim! Go on, be ruthless.
+
+AFTER A ROBBERY
+- Daylight robbery!
+- Cold. Ice cold.
+- Ouch! Somebody has been done!
+
+SCOREBOARD: LEADER
+- We have a leader! Can anyone catch them?
+- Look who's on top. The rest of yeh, pull your socks up.
+- Plenty still to play for!
+- You're in first place. Try to remain someone the rest of us can tolerate.
+
+SCOREBOARD: LAST PLACE
+- You're providing a valuable service. Without you, someone else would be last.
+- You've a fierce amount of confidence for someone whose score I can see.
+
+SCOREBOARD: TIE
+- Level at the top! Two brilliant minds, or two people getting lucky in exactly the same order.
+
+SCOREBOARD: COMEBACK
+- A comeback! Lovely. I'd nearly finished your farewell speech.
+
+THE LAST GASP BEGINS
+- Clocks are set. The person with the most points has the most time. Good luck!
+- Clocks are set. One last round separates glory from 'I nearly won this once.'
+
+KNOCKED OUT
+- Your clock is empty! You're out!
+- And you're gone! Thanks for coming!
+- Goodbye! You were great. Ish.
+- Out of time. Off you go!
+
+THE WINNER
+- And the winner of Hit the Buzzer is... take a bow, you absolute legend!
+- Ladies and gentlemen, we have a champion!
+- We have a winner! Unbelievable stuff. Somebody get them a trophy!
+- Congratulations! You've won bragging rights, and judging by your face, we'll never hear the end of it.
+
+SIGNING OFF
+- To everyone else: remember, nobody can take this experience away from you. Though several of you have already asked.
+- Thanks for playing. If you enjoyed yourselves, tell your friends. If you didn't, keep that same confidence you had during the wrong answers.
+- You've been a wonderful audience. Admittedly, I haven't checked your references.
+- Goodnight, and drive safely. I've seen enough questionable decisions for one evening.
+
+PLAY AGAIN
+- Same again? The captain can press Play again.
+- Fancy another go? Captain, press Play again!
+
+OTHER
+- I can't reach the internet buzzers. Check the connection and refresh the page.
+- Welcome back! Phones should reconnect by themselves.
+- We're back! Picking up where we left off.
+- Double time! From now on the clocks run twice as fast!
+- Can you hear me now? Grand.
+- Join on the buzzer underneath first, then press Start the show on it.
+- We need at least one player! Scan the code on your phone.
+
+SHARED MENU AND OTHER GAME CUES
+
+SEANIE'S GAME NIGHT MENU
+- Welcome to Seanie's Games Room! Seven games, one host, and absolutely no refunds on your dignity.
+- Pick a game, choose local play or invite your friends, and follow the on-screen rules. I'll handle the unnecessary commentary.
+- Phones ready? Good. Confidence is optional, but apparently plentiful.
+- The floor is yours. Try to make it look like we rehearsed.
+- Time! Even the clock wanted to move things along.
+- The results are in. Several reputations have requested legal representation.
+- We have a champion! Please collect your entirely imaginary trophy.
+- Come on in! There's room for one more wildly overconfident contestant.
+
+THIRTY SECONDS FLAT
+- Thirty Seconds Flat! Quick clues, frantic guesses, and suddenly forgetting every word you've ever known.
+- Describe the words without saying them. Your team guesses against the clock. Keep the card hidden from the guessers, then mark the results.
+- Describer ready? Team ready? Keep the card to yourself and the panic for later.
+- A fresh turn! Clues at the ready. I shall remain professionally unhelpful.
+- Time! Put the clues down before someone describes a nervous breakdown.
+- Let's count the good guesses. We'll quietly step over the others.
+- We have a winning team! Outstanding work under pressure, or outstanding shouting.
+- Get your teams together. Please distribute the know-it-alls evenly.
+
+FOREHEAD FRENZY
+- Forehead Frenzy! Finally, a game where looking completely confused is part of the strategy.
+- Hold the screen outwards on your forehead and guess from the clues. Mark correct or pass with taps or tilts. No peeking, you beautiful chancer.
+- Phone to forehead, screen facing out. Give the rest of us something to work with.
+- Next contestant! Prepare your forehead. The rest of you, prepare your clues.
+- Time! You may lower your forehead and recover your dignity.
+- Let's see how that went. Some excellent clues, and some cries for help.
+- A champion emerges! Remarkable knowledge for someone wearing a phone.
+- Gather round. We need guessers, clue-givers, and somebody to resist shouting the answer.
+
+THE BIG NIGHT QUIZ
+- The Big Night Quiz! A celebration of knowledge, teamwork, and confidently remembering the wrong thing.
+- Choose your quiz format, take turns, and answer the questions. Record the results, then let the scoreboard settle the argument.
+- Teams ready? Brains engaged? Lovely. We'll accept either one.
+- Here comes the next question. Please allow the facts to finish speaking.
+- Time! Commit to an answer, and begin preparing your explanation.
+- The answer is in. This should clear up several very confident misunderstandings.
+- We have quiz champions! Try to use this knowledge responsibly at dinner parties.
+- Pick your teams. Every team needs a thinker and somebody willing to blame the thinker.
+
+HARBOUR BARONS
+- Harbour Barons! Buy property, collect rent, and discover what your friends are like when they own a hotel.
+- Take turns around the board, buy property, collect rent, and make trades. Watch your money. Friendship is lovely, but the bank prefers cash.
+- The harbour is open for business. Please keep all suspicious deals on the board.
+- Next baron, step forward. A promising opportunity to improve your rent situation.
+- Time to make a decision. Even the seagulls have moved on.
+- Another deal done. Somewhere, an imaginary accountant has developed a twitch.
+- A harbour champion! Land, money, and a touching shortage of modesty.
+- Gather your future property rivals. Try to remember you liked these people before the rent.
+
+SHOWER OF CARDS
+- Shower of Cards! The answers are questionable, the judging is personal, and I accept no responsibility.
+- The reader reveals a prompt. Everyone else submits a card anonymously, and the judge picks a favourite. Keep your hand private.
+- Hands ready, judge ready. Let's see who has mistaken poor taste for a strategy.
+- A new round! Read the prompt and choose your contribution carefully. Or entertainingly.
+- Cards in! The judge is waiting, and so is the last scrap of good judgement.
+- The judge has spoken. Complaints may be directed towards somebody who cares.
+- A winner! Your reward is knowing exactly what this says about your friends.
+- Gather the players. Keep your cards private and your expectations suitably low.
+
+SPOT THE SPOOFER
+- Spot the Spoofer! A room full of suspicious people, finally given a legitimate reason.
+- Check your private instructions, give clues, then discuss and vote for the bluffer. Keep the word and your role to yourself.
+- Private instructions checked? Good. Try to look like somebody who belongs here.
+- Another clue, please. Say enough to help, and not enough to help too much.
+- Time! Put your suspicions to a vote. Wild accusations finally have a purpose.
+- The votes are in. Someone is about to become considerably less mysterious.
+- Victory! Either brilliant deduction or excellent lying. A worrying range of talents.
+- Join the room and keep your screen private. I can already smell the confidence.
+
+HIT THE BUZZER MENU CUES
+- Hit the Buzzer! Phones become buzzers, facts become points, and confidence becomes highly questionable.
+- Join on your phone, follow each round's rules, and answer before time runs out. The captain starts the show. I supply the hair.
+- Fingers ready! The captain can start, and the rest of you can begin looking knowledgeable.
+- Another question! A fresh chance to turn a perfectly good hunch into points.
+- Time! Fingers off the answers. Excuses may now be submitted in writing.
+- Let's see the scores. Please remain seated if your confidence has suffered a sudden drop.
+- We have our buzzer champion! A dazzling combination of knowledge and very committed fingers.
+- Join the show on your phone. The questions are ready, and my patience is on a timer.

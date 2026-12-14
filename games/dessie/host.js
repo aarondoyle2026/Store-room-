@@ -1,4 +1,4 @@
-/* Shared, public-only Dessie narration. Game clocks and private game data stay in their games. */
+/* Shared, public-only Seanie narration. Game clocks and private game data stay in their games. */
 (function () {
   "use strict";
   var script = document.currentScript;
@@ -68,10 +68,10 @@
     voiceButton.textContent = !enabled ? "Voice off" : !unlocked ? "Enable voice" : "Voice on";
     voiceButton.setAttribute("aria-pressed", enabled && unlocked ? "true" : "false");
     voiceButton.disabled = !speaker;
-    voiceButton.title = !speaker ? "Dessie speaks on the room host's screen" : "Turn Dessie's voice on or off";
-    if (!speaker) { caption.textContent = "Dessie speaks on the room host's screen."; }
+    voiceButton.title = !speaker ? "Seanie speaks on the room host's screen" : "Turn Seanie's voice on or off";
+    if (!speaker) { caption.textContent = "Seanie speaks on the room host's screen."; }
     else if (last && !current) { caption.textContent = last.text; }
-    else if (!last) { caption.textContent = params.get("quiet") === "1" ? "Dessie is on the TV. Voice is off on this phone." : "Your host, Dessie. Ready when you are."; }
+    else if (!last) { caption.textContent = params.get("quiet") === "1" ? "Seanie is on the TV. Voice is off on this phone." : "Your host, Seanie. Ready when you are."; }
   }
   function complete(id) {
     if (id !== serial) { return; }
@@ -271,8 +271,8 @@
 
   function mount() {
     var css = document.createElement("link"); css.rel = "stylesheet"; css.href = url("games/dessie/host.css?v=dessie-motion-1"); document.head.appendChild(css);
-    panel = document.createElement("aside"); panel.className = "dessie-host"; panel.setAttribute("aria-label", "Dessie, your host");
-    panel.innerHTML = '<div class="dh-figure" aria-hidden="true"><svg class="host" xmlns="http://www.w3.org/2000/svg"></svg></div><div class="dh-words"><b>Dessie</b><p class="dh-caption" aria-live="polite"></p></div><nav class="dh-actions" aria-label="Host controls"><button type="button" class="dh-voice" data-remote></button><button type="button" class="dh-rules" data-remote>Rules</button><a class="dh-menu" data-remote>Game menu</a></nav>';
+    panel = document.createElement("aside"); panel.className = "dessie-host"; panel.setAttribute("aria-label", "Seanie, your host");
+    panel.innerHTML = '<div class="dh-figure" aria-hidden="true"><svg class="host" xmlns="http://www.w3.org/2000/svg"></svg></div><div class="dh-words"><b>Seanie</b><p class="dh-caption" aria-live="polite"></p></div><nav class="dh-actions" aria-label="Host controls"><button type="button" class="dh-voice" data-remote></button><button type="button" class="dh-rules" data-remote>Rules</button><a class="dh-menu" data-remote>Game menu</a></nav>';
     caption = panel.querySelector(".dh-caption"); voiceButton = panel.querySelector(".dh-voice"); figure = panel.querySelector(".dh-figure"); pose = panel.querySelector("svg.host");
     var menu = panel.querySelector(".dh-menu"), target = script && script.getAttribute("data-dessie-menu");
     menu.href = target || url("games/" + (app ? "?app=1" : ""));

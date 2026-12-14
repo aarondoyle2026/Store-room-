@@ -9,12 +9,12 @@
 <link rel="stylesheet" href="../games/dessie/camera.css?v=laptop-1">
 </head>
 <body>
-<header class="top"><a href="../games/?mode=laptop">← Dessie's Game Night</a><strong>Hit the Buzzer!</strong><span>One show. Every location.</span></header>
+<header class="top"><a href="../games/?mode=laptop">← Seanie's Game Night</a><strong>Hit the Buzzer!</strong><span>One show. Every location.</span></header>
 <main>
   <section id="welcome" class="welcome">
     <span class="eyebrow">LAPTOP SCREENS · PHONE BUZZERS · CAMERAS</span>
     <h1>Bring every room<br>into the show.</h1>
-    <p>One laptop starts Dessie's studio. Other locations join the same show on their laptops. Players use their phones as buzzers.</p>
+    <p>One laptop starts Seanie's studio. Other locations join the same show on their laptops. Players use their phones as buzzers.</p>
     <div class="entry-grid">
       <section class="panel"><h2>First location</h2><p>Open the studio, then share its four-letter code with the other locations. Keep this laptop open while everyone plays.</p><button id="host-button" class="primary" type="button">Start a show</button></section>
       <form class="panel" id="join-form"><h2>Another location</h2><p>Enter the code from the first location. You'll see that show and its scores, without starting a second game.</p><label for="join-code">Four-letter show code</label><div class="code-row"><input id="join-code" maxlength="4" autocapitalize="characters" autocomplete="off" spellcheck="false" pattern="[A-Za-z]{4}" placeholder="ABCD"><button class="primary" type="submit">Join show</button></div><p id="entry-status" role="status"></p></form>
@@ -24,8 +24,8 @@
     <div class="room-top"><div><span class="eyebrow" id="role-label"></span><h1>Show <span id="room-code">…</span></h1><p id="room-hint">Open the studio below to create your show.</p></div><button id="leave-button" type="button" class="secondary">Leave this screen</button></div>
     <div class="share-row" id="share-row" hidden><div><b>Invite another laptop location</b><a id="invite-link" href="#"></a></div><button id="copy-button" type="button" class="secondary">Copy location link</button><div class="phone-join"><div id="phone-qr" aria-label="QR code for phone buzzers"></div><div><b>Players join on phones</b><a id="phone-link" href="#" target="_blank" rel="noopener"></a></div></div></div>
     <div class="room-grid">
-      <section class="show-panel"><iframe id="show-frame" title="Dessie's quiz show" allow="autoplay; fullscreen" allowfullscreen></iframe></section>
-      <aside class="camera-panel"><div class="camera-heading"><span class="eyebrow">SEE THE OTHER LOCATIONS</span><h2>Join the camera call</h2><p>Use a name for your room, such as “Aaron's living room”. Players still join separately on phones.</p><label for="location-name">Your location name</label><input id="location-name" maxlength="40" placeholder="Our living room" autocomplete="off"><button id="camera-button" class="primary" type="button" disabled>Join cameras</button><button id="voice-button" class="secondary" type="button">Enable Dessie's voice</button><p id="camera-status" role="status">Create or join a show first.</p></div><div id="camera-mount"></div></aside>
+      <section class="show-panel"><iframe id="show-frame" title="Seanie's quiz show" allow="autoplay; fullscreen" allowfullscreen></iframe></section>
+      <aside class="camera-panel"><div class="camera-heading"><span class="eyebrow">SEE THE OTHER LOCATIONS</span><h2>Join the camera call</h2><p>Use a name for your room, such as “Aaron's living room”. Players still join separately on phones.</p><label for="location-name">Your location name</label><input id="location-name" maxlength="40" placeholder="Our living room" autocomplete="off"><button id="camera-button" class="primary" type="button" disabled>Join cameras</button><button id="voice-button" class="secondary" type="button">Enable Seanie's voice</button><p id="camera-status" role="status">Create or join a show first.</p></div><div id="camera-mount"></div></aside>
     </div>
     <p class="footnote" id="host-note" hidden>The first studio laptop runs the show. Keep it open; the captain's phone can start rounds. Cameras are optional and only start when you choose Join cameras.</p>
   </section>
@@ -33,6 +33,6 @@
 <script src="online-config.js"></script>
 <script src="../games/dessie/vendor/qrcode.min.js"></script>
 <script src="../games/dessie/camera.js?v=laptop-1"></script>
-<script src="laptop.js?v=laptop-1"></script>
+<script src="laptop.js?v=seanie-1"></script>
 </body>
 </html>

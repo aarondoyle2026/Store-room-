@@ -56,7 +56,7 @@
     try {
       var button = frame.contentDocument.querySelector(".dh-voice");
       if (button && button.getAttribute("aria-pressed") !== "true") { button.click(); }
-      if (button) { say("Dessie's voice is enabled on this laptop."); }
+      if (button) { say("Seanie's voice is enabled on this laptop."); }
     } catch (e) { say("Use Enable voice inside the game display."); }
   });
   document.getElementById("copy-location").addEventListener("click", async function () {

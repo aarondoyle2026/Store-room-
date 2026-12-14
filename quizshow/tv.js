@@ -199,7 +199,7 @@
   function reEsc(x) { return x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }
   (function loadVoice() {
     try {
-      var x = new XMLHttpRequest(); x.open("GET", "voice/manifest.json?v=" + Math.floor(Date.now() / 600000)); x.responseType = "json";
+      var x = new XMLHttpRequest(); x.open("GET", "voice/manifest.json?host=seanie-1&v=" + Math.floor(Date.now() / 600000)); x.responseType = "json";
       x.onload = function () {
         var m = x.response; if (!m || !m.clips) { return; } VCLIPS = m.clips; VDUR = m.durations || {};
         Object.keys(m.clips).sort(function (a, b) { return b.length - a.length; }).forEach(function (t) {
