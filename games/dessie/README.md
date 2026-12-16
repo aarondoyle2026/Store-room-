@@ -46,3 +46,10 @@ node --test quizshow/voice/*.test.js games/dessie/*.test.js quizshow/*.test.js
 ```
 
 The tests cover private-data projection, phase hooks, fresh room entry, voice cancellation/fallback, room subscription cleanup and version ordering, routes and remote navigation.
+
+
+## TV comedy packs
+
+Big Night Quiz, Thirty Seconds Flat and Forehead Frenzy include The Simpsons, Friends and The Big Bang Theory. Existing decks, questions, cards, room IDs and default selections are retained. The show data in `games/data/tv-*.js` is merged additively: quiz stems are deduplicated across standard/hard questions, and guessing cards are deduplicated without regard to case. The Big Night Quiz also gains a Simpsons category. In Big Night Quiz and Thirty Seconds, the optional TV Comedy Night preset selects the three shows together.
+
+Each data file carries 60 standard and 50 hard quiz questions, 120 clue terms and 80 Forehead cards. Correct answers remain private until their normal game reveal; word cards stay on their players' phones.

@@ -8,7 +8,7 @@
   var start = document.getElementById("start-location-camera"), input = document.getElementById("location-name"), message = document.getElementById("camera-message");
   document.title = game.name + " · Linked laptops"; document.getElementById("location-title").textContent = game.name;
   var initial = location.hash.slice(1).toUpperCase(), valid = /^[A-Z]{5}$/.test(initial);
-  frame.src = "tv.html?game=" + slug + "&embed=1&location=1&v=laptop-show-1" + (valid ? "#" + initial : "");
+  frame.src = "tv.html?game=" + slug + "&embed=1&location=1&v=tv-comedy-1" + (valid ? "#" + initial : "");
   try { input.value = sessionStorage.getItem("dessie_location_name") || ""; } catch (e) {}
   function say(text, error) { message.textContent = text; message.setAttribute("data-error", String(!!error)); }
   function setRoom(code) {
