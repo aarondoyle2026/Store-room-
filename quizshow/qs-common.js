@@ -139,40 +139,95 @@ var QS = (function () {
   }
 
   /* ---------- realtime via Supabase broadcast ---------- */
+  var sbLoading = null;
+  var netScript = document.currentScript;
+  var sbScriptURL = (netScript && netScript.src ? netScript.src.replace(/[^/]*$/, "") : "") + "../games/dessie/vendor/supabase-2.45.4.min.js";
   function loadSB(cb) {
     if (window.supabase && window.supabase.createClient) { cb(); return; }
-    var s = document.createElement("script");
-    s.src = "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js";
-    s.onload = function () { cb(); };
-    s.onerror = function () { cb("load"); };
+    if (sbLoading) { sbLoading.push(cb); return; }
+    sbLoading = [cb];
+    var s = document.createElement("script"), finished = false;
+    var timer = setTimeout(function () { finish("load_timeout"); }, 10000);
+    function finish(err) {
+      if (finished) { return; } finished = true; clearTimeout(timer);
+      var callbacks = sbLoading; sbLoading = null;
+      if (err && s.parentNode) { s.parentNode.removeChild(s); }
+      callbacks.forEach(function (ready) { ready(err); });
+    }
+    s.src = sbScriptURL;
+    s.onload = function () { finish(window.supabase && window.supabase.createClient ? null : "load"); };
+    s.onerror = function () { finish("load"); };
     document.head.appendChild(s);
   }
   function Net(code, onMsg, onStatus) {
-    var self = this; self.ch = null; self.ok = false; self.q = [];
-    /* local mode (?local=1): TV and buzzer on the same device talk directly, no internet needed */
-    if (/[?&]local=1/.test(location.search) && window.BroadcastChannel) {
-      self.bc = new BroadcastChannel("qs_" + code);
-      self.bc.onmessage = function (e) { onMsg(e.data); };
-      self.local = true; self.ok = true;
-      setTimeout(function () { if (onStatus) { onStatus("SUBSCRIBED"); } }, 0);
-      return;
+    var self = this;
+    self.ch = null; self.cl = null; self.ok = false; self.q = []; self.dead = false; self.generation = 0;
+    function notify(st, reason) { if (!self.dead && onStatus) { onStatus(st, reason); } }
+    function release() {
+      clearTimeout(self.readyTimer); self.readyTimer = null; self.ok = false;
+      if (self.bc) { self.bc.close(); self.bc = null; }
+      if (self.cl) {
+        try { var removal = self.cl.removeAllChannels(); if (removal && removal.catch) { removal.catch(function () {}); } } catch (e) {}
+        try { self.cl.realtime.disconnect(); } catch (e) {}
+        try { self.cl.auth.stopAutoRefresh(); } catch (e) {}
+      }
+      self.ch = null; self.cl = null;
     }
-    loadSB(function (err) {
-      if (err || !window.HB_ONLINE) { if (onStatus) { onStatus("error"); } return; }
-      var cl = window.supabase.createClient(window.HB_ONLINE.url, window.HB_ONLINE.key, { realtime: { params: { eventsPerSecond: 40 } } });
-      self.cl = cl;
-      self.ch = cl.channel("qs_" + code, { config: { broadcast: { self: false } } });
-      self.ch.on("broadcast", { event: "m" }, function (p) { onMsg(p.payload); });
-      self.ch.subscribe(function (st) {
-        if (st === "SUBSCRIBED") { self.ok = true; while (self.q.length) { self.send(self.q.shift()); } }
-        if (onStatus) { onStatus(st); }
+    self.onSendFailure = function () { notify("error", "send"); };
+    self.destroy = function () {
+      if (self.dead) { return; } self.dead = true; self.generation++; release(); self.q = [];
+      if (window.removeEventListener) { window.removeEventListener("online", online); }
+    };
+    self.retry = function () {
+      if (self.dead) { return; }
+      var generation = ++self.generation; release();
+      function current() { return !self.dead && generation === self.generation; }
+      function failed(reason) { if (current()) { self.ok = false; clearTimeout(self.readyTimer); notify("error", reason); } }
+      /* local mode only connects tabs on this device; shared laptops use the internet service. */
+      if (/[?&]local=1/.test(location.search) && window.BroadcastChannel) {
+        self.bc = new BroadcastChannel("qs_" + code); self.local = true;
+        self.bc.onmessage = function (e) { if (current()) { onMsg(e.data); } };
+        self.readyTimer = setTimeout(function () { if (current()) { self.ok = true; flush(); notify("SUBSCRIBED"); } }, 0);
+        return;
+      }
+      self.local = false;
+      self.readyTimer = setTimeout(function () { failed("connection_timeout"); }, 12000);
+      loadSB(function (err) {
+        if (!current()) { return; }
+        if (err || !window.HB_ONLINE || !window.HB_ONLINE.url || !window.HB_ONLINE.key) { failed(err || "configuration"); return; }
+        try {
+          self.cl = window.supabase.createClient(window.HB_ONLINE.url, window.HB_ONLINE.key, { auth: { persistSession: false, autoRefreshToken: false }, realtime: { params: { eventsPerSecond: 40 } } });
+          self.ch = self.cl.channel("qs_" + code, { config: { broadcast: { self: false } } });
+          self.ch.on("broadcast", { event: "m" }, function (p) { if (current()) { onMsg(p.payload); } });
+          self.ch.subscribe(function (st) {
+            if (!current()) { return; }
+            if (st === "SUBSCRIBED") { clearTimeout(self.readyTimer); self.ok = true; flush(); notify(st); }
+            else if (st === "CHANNEL_ERROR" || st === "TIMED_OUT" || st === "CLOSED") { failed(st); }
+            else { notify(st); }
+          });
+        } catch (e) { failed("connection"); }
       });
-    });
+    };
+    function flush() {
+      var pending = self.q; self.q = [];
+      pending.forEach(function (item) { if (Date.now() - item.at < 10000) { self.send(item.message); } });
+    }
+    function online() { if (!self.dead && !self.ok) { self.retry(); } }
+    if (window.addEventListener) { window.addEventListener("online", online); }
+    self.retry();
   }
   Net.prototype.send = function (obj) {
-    if (this.local) { try { this.bc.postMessage(obj); } catch (e) {} return; }
-    if (!this.ok) { this.q.push(obj); return; }
-    try { this.ch.send({ type: "broadcast", event: "m", payload: obj }); } catch (e) {}
+    var self = this;
+    if (self.dead) { return; }
+    if (!self.ok) {
+      /* Replace stale heartbeats and snapshots instead of collecting them during an outage. */
+      self.q = self.q.filter(function (item) { return !(item.message.k === obj.k && item.message.id === obj.id && /^(hi|st|join)$/.test(obj.k)); });
+      self.q.push({ message: obj, at: Date.now() }); if (self.q.length > 50) { self.q.shift(); } return;
+    }
+    if (self.local) { try { self.bc.postMessage(obj); } catch (e) {} return; }
+    var channel = self.ch, generation = self.generation;
+    function failed() { if (!self.dead && generation === self.generation) { self.ok = false; if (self.onSendFailure) { self.onSendFailure(); } } }
+    try { var result = channel.send({ type: "broadcast", event: "m", payload: obj }); if (result && result.then) { result.then(function (status) { if (status === "error" || status === "timed out") { failed(); } }, failed); } } catch (e) { failed(); }
   };
 
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }

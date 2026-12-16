@@ -22,3 +22,10 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
+
+
+`supabase-2.45.4.min.js` is the pinned Supabase JavaScript SDK 2.45.4 (MIT).
+It is served with the game so phone buzzers do not depend on a separate script CDN.
+
+Distribution: https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js
+License: [supabase-LICENSE.txt](supabase-LICENSE.txt)

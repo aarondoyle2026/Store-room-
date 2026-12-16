@@ -157,12 +157,14 @@ html,body{margin:0;height:100%;background:#0b0920;overflow:hidden;font-family:"B
 .podium .blk{background:linear-gradient(180deg,#ffd76a,#e09a2c);border:4px solid var(--navy);color:var(--navy)}
 .vav .ch{width:150px;height:158px}
 #start{background:linear-gradient(rgba(27,22,54,.45),rgba(27,22,54,.75)),url(bg/stage.jpg) center/cover}
+#netStatus{position:absolute;top:104px;left:40px;right:40px;z-index:60;padding:12px 20px;border:3px solid #e8b84a;border-radius:20px;background:#fff3d6;color:#23315f;font-size:22px;font-weight:800;display:flex;align-items:center;gap:16px}#netRetry{font:inherit;border:0;border-radius:14px;padding:8px 18px;background:#ef6c4a;color:#fff;cursor:pointer}
 </style>
 </head>
 <body data-dessie-view="buzzer">
 <div id="wrap"><div id="stage">
   <div id="bg"></div>
   <div class="rays"></div>
+  <div id="netStatus" class="hidden" role="status"><span id="netMessage"></span><button id="netRetry" hidden>Retry connection</button></div>
   <div id="hdr"><div class="logo">HIT THE <b>BUZZER!</b></div><div id="rinfo"></div><div id="joinmini" class="hidden">Join: <b id="jcode"></b></div></div>
   <div id="bubble" class="hide"><span id="btext"></span></div>
   <div id="host"></div>
@@ -179,12 +181,12 @@ html,body{margin:0;height:100%;background:#0b0920;overflow:hidden;font-family:"B
   </div>
 </div></div>
 <script src="online-config.js"></script>
-<script src="qs-common.js"></script>
+<script src="qs-common.js?v=buzzer-connect-1"></script>
 <script src="lines.js?v=seanie-1"></script>
 <script src="questions.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="../games/dessie/vendor/qrcode.min.js"></script>
 <script src="dessie2d.js?v=dessie-motion-1"></script>
-<script src="tv.js?v=seanie-1"></script>
+<script src="tv.js?v=buzzer-connect-1"></script>
 <script src="../games/dessie/remote.js"></script>
 </body>
 </html>
