@@ -9,7 +9,7 @@
   var HARDP = { build: 0.15, fastest: 0.3, bomb: 0.3, clock: 0.4, steal: 0.4, final: 0.5 };
   var LEN = { short: { q: 3, b: 1, name: "Quick" }, std: { q: 5, b: 2, name: "Standard" }, long: { q: 7, b: 3, name: "Long" } };
   var PICKROUNDS = { build: 1, fastest: 1, clock: 1, steal: 1 };
-  var S = null, net = null, T = null, nextFn = null, tickI = null, lastTick = 0, mainKey = "";
+  var S = null, net = null, netState = "connecting", broadcastTimer = null, T = null, nextFn = null, tickI = null, lastTick = 0, mainKey = "";
   var OPT = QS.store("opts") || {}; if (typeof OPT.sound !== "number") { OPT.sound = OPT.sound === false ? 0 : 1; } if (typeof OPT.voice !== "number") { OPT.voice = OPT.voice === false ? 0 : 3; }
   var LVL = [0, 0.22, 0.5, 1], LNAME = ["off", "low", "medium", "high"];
   var USED = QS.store("used") || {};
@@ -361,20 +361,38 @@
     };
   }
   function bcast() {
-    if (net) { net.send({ k: "st", s: pub() }); }
+    if (net && net.ok) { net.send({ k: "st", s: pub() }); }
     if (/[?&]laptop=1/.test(location.search) && window.parent !== window) {
-      try { window.parent.postMessage({ type: "dessie:buzzer:studio", code: S.code, phase: S.ph }, location.origin); } catch (e) {}
+      try { window.parent.postMessage({ type: "dessie:buzzer:studio", code: S.code, phase: S.ph, connected: netState === "ready", connection: netState }, location.origin); } catch (e) {}
     }
   }
   function sync() { save(); bcast(); render(); }
 
   /* ---------- room ---------- */
   function newCode() { var a = "ABCDEFGHJKLMNPQRSTUVWXYZ", c = ""; for (var i = 0; i < 4; i++) { c += a.charAt(Math.floor(Math.random() * a.length)); } return c; }
+  function connectionStatus(state) {
+    netState = state;
+    var panel = $("netStatus"), text = $("netMessage"), retry = $("netRetry");
+    if (panel) { panel.classList.toggle("hidden", state === "ready"); }
+    if (text) { text.textContent = state === "error" ? "Phone buzzers are offline. Check this laptop's internet, then retry." : "Connecting phone buzzers…"; }
+    if (retry) { retry.hidden = state !== "error"; }
+    if (S) { bcast(); }
+  }
+  function retryConnection() { if (net && net.retry) { connectionStatus("connecting"); net.retry(); } }
   function openRoom(code) {
-    net = new QS.Net(code, onMsg, function (st) { if (st === "error") { say("I can't reach the internet buzzers. Check the connection and refresh the page.", "shock"); } });
-    setInterval(bcast, 2500);
+    if (net && net.destroy) { net.destroy(); } clearInterval(broadcastTimer);
+    connectionStatus("connecting");
+    net = new QS.Net(code, onMsg, function (st) {
+      if (st === "SUBSCRIBED") { connectionStatus("ready"); }
+      else if (st === "error") { connectionStatus("error"); }
+    });
+    broadcastTimer = setInterval(bcast, 2500);
     $("jcode").textContent = code;
   }
+  window.addEventListener("message", function (event) {
+    if (event.origin === location.origin && event.source === window.parent && event.data && event.data.type === "dessie:buzzer:retry") { retryConnection(); }
+  });
+  if ($("netRetry")) { $("netRetry").onclick = retryConnection; }
   function newRoom() {
     var old = S;
     S = { v: 2, code: newCode(), ph: "lobby", len: "std", players: [], ri: -1, qn: 0, qcount: 0, seq: 0, ans: {}, msg: "" };
@@ -683,7 +701,7 @@
       var ck = el.querySelector(".clock"); ck.textContent = S.final && S.final.clock[p.id] != null && rt() === "final" && S.ph !== "over" ? Math.ceil(S.final.clock[p.id] / 1000) + "s" : "";
     }
   }
-  function playURL() { return location.href.replace(/[#?].*$/, "").replace(/[^\/]*$/, "") + "play.html#" + S.code; }
+  function playURL() { return location.href.replace(/[#?].*$/, "").replace(/[^\/]*$/, "") + "play.html?v=buzzer-connect-1" + (/[?&]local=1/.test(location.search) ? "&local=1" : "") + "#" + S.code; }
   function renderMain(force) {
     var m = $("main"), r = rt(), key = S.ph + "|" + (S.q ? S.q.seq : "") + "|" + S.picked + "|" + S.thief + "|" + S.ri + "|" + S.len + "|" + (S.bomb ? S.bomb.holder : "");
     if (!force && key === mainKey && S.ph !== "lobby") { return; }
@@ -786,7 +804,8 @@
     if (!S) { return; }
     if (S.ph === "lobby") { startGame(); } else if (S.ph === "over") { playAgain(); } else { skip(); }
   }
-  window.addEventListener("pagehide", function () { clearTimeout(talkT); stopVoice(); });
+  window.addEventListener("pagehide", function () { clearTimeout(talkT); stopVoice(); clearInterval(broadcastTimer); if (net && net.destroy) { net.destroy(); } });
+  window.addEventListener("pageshow", function (event) { if (event.persisted && S) { openRoom(S.code); } });
   document.addEventListener("keydown", function (e) {
     var k = e.key || "";
     if (k === "Enter" || k === " " || e.keyCode === 13) { e.preventDefault(); primary(); return; }

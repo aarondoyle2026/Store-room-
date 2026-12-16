@@ -4,6 +4,8 @@
   var esc = QS.esc, app = $("app");
   var ME = QS.store("me") || {}; if (!ME.id) { ME.id = QS.uid(); QS.store("me", ME); }
   var S = null, net = null, netCode = "", joined = false, lastSeq = -1, t0 = 0, myAns = null, lastKey = "", lastJoinTry = 0, hiI = null, wake = null, editing = false;
+  var netEpoch = 0, connected = false, networkFailed = false, lastHiTry = 0, joinDeadline = 0, joinFailed = false, dead = false;
+  var JOIN_WAIT = 12000, JOIN_RETRY = 2500;
   var RULE = { build: "Everyone answers. Right answer = 100 points.", fastest: "Fastest right answer scores most.", bomb: "Answer right to pass the spud on. Don't be holding it at the bang!", clock: "Points drain from 300. Be quick!", steal: "Fastest right answer robs 150 points from someone.", final: "Your points are now seconds. Answer right to stop your clock." };
   QS.injectCSS();
 
@@ -12,23 +14,69 @@
   function buzz(ms) { try { if (navigator.vibrate) { navigator.vibrate(ms || 30); } } catch (e) {} }
   function status(t) { $("status").textContent = t || ""; }
   function lockScreen() { try { if (navigator.wakeLock && !wake) { navigator.wakeLock.request("screen").then(function (w) { wake = w; w.addEventListener("release", function () { wake = null; }); }, function () {}); } } catch (e) {} }
-  document.addEventListener("visibilitychange", function () { if (!document.hidden) { if (joined) { lockScreen(); } if (net) { net.send({ k: "hi", id: ME.id }); } } });
+  document.addEventListener("visibilitychange", function () {
+    if (document.hidden || dead) { return; }
+    if (joined) { lockScreen(); }
+    if (net) { if (connected) { sendHi(); } else { net.retry(); } }
+  });
+
+  function disconnect() {
+    netEpoch++; connected = false;
+    clearInterval(hiI); hiI = null;
+    if (net && net.destroy) { net.destroy(); }
+    net = null;
+  }
+  function sendHi() { if (net && connected) { lastHiTry = Date.now(); net.send({ k: "hi", id: ME.id }); } }
+  function waiting() {
+    lastKey = "";
+    var h = '<div class="logo">HIT THE <b>BUZZER!</b></div><h2>' + (joinFailed ? "Couldn't join yet" : "Joining…") + '</h2><p class="hint">' + (joinFailed ? "The laptop hasn't confirmed your phone. Check that the show is open and both screens use code " : "Waiting for the laptop to confirm code ") + esc(netCode || ME.code) + '.</p>';
+    if (joinFailed) { h += '<button class="btn" id="join-retry">Retry connection</button>'; }
+    h += '<button class="btn alt" id="join-details">Change details</button>';
+    app.innerHTML = h;
+    if ($("join-retry")) { $("join-retry").onclick = retryJoin; }
+    $("join-details").onclick = function () { joined = false; editing = true; joinDeadline = 0; joinFailed = false; renderJoin(); };
+  }
+  function beginJoin() { joinDeadline = Date.now() + JOIN_WAIT; joinFailed = false; lastJoinTry = 0; waiting(); }
+  function retryJoin() {
+    beginJoin(); status("Reconnecting…");
+    if (net) { connected = false; net.retry(); }
+    else { connect(ME.code); }
+  }
+  function maintain() {
+    if (dead || !net) { return; }
+    var now = Date.now();
+    if (connected && now - lastHiTry >= 5000) { sendHi(); }
+    if (!joined || editing || me() || joinFailed) { return; }
+    if (joinDeadline && now >= joinDeadline) { joinDeadline = 0; joinFailed = true; waiting(); status("Not joined. Retry the connection or change your details."); return; }
+    if (connected && now - lastJoinTry >= JOIN_RETRY) { sendJoin(); }
+  }
 
   function connect(code) {
+    if (dead) { return; }
     if (net && netCode === code) { return; }
-    netCode = code; status("Connecting…");
-    net = new QS.Net(code, onMsg, function (st) { if (st === "SUBSCRIBED") { status(""); net.send({ k: "hi", id: ME.id }); } else if (st === "error") { status("Can't reach the game. Check your internet."); } });
-    clearInterval(hiI); hiI = setInterval(function () { if (net) { net.send({ k: "hi", id: ME.id }); } }, 5000);
+    disconnect(); netCode = code; S = null; lastSeq = -1; myAns = null; lastKey = ""; lastHiTry = 0; networkFailed = false; updateGrid();
+    var epoch = netEpoch;
+    status("Connecting…");
+    net = new QS.Net(code, function (m) { if (!dead && epoch === netEpoch) { onMsg(m); } }, function (st) {
+      if (dead || epoch !== netEpoch) { return; }
+      if (st === "SUBSCRIBED") {
+        connected = true; networkFailed = false; status(""); sendHi();
+        if (joined && !editing) { if (joinFailed) { beginJoin(); } sendJoin(); }
+      } else if (st === "error" || st === "CHANNEL_ERROR" || st === "TIMED_OUT" || st === "CLOSED") {
+        connected = false; networkFailed = true; status("Connection interrupted. Trying again…");
+      }
+    });
+    hiI = setInterval(maintain, 1000);
   }
-  function sendJoin() { lastJoinTry = Date.now(); net.send({ k: "join", id: ME.id, name: ME.name, ch: ME.ch }); }
+  function sendJoin() { if (!net || !connected || !joined || editing || joinFailed) { return; } lastJoinTry = Date.now(); net.send({ k: "join", id: ME.id, name: ME.name, ch: ME.ch }); }
   function onMsg(m) {
     if (!m) { return; }
-    if (m.k === "full" && m.id === ME.id) { joined = false; editing = true; renderJoin("Sorry, that game is full (8 players max)."); return; }
+    if (m.k === "full" && m.id === ME.id) { joined = false; editing = true; joinDeadline = 0; joinFailed = false; renderJoin("Sorry, that game is full (8 players max)."); return; }
     if (m.k !== "st" || !m.s || m.s.code !== netCode) { return; }
     S = m.s;
     if (S.q && S.ph === "q" && S.q.seq !== lastSeq) { lastSeq = S.q.seq; t0 = Date.now(); myAns = null; }
-    if (joined && !me() && Date.now() - lastJoinTry > 2500) { sendJoin(); }
     if (!joined || editing) { updateGrid(); return; }
+    if (me()) { joinDeadline = 0; joinFailed = false; if (connected) { status(""); } }
     render();
   }
 
@@ -39,16 +87,21 @@
     var code = (ME.code || (location.hash || "").replace("#", "")).toUpperCase().slice(0, 4);
     var h = '<div class="logo">HIT THE <b>BUZZER!</b></div><label>Game code (on the TV)</label><input id="code" maxlength="4" autocomplete="off" value="' + esc(code) + '"><label>Your name</label><input id="name" maxlength="14" autocomplete="off" value="' + esc(ME.name || "") + '"><label>Pick your character</label><div class="grid" id="grid"></div><div class="err" id="err">' + esc(err || "") + '</div><button class="btn" id="go">' + (me() ? "Save" : "Join the game") + "</button>";
     app.innerHTML = h; updateGrid();
-    $("code").oninput = function () { this.value = this.value.toUpperCase().replace(/[^A-Z]/g, ""); if (this.value.length === 4) { connect(this.value); } };
+    $("code").oninput = function () {
+      this.value = this.value.toUpperCase().replace(/[^A-Z]/g, "");
+      if (this.value.length === 4) { connect(this.value); }
+      else if (net && this.value !== netCode) { disconnect(); netCode = ""; S = null; updateGrid(); status("Enter the four-letter code from the laptop."); }
+    };
     if (code.length === 4) { connect(code); }
     $("go").onclick = function () {
       var c = $("code").value.toUpperCase(), n = $("name").value.replace(/^\s+|\s+$/g, "");
       if (c.length !== 4) { $("err").textContent = "Type the 4-letter code from the TV."; return; }
       if (!n) { $("err").textContent = "Type your name."; $("name").focus(); return; }
       if (!ME.ch || taken(ME.ch)) { $("err").textContent = "Pick a character that isn't taken."; return; }
-      ME.code = c; ME.name = n; QS.store("me", ME); joined = true; editing = false; connect(c); sendJoin(); lockScreen(); buzz(40);
+      ME.code = c; ME.name = n; QS.store("me", ME); joined = true; editing = false; connect(c); beginJoin();
+      if (networkFailed && net) { connected = false; net.retry(); } else { sendJoin(); }
+      lockScreen(); buzz(40);
       if (location.hash !== "#" + c) { try { history.replaceState(null, "", "#" + c); } catch (e) {} }
-      app.innerHTML = '<div class="logo">HIT THE <b>BUZZER!</b></div><h2>Joining…</h2><p class="hint">Look at the TV!</p>';
       if (S) { render(); }
     };
   }
@@ -66,7 +119,7 @@
   function wireBuzzer() { var b = $("bz"); if (!b) { return; } var f = function (e) { if (e) { e.preventDefault(); } b.classList.add("down"); setTimeout(function () { b.classList.remove("down"); }, 150); buzz(35); net.send({ k: "bz", id: ME.id }); }; b.addEventListener("touchstart", f, { passive: false }); b.addEventListener("mousedown", f); }
   function ctl(cmd) { buzz(20); net.send({ k: "ctl", id: ME.id, cmd: cmd }); }
   function render() {
-    var m = me(); if (!m) { app.innerHTML = '<div class="logo">HIT THE <b>BUZZER!</b></div><h2>Joining…</h2><p class="hint">Look at the TV!</p>'; return; }
+    var m = me(); if (!m) { if (!joinDeadline && !joinFailed) { joinDeadline = Date.now() + JOIN_WAIT; } waiting(); return; }
     var capt = S.cap === ME.id, key = [S.ph, S.ri, S.q ? S.q.seq : "", myAns ? myAns.a : "", S.picker, S.picked, S.thief, S.bomb ? S.bomb.holder : "", m.score, m.out, m.ch, m.name, S.len, capt, S.right, m.ok, S.players.length, m.clock].join("|");
     if (key === lastKey) { return; } lastKey = key;
     var h = header(m), i;
@@ -160,7 +213,15 @@
 
   /* ---------- start ---------- */
   var hc = (location.hash || "").replace("#", "").toUpperCase();
-  if (hc.length === 4 && ME.name && ME.ch && ME.code === hc) { joined = true; connect(hc); sendJoin(); lockScreen(); app.innerHTML = '<div class="logo">HIT THE <b>BUZZER!</b></div><h2>Rejoining…</h2>'; }
+  if (hc.length === 4 && ME.name && ME.ch && ME.code === hc) { joined = true; connect(hc); beginJoin(); sendJoin(); lockScreen(); }
   else { if (hc.length === 4) { ME.code = hc; } renderJoin(); }
+  window.addEventListener("pagehide", function () {
+    dead = true; disconnect();
+    if (wake && wake.release) { try { wake.release(); } catch (e) {} } wake = null;
+  });
+  window.addEventListener("pageshow", function () {
+    if (!dead) { return; } dead = false;
+    var code = netCode || ME.code; if (code && code.length === 4) { connect(code); if (joined && !editing) { beginJoin(); } }
+  });
   window.QSP = { me: function () { return ME; }, state: function () { return S; } };
 })();
