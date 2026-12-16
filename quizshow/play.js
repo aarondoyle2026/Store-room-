@@ -9,6 +9,14 @@
   var RULE = { build: "Everyone answers. Right answer = 100 points.", fastest: "Fastest right answer scores most.", bomb: "Answer right to pass the spud on. Don't be holding it at the bang!", clock: "Points drain from 300. Be quick!", steal: "Fastest right answer robs 150 points from someone.", final: "Your points are now seconds. Answer right to stop your clock." };
   QS.injectCSS();
 
+  function cameraInfo() { return {
+    code: netCode, id: ME.id, name: ME.name || "Player", joined: !!(net && joined && !editing && S && S.code === netCode && me()), editing: editing
+  }; }
+  function cameraState() {
+    if (!window.dispatchEvent || !window.CustomEvent) { return; }
+    window.dispatchEvent(new window.CustomEvent("buzzer:state", { detail: cameraInfo() }));
+  }
+  function render() { try { renderGame(); } finally { cameraState(); } }
   function me() { if (!S) { return null; } for (var i = 0; i < S.players.length; i++) { if (S.players[i].id === ME.id) { return S.players[i]; } } return null; }
   function pl(id) { if (!S) { return null; } for (var i = 0; i < S.players.length; i++) { if (S.players[i].id === id) { return S.players[i]; } } return null; }
   function buzz(ms) { try { if (navigator.vibrate) { navigator.vibrate(ms || 30); } } catch (e) {} }
@@ -24,7 +32,7 @@
     netEpoch++; connected = false;
     clearInterval(hiI); hiI = null;
     if (net && net.destroy) { net.destroy(); }
-    net = null;
+    net = null; cameraState();
   }
   function sendHi() { if (net && connected) { lastHiTry = Date.now(); net.send({ k: "hi", id: ME.id }); } }
   function waiting() {
@@ -35,6 +43,7 @@
     app.innerHTML = h;
     if ($("join-retry")) { $("join-retry").onclick = retryJoin; }
     $("join-details").onclick = function () { joined = false; editing = true; joinDeadline = 0; joinFailed = false; renderJoin(); };
+    cameraState();
   }
   function beginJoin() { joinDeadline = Date.now() + JOIN_WAIT; joinFailed = false; lastJoinTry = 0; waiting(); }
   function retryJoin() {
@@ -104,6 +113,7 @@
       if (location.hash !== "#" + c) { try { history.replaceState(null, "", "#" + c); } catch (e) {} }
       if (S) { render(); }
     };
+    cameraState();
   }
   function updateGrid() {
     var g = $("grid"); if (!g) { return; }
@@ -118,7 +128,7 @@
   function buzzerHTML(label) { return '<div class="buzzer" id="bz">' + (label || "BUZZ!") + "</div>"; }
   function wireBuzzer() { var b = $("bz"); if (!b) { return; } var f = function (e) { if (e) { e.preventDefault(); } b.classList.add("down"); setTimeout(function () { b.classList.remove("down"); }, 150); buzz(35); net.send({ k: "bz", id: ME.id }); }; b.addEventListener("touchstart", f, { passive: false }); b.addEventListener("mousedown", f); }
   function ctl(cmd) { buzz(20); net.send({ k: "ctl", id: ME.id, cmd: cmd }); }
-  function render() {
+  function renderGame() {
     var m = me(); if (!m) { if (!joinDeadline && !joinFailed) { joinDeadline = Date.now() + JOIN_WAIT; } waiting(); return; }
     var capt = S.cap === ME.id, key = [S.ph, S.ri, S.q ? S.q.seq : "", myAns ? myAns.a : "", S.picker, S.picked, S.thief, S.bomb ? S.bomb.holder : "", m.score, m.out, m.ch, m.name, S.len, capt, S.right, m.ok, S.players.length, m.clock].join("|");
     if (key === lastKey) { return; } lastKey = key;
@@ -223,5 +233,5 @@
     if (!dead) { return; } dead = false;
     var code = netCode || ME.code; if (code && code.length === 4) { connect(code); if (joined && !editing) { beginJoin(); } }
   });
-  window.QSP = { me: function () { return ME; }, state: function () { return S; } };
+  window.QSP = { me: function () { return ME; }, state: function () { return S; }, cameraInfo: cameraInfo };
 })();

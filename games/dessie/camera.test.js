@@ -28,7 +28,7 @@ async function until(predicate, message) {
   for (let i = 0; i < 20; i++) { if (predicate()) return; await flush(); }
   assert.ok(predicate(), message);
 }
-function fixture({ media, getClient, config } = {}) {
+function fixture({ media, getClient, config, initialMicrophone } = {}) {
   const requests = [], channels = [], removed = [], peers = [], timers = new Map(), toasts = [];
   let timerId = 0, clientReads = 0;
   const local = stream();
@@ -70,7 +70,7 @@ function fixture({ media, getClient, config } = {}) {
     removeChannel(channel) { removed.push(channel); return Promise.resolve("ok"); }
   };
   const camera = create({ window: win, document: doc, ui: false, layout: false, myId: "alice",
-    config: config || {}, getClient: async () => { clientReads++; return getClient ? getClient() : client; },
+    initialMicrophone, config: config || {}, getClient: async () => { clientReads++; return getClient ? getClient() : client; },
     toast: text => toasts.push(text) });
   return { camera, win, doc, local, requests, channels, removed, peers, timers, toasts, client,
     get clientReads() { return clientReads; } };
@@ -82,6 +82,19 @@ async function connect(f, code = "ABCDE", name = "Alice") {
   assert.equal(await pending, true);
   return f.channels.at(-1);
 }
+
+test("a phone call starts muted before signaling and still allows an explicit unmute", async () => {
+  const f = fixture({ initialMicrophone: false });
+  const pending = f.camera.start("ABCD", "Phone");
+  await until(() => f.channels.length > 0, "camera created signaling channel");
+  assert.equal(f.local.getAudioTracks()[0].enabled, false, "microphone is disabled before joining the call");
+  assert.equal(f.local.getVideoTracks()[0].enabled, true);
+  f.channels[0].status("SUBSCRIBED"); await pending;
+  assert.equal(f.camera.mic, false); assert.equal(f.channels[0].sent[0].payload.t, "hello");
+  assert.equal(f.local.getAudioTracks()[0].enabled, false);
+  f.camera.setMicrophone(true); assert.equal(f.local.getAudioTracks()[0].enabled, true);
+  f.camera.destroy(); assert.equal(f.local.getTracks().every(track => track.readyState === "ended"), true);
+});
 
 test("constructing a camera does not request media, open a room or start timers", () => {
   const f = fixture();
