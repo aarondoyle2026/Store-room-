@@ -701,7 +701,7 @@
       var ck = el.querySelector(".clock"); ck.textContent = S.final && S.final.clock[p.id] != null && rt() === "final" && S.ph !== "over" ? Math.ceil(S.final.clock[p.id] / 1000) + "s" : "";
     }
   }
-  function playURL() { return location.href.replace(/[#?].*$/, "").replace(/[^\/]*$/, "") + "play.html?v=phone-camera-1" + (/[?&]local=1/.test(location.search) ? "&local=1" : "") + "#" + S.code; }
+  function playURL() { return location.href.replace(/[#?].*$/, "").replace(/[^\/]*$/, "") + "play.html?v=laptop-show-1" + (/[?&]laptop=1/.test(location.search) ? "&screen=laptop" : "") + (/[?&]local=1/.test(location.search) ? "&local=1" : "") + "#" + S.code; }
   function renderMain(force) {
     var m = $("main"), r = rt(), key = S.ph + "|" + (S.q ? S.q.seq : "") + "|" + S.picked + "|" + S.thief + "|" + S.ri + "|" + S.len + "|" + (S.bomb ? S.bomb.holder : "");
     if (!force && key === mainKey && S.ph !== "lobby") { return; }
@@ -714,7 +714,7 @@
       var u = playURL().replace(/^https?:\/\//, "").replace(/#.*$/, "").replace(/\.html$/, "");
       h = '<div class="card" id="panel"><div id="lobby"><div id="qr"></div><div><div class="sub">Scan with your phone camera, or go to</div><div class="url">' + esc(u) + '</div><div class="sub" style="margin-top:6px">and enter the code</div><div class="code">' + esc(S.code) + '</div>';
       h += '<div class="lens">'; for (var k in LEN) { if (LEN.hasOwnProperty(k)) { h += '<button data-len="' + k + '" class="' + (S.len === k ? "on" : "") + '">' + LEN[k].name + "</button>"; } }
-      h += '</div><div style="margin-top:16px;display:flex;align-items:center;gap:18px"><button class="btn go" id="tvStart">Start the show</button><span class="sub" style="font-size:22px">or the captain (★) taps Start on their phone</span></div></div></div></div>';
+      h += '</div><div style="margin-top:16px;display:flex;align-items:center;gap:18px"><button class="btn go" id="tvStart">Start the show</button><span class="sub" style="font-size:22px">' + (/[?&]laptop=1/.test(location.search) ? "Players answer on their phones" : "or the captain (★) taps Start on their phone") + '</span></div></div></div></div>';
       m.innerHTML = h;
       var qr = $("qr");
       if (window.QRCode) { try { new QRCode(qr, { text: playURL(), width: 300, height: 300, colorDark: "#1d1a2b", colorLight: "#ffffff", correctLevel: QRCode.CorrectLevel.M }); } catch (e) { qr.textContent = S.code; } } else { qr.innerHTML = '<div style="color:#1d1a2b;font-size:90px;font-weight:800">' + esc(S.code) + "</div>"; }

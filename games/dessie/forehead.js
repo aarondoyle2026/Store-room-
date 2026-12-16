@@ -20,6 +20,7 @@
     var end = number(state.ends, 0);
     var view = { phase: phase, title: "Forehead Frenzy", summary: summary, players: players, timed: phase === "turn", cue: phase,
       key: ["forehead", number(state.dessieStarted, 0), number(state.round, 0), guesser, phase, phase === "turn" || phase === "result" ? end : ""].join(":") };
+    if (phase !== "lobby") { view.prompt = (player ? player.name : "The next player") + (phase === "turn" ? " is guessing" : phase === "ready" ? " is up next" : " has finished the round"); view.progress = { label: "Round " + Math.max(1, number(state.round, 1)), current: Math.max(1, number(state.round, 1)), total: null, team: player ? player.name : "" }; }
     if (phase === "turn" && end > 0) { view.endsAt = end; view.durationSeconds = seconds; }
     return view;
   };

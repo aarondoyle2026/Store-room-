@@ -267,7 +267,6 @@ body.has-video .over{gap:8px;padding-top:12px;padding-bottom:12px;overflow:auto}
 body.has-video .w{min-height:42px;padding-top:4px;padding-bottom:4px}
 body.has-video .card-top .t{font-size:28px}
 </style>
-<link rel="stylesheet" href="dessie/camera.css?v=dessie-cameras-1">
 </head>
 <body>
 <script src="dessie/host.js?v=seanie-1" data-dessie-game="thirty"></script>
@@ -376,7 +375,7 @@ body.has-video .card-top .t{font-size:28px}
 
 <script>window.HB_ONLINE=window.HB_ONLINE||null;</script>
 <script src="online-config.js"></script>
-<script src="dessie/camera.js?v=dessie-cameras-1"></script>
+<script src="dessie/stage-controls.js?v=laptop-show-1"></script>
 <script>
 /* ===== Games Press online layer: rooms (Supabase) + live video (WebRTC) ===== */
 (function(){
@@ -393,7 +392,7 @@ function sb(){
   if(!ready())return Promise.reject(new Error("Online play isn't set up on this site yet."));
   return new Promise((res,rej)=>{const go=()=>{SB=window.supabase.createClient(CFG.url,CFG.key,{realtime:{params:{eventsPerSecond:30}}});res(SB)};
     if(window.supabase)return go();
-    const s=document.createElement("script");s.src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js";
+    const s=document.createElement("script");s.src="dessie/vendor/supabase-2.45.4.min.js";
     s.onload=go;s.onerror=()=>rej(new Error("Couldn't reach the online service. Check your connection."));document.head.appendChild(s)});
 }
 let toastT;
@@ -530,7 +529,7 @@ Room.prototype.addMe=function(name,extra){
 /* ---------- shared UI bits ---------- */
 function joinPanelHTML(o){
   o=o||{};
-  if(!ready())return `<div class="po-panel"><span class="label">Play online</span><p style="margin:0;color:#8d99ae">Online play lets everyone use their own phone or laptop from anywhere, with live video. It needs switching on once for this site: see the setup notes that came with the games.</p></div>`;
+  if(!ready())return `<div class="po-panel"><span class="label">Play online</span><p style="margin:0;color:#8d99ae">Phones provide answers and private controls. The shared show and cameras run on laptops. It needs switching on once for this site: see the setup notes that came with the games.</p></div>`;
   const hc=(location.hash||"").replace("#","").toUpperCase();
   return `<div class="po-panel"><span class="label">${o.title||"Play online · everyone on their own device"}</span>
     <input class="po-in" id="po-name" maxlength="16" placeholder="Your name" value="${esc(lsGet("name",""))}" aria-label="Your name">
@@ -567,9 +566,7 @@ function playersHTML(room,o){
 function setHash(code){try{history.replaceState(null,"",code?"#"+code:location.pathname+location.search)}catch(e){}}
 
 /* ---------- shared live video ---------- */
-const Video=window.DessieCamera?window.DessieCamera.create({
-  getClient:async()=>{await sb();return SB},config:CFG,myId,toast,channelPrefix:"vid_"
-}):{on:false,pending:false,stop(){},_reconnectAll(){},_checkAll(){},videoButtonHTML(){return ""},wireVideoButton(){}};
+const Video={on:false,pending:false,stop(){},_reconnectAll(){},_checkAll(){},videoButtonHTML(){return ""},wireVideoButton(){}};
 function videoButtonHTML(){return Video.videoButtonHTML()}
 function wireVideoButton(room,getName){return Video.wireVideoButton(room,getName)}
 
@@ -1210,6 +1207,8 @@ document.addEventListener("visibilitychange",()=>{ if(!document.hidden&&ON&&room
 function onlineBoot(){ if(!Online.ready())return; const h=(location.hash||"").replace("#","").toUpperCase(), explicit=/^[A-Z]{5}$/.test(h); if(!explicit&&new URLSearchParams(location.search).get("fresh")==="1")return;
   const saved=Online.lsGet("room_thirty",null), code=explicit?h:saved; if(!code)return;
   const r=new Online.Room("thirty"); r.join(code).then(()=>{ if(r.me()){room=r;ON=true;room.on(oOn);Online.setHash(room.code);oOn(room.state,null,true)} else if(!h)Online.lsSet("room_thirty",null)}).catch(()=>Online.lsSet("room_thirty",null)) }
+
+if(typeof window!=="undefined"&&window.DessieStageControls)DessieStageControls.attachHost({game:"thirty",getRoom:()=>ON?room:null});
 
 initSetup();
 onlineBoot();

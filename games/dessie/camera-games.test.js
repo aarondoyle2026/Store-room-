@@ -10,41 +10,27 @@ function adapter(source) {
   return source.slice(source.indexOf('/* ---------- shared live video ---------- */'), source.indexOf('window.Online='));
 }
 
-test('all six games load the shared camera client before the online layer', () => {
+test('phone player pages load no camera resources and retain no capture implementation', () => {
   for (const slug of slugs) {
     const source = html(slug);
-    assert.match(source.slice(0, source.indexOf('</head>')), /href="dessie\/camera\.css\?/);
-    assert.ok(source.indexOf('src="dessie/camera.js?') < source.indexOf('/* ===== Games Press online layer'));
-    assert.equal(source.includes('navigator.mediaDevices.getUserMedia'), false, slug + ' delegates permission handling');
-    assert.equal(source.includes('/* ---------- live video ---------- */'), false, slug + ' has no stale duplicate camera implementation');
+    assert.doesNotMatch(source, /(?:src|href)="dessie\/camera\.(?:js|css)/, slug + ' uses laptop cameras');
+    assert.equal(source.includes('navigator.mediaDevices.getUserMedia'), false, slug + ' never requests phone media');
   }
 });
 
-test('each adapter reuses its room client and delegates camera controls without starting capture', async () => {
+test('player controls cannot start a call even when a camera engine is available', () => {
   for (const slug of slugs) {
-    const calls = [], client = {}, room = { code: 'ABCDE' }, getName = () => 'Player';
-    const video = {
-      videoButtonHTML() { calls.push('html'); return '<button>Join cameras</button>'; },
-      wireVideoButton(...args) { calls.push(args); }
-    };
-    let options;
     const context = {
-      window: { DessieCamera: { create(value) { options = value; return video; } } },
-      CFG: { url: 'https://example.test', key: 'public' }, myId: 'player', SB: client,
-      sb: async () => calls.push('client'), toast() {}
+      window: { DessieCamera: { create() { throw Error('Phone requested a camera call'); } } },
+      sb() { throw Error('Phone controls opened camera signalling'); }
     };
     vm.createContext(context); vm.runInContext(adapter(html(slug)), context);
-    assert.equal(options.channelPrefix, 'vid_');
-    assert.equal(options.myId, 'player');
-    assert.equal(await options.getClient(), client);
-    assert.equal(context.videoButtonHTML(), '<button>Join cameras</button>');
-    context.wireVideoButton(room, getName);
-    assert.deepEqual(calls, ['client', 'html', [room, getName]]);
-    assert.equal(Object.keys(video).includes('start'), false, 'adapter never needs automatic capture');
+    assert.equal(context.videoButtonHTML(), '', slug + ' renders no phone camera button');
+    assert.doesNotThrow(() => context.wireVideoButton({ code: 'ABCDE' }, () => 'Player'));
   }
 });
 
-test('a failed optional camera script does not prevent game controls from loading', () => {
+test('room controls remain compatible without a camera SDK on the phone', () => {
   for (const slug of slugs) {
     const context = { window: {} };
     vm.createContext(context); vm.runInContext(adapter(html(slug)), context);
@@ -53,17 +39,15 @@ test('a failed optional camera script does not prevent game controls from loadin
   }
 });
 
-test('leaving a room cancels capture even while camera permission is still pending', () => {
+test('leaving a phone room clears its state without needing a camera SDK', () => {
   for (const slug of slugs) {
     const source = html(slug), match = source.match(/Room\.prototype\.leave=function\(\)\{[\s\S]*?\};/);
     assert.ok(match, slug);
-    let stopped = 0;
     function Room() { this.code = 'ABCDE'; this.state = {}; this.ver = 4; }
-    const context = { Room, SB: null, lsSet() {}, Video: { on: false, pending: true, stop() { stopped++; } } };
-    vm.createContext(context); vm.runInContext(match[0], context);
+    const context = { Room, SB: null, lsSet() {} };
+    vm.createContext(context); vm.runInContext(adapter(source) + match[0], context);
     const room = new Room(); room.leave();
-    assert.equal(stopped, 1, slug);
-    assert.equal(room.code, null);
+    assert.equal(room.code, null); assert.equal(room.state, null); assert.equal(room.ver, 0);
   }
   const source = html('harbour'), block = source.match(/function leaveRoom\(\)\{[\s\S]*?\n\}/);
   let stopped = 0;

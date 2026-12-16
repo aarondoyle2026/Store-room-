@@ -176,8 +176,11 @@ body.has-video .btilt{transform:rotateX(18deg)}
 .mk[aria-pressed="true"]{border-color:var(--pc);background:color-mix(in srgb,var(--pc) 18%,transparent)}.mk[aria-pressed="true"] span{color:#6fbf9a}
 .ptot{display:flex;flex-wrap:wrap;gap:6px 14px;font-weight:700;color:var(--muted)}.ptot i{display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--pc);margin-right:6px}
 .ptot b{color:var(--text);font-variant-numeric:tabular-nums}.ptot.big{font-size:18px}
+/* Laptop-hosted sessions keep public show controls on the shared screen. */
+.quiz-answer-phone #ostart,.quiz-answer-phone #spin,.quiz-answer-phone #next,.quiz-answer-phone #pnext,.quiz-answer-phone #pround,.quiz-answer-phone #pfinal,.quiz-answer-phone #show,.quiz-answer-phone #again,.quiz-answer-phone #skip,.quiz-answer-phone #quit,.quiz-answer-phone #quit2{display:none!important}
+.quiz-answer-phone .q{font-size:clamp(20px,5vw,27px)}
+.phone-stage-note{padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:rgba(111,191,154,.09);color:var(--muted);font-size:13px;font-weight:600;text-align:center}
 </style>
-<link rel="stylesheet" href="dessie/camera.css?v=dessie-cameras-1">
 </head>
 <body>
 <script src="dessie/quiz.js"></script>
@@ -189,7 +192,7 @@ body.has-video .btilt{transform:rotateX(18deg)}
 
 <script>window.HB_ONLINE=window.HB_ONLINE||null;</script>
 <script src="online-config.js"></script>
-<script src="dessie/camera.js?v=dessie-cameras-1"></script>
+<script src="dessie/stage-controls.js?v=laptop-show-1"></script>
 <script>
 /* ===== Games Press online layer: rooms (Supabase) + live video (WebRTC) ===== */
 (function(){
@@ -206,7 +209,7 @@ function sb(){
   if(!ready())return Promise.reject(new Error("Online play isn't set up on this site yet."));
   return new Promise((res,rej)=>{const go=()=>{SB=window.supabase.createClient(CFG.url,CFG.key,{realtime:{params:{eventsPerSecond:30}}});res(SB)};
     if(window.supabase)return go();
-    const s=document.createElement("script");s.src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js";
+    const s=document.createElement("script");s.src="dessie/vendor/supabase-2.45.4.min.js";
     s.onload=go;s.onerror=()=>rej(new Error("Couldn't reach the online service. Check your connection."));document.head.appendChild(s)});
 }
 let toastT;
@@ -380,9 +383,8 @@ function playersHTML(room,o){
 function setHash(code){try{history.replaceState(null,"",code?"#"+code:location.pathname+location.search)}catch(e){}}
 
 /* ---------- shared live video ---------- */
-const Video=window.DessieCamera?window.DessieCamera.create({
-  getClient:async()=>{await sb();return SB},config:CFG,myId,toast,channelPrefix:"vid_"
-}):{on:false,pending:false,stop(){},_reconnectAll(){},_checkAll(){},videoButtonHTML(){return ""},wireVideoButton(){}};
+/* Cameras live on the shared laptop screen; phones keep only answer and game controls. */
+const Video={on:false,pending:false,stop(){},_reconnectAll(){},_checkAll(){},videoButtonHTML(){return ""},wireVideoButton(){}};
 function videoButtonHTML(){return Video.videoButtonHTML()}
 function wireVideoButton(room,getName){return Video.wireVideoButton(room,getName)}
 
@@ -5164,6 +5166,7 @@ function startGame(){
 
 function pickDeck(prev){const d=G.decks;if(d.length===1)return d[0];let k;do{k=d[Math.floor(Math.random()*d.length)]}while(k===prev);return k}
 const GAME=()=>G&&G.game||"wheel";
+const sharedQuizScreen=()=>ON&&/(?:[?&])(?:quiet|screen)=1(?:&|$)/.test(location.search);
 /* ---------- pieces ---------- */
 function pieSVG(team){
   const n=G.decks.length, r=20;
@@ -5244,7 +5247,7 @@ function ask(deckId,forceHard){
   if(!pool.length){G.used[deckId]=[];pool=src}
   const line=pool[Math.floor(Math.random()*pool.length)]; G.used[deckId].push(line.split("|")[0]);
   const parts=line.split("|");
-  G.cur={deck:deckId,hard:hard.includes(line),q:parts[0],a:parts[1],opts:shuffle(parts.slice(1)),pick:null,shown:false,ok:null,ends:G.timer?Date.now()+G.timer*1000:0};
+  G.cur={deck:deckId,category:d.name,hard:hard.includes(line),q:parts[0],a:parts[1],opts:shuffle(parts.slice(1)),pick:null,shown:false,ok:null,ends:G.timer?Date.now()+G.timer*1000:0};
   G.phase="question"; G.teams[G.turn].asked++; save(); render();
 }
 function renderQuestion(){
@@ -5272,7 +5275,8 @@ function renderQuestion(){
     <div class="qcard" style="--dc:${d.c}">
       <div class="kind"><span>${esc(d.name)}${c.hard?" · Harder":""}</span><span>${esc(t.name)}${GAME()==="wheel"&&has?" · already has this slice":GAME()==="board"&&G.target!=null?` · ${G.star?"★ Star · ":""}for square ${G.target===G.squares.length-1?"Finish":G.target}`:GAME()==="score"?` · ${c.hard?"2 points":"1 point"}`:""}</span></div>
       ${G.timer&&!done?`<div class="tbar"><div id="tb"></div></div>`:""}
-      <div class="q">${esc(c.q)}</div>
+      <div class="q">${sharedQuizScreen()?(done?"Result on the shared screen":"Question on the shared screen"):esc(c.q)}</div>
+      ${sharedQuizScreen()?`<p class="hint" style="margin:0 0 14px">${done?"The result is shown above your choices.":"Read the laptop screen, then tap your answer here."}</p>`:""}
       ${body}
     </div>
     ${foot}
@@ -5422,7 +5426,7 @@ function pubDraw(){
   const src=lv==="easy"?d.q:lv==="hard"?(hard.length?hard:d.q):d.q.concat(hard);
   G.used[d.id]=(G.used[d.id]||[]).filter(x=>typeof x==="string"); let pool=src.filter(l=>!G.used[d.id].includes(l.split("|")[0])); if(!pool.length){G.used[d.id]=[];pool=src}
   const line=pool[Math.floor(Math.random()*pool.length)]; G.used[d.id].push(line.split("|")[0]); const parts=line.split("|");
-  G.qs.push({r:G.roundNo,deck:d.id,q:parts[0],a:parts[1]}); G.qi=G.qs.length-1; G.phase="pubq"; beep(660,.1,"triangle"); save(); render() }
+  G.qs.push({r:G.roundNo,deck:d.id,category:d.name,q:parts[0],a:parts[1]}); G.qi=G.qs.length-1; G.phase="pubq"; beep(660,.1,"triangle"); save(); render() }
 function pubNext(){ if(ON&&!canAct())return; pubFlush();
   if(pubRoundQs(G.roundNo).length<PUB_Q)return pubDraw();
   if(G.roundNo<G.nRounds){G.phase="pubBreak";save();return render()}
@@ -5441,7 +5445,8 @@ function renderPub(){
     const q=G.qs[G.qi], rq=pubRoundQs(rn), n=rq.length, me=myTeam(), last=n>=PUB_Q;
     body=`<div class="qcard" style="--dc:${deckById(q.deck).c}">
         <div class="kind"><span>Round ${rn} · ${esc(deckById(q.deck).name)}</span><span>Question ${n} of ${PUB_Q}</span></div>
-        <div class="q">${esc(q.q)}</div></div>
+        <div class="q">${sharedQuizScreen()?"Question on the shared screen":esc(q.q)}</div>
+        ${sharedQuizScreen()?'<p class="hint" style="margin:0">Read the laptop screen and type your team’s answer below.</p>':""}</div>
       ${ON&&me!=null?`<div class="panel psheet" style="--pc:${G.teams[me].color}"><span class="label">${esc(G.teams[me].name)} · answer sheet · round ${rn}</span>
           ${rq.map((x,k)=>`<label class="prow${x.i===G.qi?" cur":""}"><b>${k+1}</b><input id="pa${x.i}" data-i="${x.i}" value="${esc(ansOf(me,x.i))}" placeholder="${x.i===G.qi?"Type your answer":"No answer yet"}" autocomplete="off" autocapitalize="off" spellcheck="false"></label>`).join("")}
           <p class="hint" style="margin:0;color:var(--muted)">Anyone on your team can type here. Other teams can't see it until marking.</p></div>`
@@ -5504,7 +5509,7 @@ function confetti(){
     if(t-t0<4500)requestAnimationFrame(f);else{cx.clearRect(0,0,cv.width,cv.height);cv.hidden=true}})(t0);
 }
 /* ---------- online play ---------- */
-let room=null, ON=false, editing=false, animSpin=0;
+let room=null, ON=false, editing=false, animSpin=0, stagePublicAction=false;
 const clone=o=>JSON.parse(JSON.stringify(o));
 const _store_save=save;
 save=function(){ if(!ON||!room)return _store_save(); if(!G)return;
@@ -5512,12 +5517,12 @@ save=function(){ if(!ON||!room)return _store_save(); if(!G)return;
   room.update(s=>{if(s.g&&(s.g.seq||0)!==base)return false; s.g=snap; s.phase="game"}) };
 const oMe=()=>room&&room.me();
 const oPlayersOn=i=>room?room.state.players.filter(p=>p.team===i):[];
-function canAct(){ if(!ON)return true; if(G&&G.game==="pub")return room.isHost(); const me=oMe(); if(!me)return false; return me.team===G.turn||!oPlayersOn(G.turn).length }
+function canAct(){ if(!ON)return true; if(stagePublicAction&&room&&room.isHost())return true; if(G&&G.game==="pub")return room.isHost(); const me=oMe(); if(!me)return false; return me.team===G.turn||!oPlayersOn(G.turn).length }
 function canJudge(){ if(!ON)return true; const me=oMe(); if(!me)return false; const others=room.state.players.filter(p=>p.team!==G.turn); return others.length?me.team!==G.turn:true }
 function obar(){ return `<div class="obar"><span class="label">Room <b style="color:var(--x-gold)">${esc(room.code)}</b>${oMe()?` · ${esc(oMe().name)}`:""}</span><span style="display:flex;gap:8px;align-items:center">${Online.videoButtonHTML()}<button class="alt" id="oLeave">Leave</button></span></div>` }
 function oWireBar(){ const me=oMe(); Online.wireVideoButton(room,()=>me?me.name:"Guest"); $("oLeave").onclick=oLeave }
 function oDecorate(){
-  if(!ON||!room)return; const wrap=app.querySelector(".wrap"); if(!wrap)return;
+  if(!ON||!room)return; document.body.classList.toggle("quiz-answer-phone",sharedQuizScreen()); const wrap=app.querySelector(".wrap"); if(!wrap)return;
   wrap.insertAdjacentHTML("afterbegin",obar()); oWireBar();
   if(!G)return;
   const act=canAct(), judge=canJudge(), host=room.isHost(), t=G.teams[G.turn], names=oPlayersOn(G.turn).map(p=>p.name);
@@ -5532,6 +5537,7 @@ function oDecorate(){
   const note=pubNote?pubNote:!act&&(G.phase==="spin"||G.phase==="question")&&(G.mode==="mc"||G.phase==="spin")?`${esc(t.name)} is playing. Watch along.`
     :G.phase==="over"&&!host?"Waiting for the host to start a rematch.":"";
   if(note)wrap.insertAdjacentHTML("beforeend",`<p class="onote">${note}</p>`);
+  if(sharedQuizScreen())wrap.insertAdjacentHTML("beforeend",'<p class="phone-stage-note">Questions, categories and scores are on the laptop. Use this phone to answer.</p>');
   // remote spin: play the wheel animation the spinner started
   if(G.phase==="spin"&&G.spinAt&&animSpin!==G.spinAt&&Date.now()-G.spinAt<4300){
     animSpin=G.spinAt; const w=$("wheel"),left=4300-(Date.now()-G.spinAt); if($("spin"))$("spin").disabled=true; $("cat").textContent="…";
@@ -5549,7 +5555,7 @@ function oDecorate(){
 {const s0=spin; spin=function(){ if(ON&&!canAct())return; const before=G.rot; s0(); if(ON&&spinning){G.prevRot=before; G.spinK=G.decks.findIndex((id,i)=>{const seg=360/G.decks.length,ang=((360-(((G.rot%360)+360)%360))%360);return ang>=i*seg&&ang<(i+1)*seg}); G.spinAt=Date.now(); animSpin=G.spinAt; save()} }}
 
 function oOnlineBox(){ const box=$("onlineBox"); if(!box)return; if(ON){box.innerHTML="";return}
-  box.innerHTML=`<div class="panel">${Online.joinPanelHTML({title:"Play online · each team on their own phone or laptop"})}</div>`;
+  box.innerHTML=`<div class="panel">${Online.joinPanelHTML({title:"Phone answers · shared laptop quiz"})}</div>`;
   Online.wireJoinPanel({onCreate:oCreate,onJoin:oJoin}) }
 {const rs=renderSetup; renderSetup=function(){ rs();
   const hdr=app.querySelector("header"); if(hdr&&!ON)hdr.insertAdjacentHTML("afterend",'<div id="onlineBox"></div>');
@@ -5568,16 +5574,16 @@ async function oJoin(code,name){ room=new Online.Room("quiz"); await room.join(c
   if(!room.me()&&name)await room.update(s=>{s.players=s.players||[];if(s.players.some(p=>p.id===Online.myId))return false;s.players.push({id:Online.myId,name,team:teamFor(s)})});
   Online.setHash(room.code); oOn(room.state,null,true) }
 function oLeave(){ if(room){ if(room.state.phase==="lobby"&&room.me())room.update(s=>{s.players=s.players.filter(p=>p.id!==Online.myId)}); room.leave() }
-  room=null; ON=false; editing=false; G=store.get("game",null); cfg=Object.assign(cfg,store.get("cfg",{})); Online.setHash(""); renderSetup() }
+  room=null; ON=false; editing=false; document.body.classList.remove("quiz-answer-phone"); G=store.get("game",null); cfg=Object.assign(cfg,store.get("cfg",{})); Online.setHash(""); renderSetup() }
 function oOn(s,old,remote){ if(!ON||!room)return;
   if(s.phase==="lobby"){ G=null; if(!editing)renderLobby(); return }
   if(!remote&&old&&old.phase==="game")return;   // our own move, already drawn
   if(G&&s.g&&s.g.game==="pub"&&G.game==="pub"&&(s.g.seq||0)===(G.seq||0)){pubBadges();return}  // only answer sheets changed
   editing=false; G=clone(s.g); render() }
 function renderLobby(){
-  clearInterval(tick); const s=room.state, me=oMe(), host=room.isHost(), c=s.cfg;
+  clearInterval(tick); document.body.classList.toggle("quiz-answer-phone",sharedQuizScreen()); const s=room.state, me=oMe(), host=room.isHost(), c=s.cfg;
   app.innerHTML=`<div class="wrap">${obar()}
-    <header><h1>The Big Night <span>Quiz</span></h1><p class="lede">Pick your team. When it's your team's turn you spin and answer. Everyone else watches along live.</p></header>
+    <header><h1>The Big Night <span>Quiz</span></h1><p class="lede">Pick your team. Read the questions on the shared laptop screen and answer here when it is your turn.</p></header>
     ${Online.shareHTML(room)}
     <div class="panel"><span class="label">Teams</span>
       ${c.teams.map((t,i)=>{const ps=s.players.filter(p=>p.team===i),mine=me&&me.team===i;return `<button class="oteam" data-t="${i}" style="--pc:${COLORS[i]}" aria-pressed="${mine}"><span class="av">${chSVG(t.char)}</span><span><b>${esc(t.name||NAMES[i]+" team")}</b><small>${ps.length?ps.map(p=>esc(p.name)).join(", "):"Nobody yet"}</small></span><em>${mine?"Your team":"Join"}</em></button>`}).join("")}
@@ -5586,6 +5592,7 @@ function renderLobby(){
       <p style="margin:0;color:var(--muted)">${c.mode==="mc"?"Four options":"Open answer, the other teams check it"} · ${({easy:"Easier",mixed:"Mixed",hard:"Harder"})[c.level||"mixed"]} · ${c.timer?c.timer+"s per question":"No time limit"}</p>
       ${host?'<button class="alt" id="oedit">Change teams or decks</button>':""}</div>
     ${host?`<button class="go" id="ostart">Start the quiz</button>`:`<p class="onote">Waiting for the host to start…</p>`}
+    ${sharedQuizScreen()?'<p class="phone-stage-note">Choose your team here. Start the quiz from the shared laptop screen.</p>':""}
   </div>`;
   oWireBar(); Online.wireShare(room);
   app.querySelectorAll(".oteam").forEach(b=>b.onclick=()=>{const i=+b.dataset.t;room.update(x=>{const p=x.players.find(p=>p.id===Online.myId);if(!p||p.team===i)return false;p.team=i})});
@@ -5635,6 +5642,28 @@ const dessieRenderLobby=renderLobby;
 renderLobby=function(){const result=dessieRenderLobby.apply(this,arguments);if(room)dessieCue(room.state,room.isHost(),"lobby",false,room.code);return result};
 /* ---------- End Dessie public hosting ---------- */
 
+/* The host phone remains the coordinator; the laptop sends only public show actions. */
+function quizStageActions(){
+  if(!ON||!room||!room.isHost()||editing)return [];
+  const s=room.state||{}, phase=s.phase==="lobby"?"lobby":G&&G.phase;
+  if(s.phase!=="lobby"&&(!G||!s.g||G.phase!==s.g.phase||(G.seq||0)!==(s.g.seq||0)))return [];
+  let ids=[];
+  if(phase==="lobby")ids=["ostart"];
+  else if(phase==="spin"||phase==="roundEnd"){if(!spinning&&!rolling)ids=["spin"]}
+  else if(phase==="question"&&G.mode==="open"&&G.cur&&!G.cur.shown)ids=["show"];
+  else if(phase==="result")ids=["next"];
+  else if(phase==="pubq")ids=["pnext"];
+  else if(phase==="pubBreak")ids=["pround"];
+  else if(phase==="mark")ids=["pfinal"];
+  else if(phase==="over")ids=["again"];
+  return ids.filter(id=>$(id)&&typeof $(id).onclick==="function").map(id=>({id,label:String($(id).textContent||id).trim().slice(0,80)}));
+}
+function quizStageExecute(action){
+  if(!quizStageActions().some(item=>item.id===action))return false;
+  const button=$(action);stagePublicAction=true;
+  try{button.onclick();return true}finally{stagePublicAction=false}
+}
+if(window.DessieStageControls)DessieStageControls.attachHost({game:"quiz",getRoom:()=>ON?room:null,getActions:quizStageActions,execute:quizStageExecute});
 renderSetup();
 onlineBoot();
 </script>

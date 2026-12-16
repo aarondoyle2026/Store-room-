@@ -25,7 +25,7 @@ function fixture() {
 }
 test('location displays a shared room without joining as a player or requesting a camera', () => {
   const f=fixture();
-  assert.equal(f.ids['game-display'].src,'tv.html?game=thirty&embed=1&location=1#ABCDE');
+  assert.equal(f.ids['game-display'].src,'tv.html?game=thirty&embed=1&location=1&v=laptop-show-1#ABCDE');
   assert.equal(f.ids['start-location-camera'].disabled,true);
   assert.equal(f.calls.length,0); assert.equal(f.starts.length,0);
 });

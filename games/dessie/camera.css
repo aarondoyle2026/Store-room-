@@ -13,3 +13,10 @@
 .vbar.dc-inline{position:relative;inset:auto;width:100%;height:100%;min-height:250px;z-index:auto;box-shadow:none;border-radius:14px;padding:10px}
 .vbar.dc-inline .vtiles{min-height:190px}.vbar.dc-inline.dc-minimized{height:auto;min-height:0}.vbar.dc-minimized .vtiles{display:none}
 @media(max-width:650px){.vbar.dc-inline{min-height:230px}.vbar.dc-inline .vtiles{min-height:170px}.vbar .vctl button{font-size:10px;padding:7px 5px}}
+/* Laptop calls devote their camera rail to the other locations. */
+.vbar[data-remote-priority="true"] .vt.me[hidden]{display:none!important}
+.vbar[data-remote-priority="true"].dc-inline{min-height:0}
+.vbar[data-remote-priority="true"].dc-inline .vtiles{min-height:0;flex:1;grid-auto-rows:minmax(0,1fr)}
+.vbar.dc-remote-active .vtiles{align-content:stretch}
+.vbar.dc-remote-stack .vtiles{grid-template-columns:minmax(0,1fr)}
+.vbar.dc-remote-active:not(.dc-remote-stack)[data-remote-count="3"] .vtiles>.vt:not(.me):last-child{grid-column:1/-1}
