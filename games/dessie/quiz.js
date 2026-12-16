@@ -8,7 +8,7 @@
   function text(value, limit) { return typeof value === "string" ? value.replace(/[\u0000-\u001f\u007f]/g, "").slice(0, limit || 80) : ""; }
   function number(value) { return typeof value === "number" && isFinite(value) ? value : null; }
   function count(value) { return Math.max(0, Math.floor(number(value) || 0)); }
-  var categories = { gk: "General Knowledge", hist: "History", places: "Places", people: "Famous People", music: "Musicians", stars: "Film Stars", disney: "Disney Films", friends: "Friends", bbt: "Big Bang Theory", marvel: "Marvel Films", romcom: "Rom-Coms 90s & 00s", "80s": "The 80s", "90s": "The 90s", "00s": "The 2000s", "10s": "The 2010s", sci: "Science & Nature", sport: "Sport", ireland: "Ireland", food: "Food & Drink", tv: "TV Shows", hp: "Harry Potter", animals: "Animals" };
+  var categories = { gk: "General Knowledge", hist: "History", places: "Places", people: "Famous People", music: "Musicians", stars: "Film Stars", disney: "Disney Films", simpsons: "The Simpsons", friends: "Friends", bbt: "Big Bang Theory", marvel: "Marvel Films", romcom: "Rom-Coms 90s & 00s", "80s": "The 80s", "90s": "The 90s", "00s": "The 2000s", "10s": "The 2010s", sci: "Science & Nature", sport: "Sport", ireland: "Ireland", food: "Food & Drink", tv: "TV Shows", hp: "Harry Potter", animals: "Animals" };
   function category(question) { return text(question.category) || categories[text(question.deck)] || text(question.deck) || "The Big Night Quiz"; }
   function rows(teams, mode) {
     return (Array.isArray(teams) ? teams : []).filter(function (team) { return text(object(team).name); }).map(function (team) {

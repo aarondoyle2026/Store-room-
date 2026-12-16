@@ -183,7 +183,10 @@ body.has-video .btilt{transform:rotateX(18deg)}
 </style>
 </head>
 <body>
-<script src="dessie/quiz.js"></script>
+<script src="data/tv-simpsons.js?v=tv-comedy-1"></script>
+<script src="data/tv-friends.js?v=tv-comedy-1"></script>
+<script src="data/tv-big-bang.js?v=tv-comedy-1"></script>
+<script src="dessie/quiz.js?v=tv-comedy-1"></script>
 <script src="dessie/host.js?v=seanie-1" data-dessie-game="quiz"></script>
 
 
@@ -5068,10 +5071,23 @@ XQ.stars.push("Who played Willy Wonka in the 2005 film 'Charlie and the Chocolat
 
 DECKS.forEach(d=>{d.q=d.q.concat(XQ[d.id]||[]);d.h=d.h.concat(XH[d.id]||[])});
 
-const SHORT={gk:"General",hist:"History",places:"Places",people:"People",music:"Music",stars:"Film Stars",disney:"Disney",friends:"Friends",bbt:"Big Bang",marvel:"Marvel",romcom:"Rom-Coms",
+/* Add the refreshed TV material without removing existing decks or saved room IDs. */
+const TV_COMEDY_IDS=["simpsons","friends","bbt"];
+function tvQuestionKey(row){return String(row).split("|")[0].normalize("NFKC").toLowerCase().replace(/[‘’]/g,"'").replace(/[^a-z0-9']/g,"")}
+TV_COMEDY_IDS.forEach(id=>{
+  const pack=window.SeanieTVPacks&&window.SeanieTVPacks[id];
+  if(!pack||!pack.quiz)return;
+  let deck=DECKS.find(d=>d.id===id);
+  if(!deck){deck={id,name:pack.name,c:pack.color,q:[],h:[]};DECKS.push(deck)}
+  const seen=new Set([...(deck.q||[]),...(deck.h||[])].map(tvQuestionKey));
+  function fresh(rows){return (Array.isArray(rows)?rows:[]).filter(row=>{if(typeof row!=="string")return false;const parts=row.split("|"),key=tvQuestionKey(row);if(parts.length!==5||parts.some(part=>!part.trim())||new Set(parts.slice(1).map(part=>part.trim().toLowerCase())).size!==4||seen.has(key))return false;seen.add(key);return true})}
+  deck.q=(deck.q||[]).concat(fresh(pack.quiz.easy));deck.h=(deck.h||[]).concat(fresh(pack.quiz.hard));
+});
+
+const SHORT={gk:"General",hist:"History",places:"Places",people:"People",music:"Music",stars:"Film Stars",disney:"Disney",simpsons:"Simpsons",friends:"Friends",bbt:"Big Bang",marvel:"Marvel",romcom:"Rom-Coms",
  "80s":"80s","90s":"90s","00s":"2000s","10s":"2010s",sci:"Science",sport:"Sport",ireland:"Ireland",food:"Food",tv:"TV",hp:"Potter",animals:"Animals"};
 const PRESETS={"Classic six":["gk","hist","places","sci","sport","music"],"Pop culture":["disney","friends","bbt","marvel","romcom","tv"],"Decades":["80s","90s","00s","10s"],
- "Irish night":["ireland","gk","sport","music","hist","food"],"Film & TV":["stars","disney","marvel","romcom","friends","tv"],"Brainbox":["gk","hist","sci","places","people","animals"]};
+ "Irish night":["ireland","gk","sport","music","hist","food"],"Film & TV":["stars","disney","marvel","romcom","friends","tv"],"Brainbox":["gk","hist","sci","places","people","animals"],"TV Comedy Night":TV_COMEDY_IDS.filter(id=>DECKS.some(deck=>deck.id===id))};
 const COLORS=["#e4776b","#5ba3d9","#6fbf9a","#d9a441","#9b87d6","#d08a5a"];
 const NAMES=["Red","Blue","Green","Gold","Purple","Copper"];
 const $=id=>document.getElementById(id);
@@ -5096,7 +5112,7 @@ const PUB_R=5, PUB_Q=10;
 const BOARD_LEN={short:12,standard:18,long:24};
 const PER_ROUND=5;
 const isStar=i=>G.squares&&i>0&&i<G.squares.length-1&&i%5===0;
-const deckLimits=()=>cfg.game==="score"||cfg.game==="pub"?[1,22]:[2,8];
+const deckLimits=()=>cfg.game==="score"||cfg.game==="pub"?[1,DECKS.length]:[2,8];
 let save=()=>store.set("game",G);
 const saveCfg=()=>store.set("cfg",cfg);
 
