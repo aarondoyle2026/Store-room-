@@ -29,7 +29,7 @@
     }
     function links() {
       var invite = new win.URL("laptop.html", win.location.href), phone = new win.URL("play.html", win.location.href);
-      invite.search = "?v=buzzer-connect-1" + (local ? "&local=1" : ""); phone.search = invite.search;
+      invite.search = "?v=phone-camera-1" + (local ? "&local=1" : ""); phone.search = invite.search;
       invite.hash = activeCode; phone.hash = activeCode;
       $("invite-link").href = invite.href; $("invite-link").textContent = invite.href;
       $("phone-link").href = phone.href; $("phone-link").textContent = phone.href;
@@ -52,7 +52,7 @@
       $("room-hint").textContent = role === "host" ? "Click Open the studio below, then invite the other laptop locations and phone players." : "This screen follows the first studio. Players answer on their phones.";
       $("host-note").hidden = role !== "host";
       $("voice-button").hidden = role === "host";
-      $("show-frame").src = role === "host" ? "index.html?laptop=1&embed=1&v=buzzer-connect-1" + suffix : "watch.html?laptop=1&embed=1&v=buzzer-connect-1" + suffix + "#" + nextCode;
+      $("show-frame").src = role === "host" ? "index.html?laptop=1&embed=1&v=phone-camera-1" + suffix : "watch.html?laptop=1&embed=1&v=phone-camera-1" + suffix + "#" + nextCode;
       if (role === "guest") { setRoom(nextCode, false); }
     }
     $("host-button").onclick = function () { enter("host", ""); };

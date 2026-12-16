@@ -7,7 +7,7 @@ const source = fs.readFileSync(path.join(__dirname, 'play.js'), 'utf8');
 
 // Run the actual phone controller while delaying or dropping network messages.
 function phone({ hash = '', saved = {} } = {}) {
-  const elements = {}, documentEvents = {}, windowEvents = {}, timers = new Map(), connections = [];
+  const elements = {}, documentEvents = {}, windowEvents = {}, timers = new Map(), connections = [], cameraEvents = [];
   let now = 100000, serial = 0;
   function element(id) {
     let html = '';
@@ -44,6 +44,8 @@ function phone({ hash = '', saved = {} } = {}) {
       CH: [{ id: 'c1', name: 'Róisín' }, { id: 'c2', name: 'Gloria' }], PCOL: ['blue', 'orange'], ACOL: ['blue', 'orange', 'green', 'yellow'], charSVG() { return '<svg></svg>'; } },
     Date: { now() { return now; } }, setInterval(fn, ms) { return timer(fn, ms, true); }, clearInterval(id) { timers.delete(id); },
     setTimeout(fn, ms) { return timer(fn, ms, false); }, clearTimeout(id) { timers.delete(id); },
+    CustomEvent: class { constructor(type, options) { this.type = type; this.detail = options.detail; } },
+    dispatchEvent(event) { if (event.type === "buzzer:state") cameraEvents.push(event.detail); },
     addEventListener(type, fn) { windowEvents[type] = fn; }
   };
   ctx.window = ctx; vm.createContext(ctx); vm.runInContext(source, ctx);
@@ -61,7 +63,7 @@ function phone({ hash = '', saved = {} } = {}) {
   function state(code = 'ABCD', includeMe = true) {
     return { k: 'st', s: { code, ph: 'lobby', len: 'std', ri: -1, cap: 'phone1', players: includeMe ? [{ id: 'phone1', name: 'Niamh', ch: 'c1', col: 'blue', score: 0 }] : [] } };
   }
-  return { elements, connections, windowEvents, documentEvents, document, timers, ctx, advance, state,
+  return { elements, connections, cameraEvents, windowEvents, documentEvents, document, timers, ctx, advance, state,
     current() { return connections.at(-1); }, join() { elements.go.onclick(); }, joins(connection = connections.at(-1)) { return connection.sent.filter(m => m.k === 'join'); } };
 }
 
@@ -140,4 +142,15 @@ test('leaving the page destroys the connection and timers; a restored page recon
   h.windowEvents.pageshow();
   assert.equal(h.connections.length, 2); h.current().status('SUBSCRIBED');
   assert.equal(h.joins().length, 1); assert.equal(h.timers.size, 1);
+});
+
+
+test('camera UI is enabled only after a player acknowledgement and closes while editing or leaving', () => {
+  const h = phone({ hash: '#ABCD' });
+  assert.equal(h.cameraEvents.at(-1).joined, false);
+  h.current().status('SUBSCRIBED'); h.current().receive(h.state());
+  assert.equal(h.cameraEvents.at(-1).joined, true); assert.equal(h.cameraEvents.at(-1).code, 'ABCD');
+  assert.equal(h.ctx.QSP.cameraInfo().id, 'phone1');
+  h.elements.edit.onclick(); assert.equal(h.cameraEvents.at(-1).joined, false); assert.equal(h.cameraEvents.at(-1).editing, true);
+  h.windowEvents.pagehide(); assert.equal(h.cameraEvents.at(-1).joined, false);
 });

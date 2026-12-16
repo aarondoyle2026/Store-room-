@@ -268,11 +268,12 @@
             try { stream = await media.getUserMedia({ audio: audio }); } catch (micError) { throw permissionError(micError, true); }
           }
           if (!current(stamp)) { stopTracks(stream); return false; }
+          if (options.initialMicrophone === false) { stream.getAudioTracks().forEach(function (track) { track.enabled = false; }); }
           V.local = stream; V.ice = await iceServers(stamp);
           if (!current(stamp)) { stopTracks(stream); return false; }
           V.chan = client.channel(prefix + code, { config: { broadcast: { self: false } } });
           await subscribe(stamp); if (!current(stamp)) { stopTracks(stream); return false; }
-          V.on = true; V.pending = false; V.status = "connected"; V.mic = true; V.cam = cameraOK && !!stream.getVideoTracks().length;
+          V.on = true; V.pending = false; V.status = "connected"; V.mic = options.initialMicrophone !== false; V.cam = cameraOK && !!stream.getVideoTracks().length;
           injectCSS(); controls(); tile(id, V.name, stream, true); buttonState(); levels();
           if (ui && splitLayout) { doc.body.classList.add("has-video"); }
           interval = win.setInterval(V._checkAll, 8000); send({ t: "hello", from: id, name: V.name });

@@ -701,7 +701,7 @@
       var ck = el.querySelector(".clock"); ck.textContent = S.final && S.final.clock[p.id] != null && rt() === "final" && S.ph !== "over" ? Math.ceil(S.final.clock[p.id] / 1000) + "s" : "";
     }
   }
-  function playURL() { return location.href.replace(/[#?].*$/, "").replace(/[^\/]*$/, "") + "play.html?v=buzzer-connect-1" + (/[?&]local=1/.test(location.search) ? "&local=1" : "") + "#" + S.code; }
+  function playURL() { return location.href.replace(/[#?].*$/, "").replace(/[^\/]*$/, "") + "play.html?v=phone-camera-1" + (/[?&]local=1/.test(location.search) ? "&local=1" : "") + "#" + S.code; }
   function renderMain(force) {
     var m = $("main"), r = rt(), key = S.ph + "|" + (S.q ? S.q.seq : "") + "|" + S.picked + "|" + S.thief + "|" + S.ri + "|" + S.len + "|" + (S.bomb ? S.bomb.holder : "");
     if (!force && key === mainKey && S.ph !== "lobby") { return; }

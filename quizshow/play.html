@@ -88,12 +88,23 @@ input{background:var(--cream);color:var(--navy);border-color:var(--gold)}input:f
 .lens button{background:var(--cream);color:var(--navy);border-color:var(--gold)}.lens button.on{background:#ffd23f;border-color:var(--navy)}
 .status{color:var(--cream)}
 </style>
+<link rel="stylesheet" href="../games/dessie/camera.css?v=phone-camera-1">
+<link rel="stylesheet" href="phone-camera.css?v=phone-camera-1">
 </head>
 <body>
-<div class="wrap" id="app"></div>
+<main class="wrap" id="phone-play-shell">
+  <div id="app"></div>
+  <aside id="phone-camera" aria-label="Camera call beside your buzzer" hidden>
+    <header class="phone-camera-heading"><strong>Cameras</strong><button id="phone-camera-join" type="button">Join cameras</button></header>
+    <p id="phone-camera-status" role="status">See the other locations while you play.</p>
+    <div id="phone-camera-mount"></div>
+  </aside>
+</main>
 <div class="status" id="status"></div>
 <script src="online-config.js"></script>
 <script src="qs-common.js?v=buzzer-connect-1"></script>
-<script src="play.js?v=buzzer-connect-1"></script>
+<script src="../games/dessie/camera.js?v=phone-camera-1"></script>
+<script src="phone-camera.js?v=phone-camera-1"></script>
+<script src="play.js?v=phone-camera-1"></script>
 </body>
 </html>
