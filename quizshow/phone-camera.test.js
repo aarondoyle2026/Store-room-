@@ -35,7 +35,7 @@ async function until(predicate, message) {
 
 // Exercise the real camera engine through the phone component. Only its video DOM
 // is suppressed; permission requests, signalling, microphone state and teardown run.
-function fixture({ media } = {}) {
+function fixture({ media, loaded = true } = {}) {
   const ids = ['phone-play-shell', 'app', 'phone-camera', 'phone-camera-join', 'phone-camera-status', 'phone-camera-mount', 'phone-camera-title'];
   const elements = Object.fromEntries(ids.map(id => [id, node()]));
   elements.app.innerHTML = '<button id="bz">BUZZ!</button>';
@@ -75,6 +75,7 @@ function fixture({ media } = {}) {
     setInterval(fn, ms) { timers.set(++timerID, { fn, ms, interval: true }); return timerID; }, clearInterval(id) { timers.delete(id); },
     DessieCamera: { create(options) { creations.push(options); const call = cameraEngine.create({ ...options, window: win, document: doc, ui: false }); calls.push(call); return call; } }
   });
+  const sdk = win.supabase; if (!loaded) delete win.supabase;
   const component = require('./phone-camera.js').mount(win);
   const detail = { code: 'ABCD', id: 'phone1', name: 'Niamh', joined: true, editing: false };
   function update(patch = {}) { win.fire('buzzer:state', { detail: { ...detail, ...patch } }); }
@@ -86,7 +87,7 @@ function fixture({ media } = {}) {
     await pending; await until(() => component.getCall()?.on, 'camera joined');
     return channels.at(-1);
   }
-  return { win, doc, elements, channels, calls, creations, mediaRequests, streams, peers, removed, timers, signals, component, update, click, connect,
+  return { win, doc, elements, channels, calls, creations, mediaRequests, streams, peers, removed, timers, signals, sdk, component, update, click, connect,
     get clientReads() { return clientReads; } };
 }
 
@@ -164,6 +165,16 @@ test('cancelling a pending permission request releases late media and stale comp
   assert.equal(f.channels.length, 0); assert.equal(f.component.getCall()?.on || false, false);
   assert.doesNotMatch(f.elements['phone-camera-join'].textContent, /leave|cancel/i);
   assert.equal(f.elements.app.innerHTML, '<button id="bz">BUZZ!</button>');
+});
+
+test('cancelling while the camera service is loading prevents a late script callback from requesting media', async t => {
+  const f = fixture({ loaded: false }); t.after(() => f.component.destroy()); f.update(); f.click();
+  await until(() => f.doc.head.children.length === 1, 'camera service loading');
+  const script = f.doc.head.children[0], lateLoad = script.onload;
+  assert.equal(new URL(script.src, f.win.location.href).origin, f.win.location.origin);
+  f.click(); f.win.supabase = f.sdk; lateLoad(); await flush();
+  assert.equal(f.clientReads, 0); assert.equal(f.mediaRequests.length, 0); assert.equal(f.channels.length, 0);
+  assert.equal(f.timers.size, 0); assert.equal(f.component.getCall(), null);
 });
 
 test('changing rooms while permission is pending stops late tracks and ignores the old error', async t => {
