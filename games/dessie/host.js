@@ -28,7 +28,7 @@
   function syncMotion() {
     actorBoxes.forEach(function (box) {
       box.setAttribute("data-dessie-timed", String(timed));
-      if (box !== figure) { box.hidden = timed; }
+      if (box !== figure) { box.hidden = timed && !(box.getAttribute && box.getAttribute("data-dessie-timed-visible") === "true"); }
     });
     if (timed || !speaker) { eachActor("setCue", "quiet"); eachActor("pause"); }
     else { eachActor("resume"); }

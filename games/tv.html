@@ -3,67 +3,73 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#171033">
-<title>Seanie on TV</title>
+<meta name="theme-color" content="#0e1225">
+<title>Seanie on the big screen</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="dessie/shell.css?v=locations-1">
-<style>body[data-location-embedded] .tv-header,body[data-location-embedded] .dh-menu{display:none!important}body[data-location-embedded] .tv-shell{padding:0 16px 18px}body[data-location-embedded] .tv-title{font-size:30px;margin-top:18px}</style>
+<link rel="stylesheet" href="dessie/stage.css?v=laptop-show-1">
+<link rel="stylesheet" href="dessie/boards.css?v=laptop-show-1">
+<link rel="stylesheet" href="dessie/harbour-board.css?v=laptop-show-1">
 </head>
 <body data-dessie-view="tv" data-dessie-menu="./">
-<script src="dessie/host.js?v=seanie-1" data-dessie-game="hub"></script>
+<script src="dessie/host.js?v=laptop-show-1" data-dessie-game="hub"></script>
 <div class="tv-shell">
   <header class="tv-header"><a class="night-brand" href="./"><span class="brand-star" aria-hidden="true">✦</span> SEANIE'S <b>GAME NIGHT</b></a><a class="back-menu" id="back-menu" href="./">← Choose another game</a></header>
   <main>
-    <h1 class="tv-title" id="game-title">Seanie on TV</h1>
-    <p class="tv-subtitle" id="game-description">Seanie and the scoreboard on the big screen. Game controls stay on your phones.</p>
+    <div class="tv-page-heading"><h1 class="tv-title" id="game-title">Seanie on the big screen</h1><p class="tv-subtitle" id="game-description">The game on your laptop. Answers on your phones.</p></div>
     <div id="tv-setup" class="tv-setup">
-      <section class="setup-panel">
-        <h2 class="step-heading"><span class="step-number">1</span> Start a room on your phone</h2>
-        <p>Scan this code. In the game, choose <b>Play online</b>, enter your name and <b>Create room</b>.</p>
+      <section class="setup-panel setup-open">
+        <span class="eyebrow">ONE ROOM · EVERY LOCATION</span>
+        <h2 class="step-heading">Let's get everyone in.</h2>
+        <p>Scan to set up the game on your phone. Choose <b>Play online</b> and <b>Create room</b>.</p>
         <div class="setup-performance"><div class="qr-link" id="setup-qr" aria-label="QR code to open the game on your phone"></div><div class="setup-actor" data-dessie-actor data-face="left" aria-hidden="true"><svg class="host" xmlns="http://www.w3.org/2000/svg"></svg><img class="spr" src="../quizshow/host/main.webp" alt=""></div></div>
         <a class="phone-link" id="setup-phone-link" href="#" target="_blank" rel="noopener">Open on your phone</a>
-        <p class="setup-detail">The first phone is the game host. Other players can join after the room is created. Start a new room for each game.</p>
+        <p class="setup-detail">The first phone manages the room. Keep it open while you play.</p>
       </section>
-      <section class="setup-panel">
-        <h2 class="step-heading"><span class="step-number">2</span> Connect the TV</h2>
-        <p>Enter the <b>five-letter room code</b> shown on the host's phone. Use your remote to pick letters below, or type the code.</p>
-        <form class="code-form" id="code-form"><label for="room-code" class="sr-only">Five-letter room code</label><input id="room-code" class="code-input" maxlength="5" pattern="[A-Za-z]{5}" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="ABCDE" aria-describedby="connect-status"><button class="night-btn" id="connect-button" type="submit">Connect</button></form>
-        <div id="code-keypad" class="keypad" role="group" aria-label="Room code remote keyboard"></div>
-        <p class="status-message" id="connect-status" role="status" aria-live="polite">Waiting for a room code.</p>
-        <p class="setup-detail">Use the players' phones to start and control the game. This screen follows the room without taking a player place.</p>
+      <section class="setup-panel setup-connect">
+        <span class="eyebrow">ALREADY HAVE A ROOM?</span><h2 class="step-heading">Bring it to the big screen.</h2>
+        <p>Type the five-letter code shown on the host's phone. Every laptop joins that same code.</p>
+        <form class="code-form" id="code-form"><label for="room-code" class="sr-only">Five-letter room code</label><input id="room-code" class="code-input" maxlength="5" pattern="[A-Za-z]{5}" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="ABCDE" aria-describedby="connect-status"><button class="night-btn" id="connect-button" type="submit">Join room →</button></form>
+        <div id="code-keypad" class="keypad" role="group" aria-label="Room code remote keyboard" hidden></div>
+        <p class="status-message" id="connect-status" role="status" aria-live="polite">Your game will appear here as soon as you connect.</p>
+        <div class="setup-callout"><span aria-hidden="true">✦</span><p>Questions, timers and scores belong here.<br>Players answer and make their private choices on phones.</p></div>
       </section>
     </div>
     <section id="tv-live" hidden aria-label="Live game progress">
       <div class="live-layout">
         <div class="stage-panel">
-          <div class="live-topline"><span class="connection-badge" id="live-connection" role="status">Connected</span><span class="room-badge">ROOM <b id="live-code"></b></span></div>
-          <div class="live-performance"><div class="live-copy"><h2 class="live-title" id="live-title">Ready when you are</h2>
-          <span class="live-phase" id="live-phase"></span>
-          <p class="live-summary" id="live-summary"></p>
-          <div class="live-timer" id="live-timer" aria-label="Time remaining" hidden></div></div><div class="live-actor" data-dessie-actor data-face="left" aria-hidden="true"><svg class="host" xmlns="http://www.w3.org/2000/svg"></svg><img class="spr" src="../quizshow/host/main.webp" alt=""></div></div>
+          <div class="live-topline"><span class="connection-badge" id="live-connection" role="status">Connected</span><span class="stage-game-name" id="stage-game-name"></span><span class="room-badge">ROOM <b id="live-code"></b></span></div>
+          <div class="live-performance"><div class="live-copy"><div class="stage-meta"><span class="live-phase" id="live-phase"></span><span id="live-progress" class="live-progress"></span></div><h2 class="live-title" id="live-title">Ready when you are</h2><p class="live-summary" id="live-summary"></p><div class="live-timer" id="live-timer" aria-label="Time remaining" hidden></div></div><div class="live-actor" data-dessie-actor data-dessie-timed-visible="true" data-face="left" aria-hidden="true"><svg class="host" xmlns="http://www.w3.org/2000/svg"></svg><img class="spr" src="../quizshow/host/main.webp" alt=""></div></div>
+          <div id="live-options" class="stage-options" aria-label="Answer choices" hidden></div>
+          <div id="live-answer" class="stage-answer" role="status" hidden></div>
+          <div id="live-public" class="stage-public" hidden></div>
+          <nav id="live-controls" class="stage-controls" aria-label="Show controls"></nav>
           <div class="score-grid" id="live-scores" aria-label="Scores"></div>
-          <p class="private-note">Private clues, cards and roles stay on the players' devices.</p>
+          <p class="private-note">Private clues, cards and roles stay on phones.</p>
         </div>
-        <aside class="live-phone-panel"><h3>Join the room</h3><div class="qr-link" id="live-qr" aria-label="QR code for players to join this room"></div><a id="live-phone-link" class="phone-link" href="#" target="_blank" rel="noopener">Open the game</a><p>The host's phone controls the game.</p><button class="night-btn secondary" id="disconnect-button" type="button">Connect a different room</button></aside>
+        <aside class="live-phone-panel"><h3>Players, join in.</h3><div class="qr-link" id="live-qr" aria-label="QR code for players to join this room"></div><a id="live-phone-link" class="phone-link" href="#" target="_blank" rel="noopener">Open the game</a><p>Answer on your phone. Watch the show here.</p><button class="night-btn secondary" id="disconnect-button" type="button">Change room</button></aside>
       </div>
     </section>
     <div class="tv-host-slot" data-dessie-host-slot></div>
-    <p class="tv-bottom-note">Seanie introduces the game and comments between turns. During timed guessing, he leaves you to it.</p>
+    <p class="tv-bottom-note">Your host, Seanie. Your game, together.</p>
   </main>
 </div>
-<noscript>This TV view needs JavaScript. Enable it and reload the page.</noscript>
+<noscript>This game display needs JavaScript. Enable it and reload the page.</noscript>
 <script src="online-config.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="dessie/vendor/supabase-2.45.4.min.js"></script>
 <script src="dessie/vendor/qrcode.min.js"></script>
-<script src="dessie/games.js"></script>
-<script src="dessie/thirty.js"></script>
-<script src="dessie/forehead.js"></script>
-<script src="dessie/quiz.js"></script>
-<script src="dessie/harbour.js"></script>
-<script src="dessie/shower.js"></script>
-<script src="dessie/spoofer.js"></script>
-<script src="dessie/tv.js?v=seanie-1"></script>
+<script src="dessie/games.js?v=laptop-show-1"></script>
+<script src="dessie/thirty.js?v=laptop-show-1"></script>
+<script src="dessie/forehead.js?v=laptop-show-1"></script>
+<script src="dessie/quiz.js?v=laptop-show-1"></script>
+<script src="dessie/harbour.js?v=laptop-show-1"></script>
+<script src="dessie/shower.js?v=laptop-show-1"></script>
+<script src="dessie/spoofer.js?v=laptop-show-1"></script>
+<script src="dessie/boards.js?v=laptop-show-1"></script>
+<script src="dessie/harbour-board.js?v=laptop-show-1"></script>
+<script src="dessie/stage-controls.js?v=laptop-show-1"></script>
+<script src="dessie/tv.js?v=laptop-show-1"></script>
 <script src="dessie/remote.js"></script>
 </body>
 </html>

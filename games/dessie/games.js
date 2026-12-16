@@ -17,7 +17,7 @@
   function get(slug) { return Object.prototype.hasOwnProperty.call(games, slug) ? games[slug] : null; }
   function route(slug, mode, app) {
     var game = get(slug); if (!game) { return null; }
-    if (mode === "laptop") { return slug === "buzzer" ? "../quizshow/laptop.html" : "laptop.html?game=" + slug; }
+    if (mode === "laptop") { return slug === "buzzer" ? "../quizshow/laptop.html?v=laptop-show-1" : "laptop.html?game=" + slug + "&v=laptop-show-1"; }
     if (slug === "buzzer") { return game.path + (app ? "?app=1" : ""); }
     if (mode === "tv") { return "tv.html?game=" + slug + (app ? "&app=1" : ""); }
     return game.path + "?dessie=1&fresh=1";
@@ -25,7 +25,7 @@
   function phoneURL(slug, base, code) {
     var game = get(slug); if (!game || slug === "buzzer") { return null; }
     var url = new URL(game.path, base);
-    url.search = "?dessie=1&quiet=1" + (code ? "" : "&fresh=1");
+    url.search = "?dessie=1&quiet=1&v=laptop-show-1" + (code ? "" : "&fresh=1");
     url.hash = code || ""; return url.href;
   }
   return { games: games, get: get, route: route, phoneURL: phoneURL };

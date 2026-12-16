@@ -185,6 +185,19 @@ test("timed play freezes and hides large figures, and a late playing event canno
   assert.ok(h.actors.every(actor => actor.calls.some(call => call.method === "resume")));
 });
 
+test("the laptop can retain a silent still host during questions", async () => {
+  const h = harness({ externalActors: 1 });
+  h.externals[0].setAttribute("data-dessie-timed-visible", "true");
+  await h.ready(); h.unlock();
+  h.api.event({ type: "ready", key: "before" });
+  const count = h.played.length;
+  h.api.event({ type: "turn", key: "question", timed: true });
+  assert.equal(h.externals[0].hidden, false);
+  assert.equal(h.panel.hidden, true);
+  assert.equal(h.played.length, count);
+  assert.ok(h.actors.every(actor => actor.calls.some(call => call.method === "pause")));
+});
+
 test("a late animation engine receives only the current public cue and timed state", async () => {
   const h = harness({ externalActors: 1, deferEngine: true }); await h.ready();
   h.api.event({ type: "intro", key: "old" });

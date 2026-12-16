@@ -6,17 +6,10 @@
   var S = null, net = null, netCode = "", joined = false, lastSeq = -1, t0 = 0, myAns = null, lastKey = "", lastJoinTry = 0, hiI = null, wake = null, editing = false;
   var netEpoch = 0, connected = false, networkFailed = false, lastHiTry = 0, joinDeadline = 0, joinFailed = false, dead = false;
   var JOIN_WAIT = 12000, JOIN_RETRY = 2500;
+  var laptopAnswers = /[?&]screen=laptop(?:&|$)/.test(location.search);
   var RULE = { build: "Everyone answers. Right answer = 100 points.", fastest: "Fastest right answer scores most.", bomb: "Answer right to pass the spud on. Don't be holding it at the bang!", clock: "Points drain from 300. Be quick!", steal: "Fastest right answer robs 150 points from someone.", final: "Your points are now seconds. Answer right to stop your clock." };
   QS.injectCSS();
 
-  function cameraInfo() { return {
-    code: netCode, id: ME.id, name: ME.name || "Player", joined: !!(net && joined && !editing && S && S.code === netCode && me()), editing: editing
-  }; }
-  function cameraState() {
-    if (!window.dispatchEvent || !window.CustomEvent) { return; }
-    window.dispatchEvent(new window.CustomEvent("buzzer:state", { detail: cameraInfo() }));
-  }
-  function render() { try { renderGame(); } finally { cameraState(); } }
   function me() { if (!S) { return null; } for (var i = 0; i < S.players.length; i++) { if (S.players[i].id === ME.id) { return S.players[i]; } } return null; }
   function pl(id) { if (!S) { return null; } for (var i = 0; i < S.players.length; i++) { if (S.players[i].id === id) { return S.players[i]; } } return null; }
   function buzz(ms) { try { if (navigator.vibrate) { navigator.vibrate(ms || 30); } } catch (e) {} }
@@ -32,7 +25,7 @@
     netEpoch++; connected = false;
     clearInterval(hiI); hiI = null;
     if (net && net.destroy) { net.destroy(); }
-    net = null; cameraState();
+    net = null;
   }
   function sendHi() { if (net && connected) { lastHiTry = Date.now(); net.send({ k: "hi", id: ME.id }); } }
   function waiting() {
@@ -43,7 +36,6 @@
     app.innerHTML = h;
     if ($("join-retry")) { $("join-retry").onclick = retryJoin; }
     $("join-details").onclick = function () { joined = false; editing = true; joinDeadline = 0; joinFailed = false; renderJoin(); };
-    cameraState();
   }
   function beginJoin() { joinDeadline = Date.now() + JOIN_WAIT; joinFailed = false; lastJoinTry = 0; waiting(); }
   function retryJoin() {
@@ -113,7 +105,6 @@
       if (location.hash !== "#" + c) { try { history.replaceState(null, "", "#" + c); } catch (e) {} }
       if (S) { render(); }
     };
-    cameraState();
   }
   function updateGrid() {
     var g = $("grid"); if (!g) { return; }
@@ -128,7 +119,7 @@
   function buzzerHTML(label) { return '<div class="buzzer" id="bz">' + (label || "BUZZ!") + "</div>"; }
   function wireBuzzer() { var b = $("bz"); if (!b) { return; } var f = function (e) { if (e) { e.preventDefault(); } b.classList.add("down"); setTimeout(function () { b.classList.remove("down"); }, 150); buzz(35); net.send({ k: "bz", id: ME.id }); }; b.addEventListener("touchstart", f, { passive: false }); b.addEventListener("mousedown", f); }
   function ctl(cmd) { buzz(20); net.send({ k: "ctl", id: ME.id, cmd: cmd }); }
-  function renderGame() {
+  function render() {
     var m = me(); if (!m) { if (!joinDeadline && !joinFailed) { joinDeadline = Date.now() + JOIN_WAIT; } waiting(); return; }
     var capt = S.cap === ME.id, key = [S.ph, S.ri, S.q ? S.q.seq : "", myAns ? myAns.a : "", S.picker, S.picked, S.thief, S.bomb ? S.bomb.holder : "", m.score, m.out, m.ch, m.name, S.len, capt, S.right, m.ok, S.players.length, m.clock].join("|");
     if (key === lastKey) { return; } lastKey = key;
@@ -137,8 +128,8 @@
       h += "<h2>You're in! Look at the TV.</h2>" + buzzerHTML("BUZZ!") + '<p class="hint">Press the buzzer to make some noise.</p><div class="list">';
       for (i = 0; i < S.players.length; i++) { var p = S.players[i]; h += '<div><div class="av">' + QS.charSVG(p.ch, p.col) + "</div>" + esc(p.name) + "</div>"; }
       h += "</div>";
-      if (capt) { h += '<label>Game length</label><div class="lens"><button data-l="short" class="' + (S.len === "short" ? "on" : "") + '">Quick</button><button data-l="std" class="' + (S.len === "std" ? "on" : "") + '">Standard</button><button data-l="long" class="' + (S.len === "long" ? "on" : "") + '">Long</button></div><button class="btn" id="start">Start the show</button>'; }
-      else { h += '<p class="hint">The captain (★) starts the game.</p>'; }
+      if (capt && !laptopAnswers) { h += '<label>Game length</label><div class="lens"><button data-l="short" class="' + (S.len === "short" ? "on" : "") + '">Quick</button><button data-l="std" class="' + (S.len === "std" ? "on" : "") + '">Standard</button><button data-l="long" class="' + (S.len === "long" ? "on" : "") + '">Long</button></div><button class="btn" id="start">Start the show</button>'; }
+      else { h += '<p class="hint">' + (laptopAnswers ? "The laptop host starts the show." : "The captain (★) starts the game.") + "</p>"; }
       h += '<button class="btn alt" id="edit">Change name or character</button>';
       app.innerHTML = h; wireBuzzer();
       var ls = app.querySelectorAll("[data-l]"); for (i = 0; i < ls.length; i++) { ls[i].onclick = function () { ctl("len:" + this.getAttribute("data-l")); }; }
@@ -148,7 +139,7 @@
     }
     if (S.ph === "intro" || S.ph === "title") {
       h += '<div class="big">' + (S.ph === "intro" ? "Here we go!" : esc(S.rname)) + '</div><p class="hint" style="font-size:20px">' + (S.ph === "title" ? RULE[S.rt] : "Eyes on the TV!") + "</p>" + buzzerHTML("BUZZ!");
-      if (capt) { h += '<button class="btn alt" id="skip">Skip ▶</button>'; }
+      if (capt && !laptopAnswers) { h += '<button class="btn alt" id="skip">Skip ▶</button>'; }
       app.innerHTML = h; wireBuzzer(); if ($("skip")) { $("skip").onclick = function () { ctl("next"); }; } return;
     }
     if (S.ph === "pick") {
@@ -201,13 +192,13 @@
     if (S.ph === "board") {
       var arr = S.players.slice().sort(function (a, b) { return b.score - a.score; }), pos = 1; for (i = 0; i < arr.length; i++) { if (arr[i].id === ME.id) { pos = i + 1; } }
       h += '<div class="big">You\'re ' + ord(pos) + '</div><p class="hint" style="font-size:20px">' + m.score + " points</p>" + buzzerHTML("BUZZ!");
-      if (capt) { h += '<button class="btn alt" id="skip">Next round ▶</button>'; }
+      if (capt && !laptopAnswers) { h += '<button class="btn alt" id="skip">Next round ▶</button>'; }
       app.innerHTML = h; wireBuzzer(); if ($("skip")) { $("skip").onclick = function () { ctl("next"); }; } return;
     }
     if (S.ph === "over") {
       var o = S.order || [], place = o.indexOf(ME.id) + 1;
       h += '<div class="big">' + (place === 1 ? "You WIN! 🏆" : "You came " + ord(place)) + "</div>" + buzzerHTML(place === 1 ? "WOO!" : "BUZZ!");
-      if (capt) { h += '<button class="btn" id="again">Play again</button><button class="btn alt" id="lobby">New players</button>'; } else { h += '<p class="hint">The captain can start another game.</p>'; }
+      if (capt && !laptopAnswers) { h += '<button class="btn" id="again">Play again</button><button class="btn alt" id="lobby">New players</button>'; } else { h += '<p class="hint">' + (laptopAnswers ? "The laptop host can start another game." : "The captain can start another game.") + "</p>"; }
       app.innerHTML = h; wireBuzzer(); if ($("again")) { $("again").onclick = function () { ctl("again"); }; $("lobby").onclick = function () { ctl("lobby"); }; } return;
     }
     app.innerHTML = h + '<p class="hint">Eyes on the TV!</p>';
@@ -233,5 +224,5 @@
     if (!dead) { return; } dead = false;
     var code = netCode || ME.code; if (code && code.length === 4) { connect(code); if (joined && !editing) { beginJoin(); } }
   });
-  window.QSP = { me: function () { return ME; }, state: function () { return S; }, cameraInfo: cameraInfo };
+  window.QSP = { me: function () { return ME; }, state: function () { return S; } };
 })();

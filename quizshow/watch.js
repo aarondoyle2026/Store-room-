@@ -32,7 +32,8 @@
       el.hidden = false; el.textContent = Math.max(0, Math.ceil((q.startedAt + q.duration - Date.now()) / 1000)) + "s";
     }
     function render(view) {
-      lastView = view; $("watch-round").textContent = view.round || "ONE SHOW · EVERY LOCATION";
+      lastView = view; $("watch-round").textContent = view.round || "THE SHOW IS LIVE";
+      if (doc.body && doc.body.setAttribute) { doc.body.setAttribute("data-phase", view.phase); doc.body.setAttribute("data-question-size", view.question && view.question.text.length > 200 ? "very-long" : view.question && view.question.text.length > 120 ? "long" : "normal"); }
       var title = "Welcome to the show", summary = "Players join on their phones. The captain starts the game.", options = $("watch-options"); options.textContent = ""; options.hidden = true;
       if (view.question) {
         title = view.question.text; summary = view.question.category + (view.phase === "q" ? " · Answer on your phone." : " · The answer is revealed.");
@@ -59,14 +60,22 @@
       }
       received = true;
     }
+    function notifyUnavailable(connection) {
+      if (win.parent !== win) { try { win.parent.postMessage({ type: "dessie:buzzer:watch", code: code, phase: lastView ? lastView.phase : "lobby", connected: false, connection: connection }, win.location.origin); } catch (e) {} }
+    }
     net = new win.QS.Net(code, function (message) {
       if (dead || !message || message.k !== "st" || !message.s || message.s.code !== code) { return; }
       lastSeen = Date.now(); $("watch-status").textContent = "Following the first studio"; render(project(message.s));
       if (win.parent !== win) { try { win.parent.postMessage({ type: "dessie:buzzer:watch", code: code, phase: lastView.phase }, win.location.origin); } catch (e) {} }
-    }, function (state) { if (dead) { return; } $("watch-status").textContent = state === "error" ? "Connection unavailable. Check your internet." : state === "SUBSCRIBED" ? "Connected · waiting for the first studio" : "Connecting…"; if (state === "SUBSCRIBED") { net.send({ k: "hi", id: "watch_" + Math.random().toString(36).slice(2) }); } });
-    interval = win.setInterval(function () { if (!dead && net) { net.send({ k: "hi", id: "watch" }); if (!lastSeen || Date.now() - lastSeen > 8000) { $("watch-status").textContent = "Waiting for the first studio. Keep its laptop open."; } } }, 5000);
+    }, function (state) { if (dead) { return; } $("watch-status").textContent = state === "error" ? "Connection unavailable. Check your internet." : state === "SUBSCRIBED" ? "Connected · waiting for the first studio" : "Connecting…"; if (state === "SUBSCRIBED") { net.send({ k: "hi", id: "watch_" + Math.random().toString(36).slice(2) }); } else if (state === "error") { notifyUnavailable("error"); } });
+    interval = win.setInterval(function () { if (!dead && net) { net.send({ k: "hi", id: "watch" }); if (!lastSeen || Date.now() - lastSeen > 8000) { $("watch-status").textContent = "Waiting for the first studio. Keep its laptop open."; notifyUnavailable("waiting"); } } }, 5000);
     timer = win.setInterval(tick, 250);
-    win.addEventListener("pagehide", function () { dead = true; win.clearInterval(interval); win.clearInterval(timer); if (host) { host.stop(); } if (net && net.bc) { net.bc.close(); } if (net && net.cl && net.ch) { net.cl.removeChannel(net.ch); } });
+    win.addEventListener("message", function (event) {
+      if (dead || event.origin !== win.location.origin || event.source !== win.parent || !event.data || event.data.type !== "dessie:buzzer:retry") { return; }
+      $("watch-status").textContent = "Reconnecting to the show…";
+      if (net && net.retry) { net.retry(); }
+    });
+    win.addEventListener("pagehide", function () { dead = true; win.clearInterval(interval); win.clearInterval(timer); if (host) { host.stop(); } if (net && net.destroy) { net.destroy(); } else { if (net && net.bc) { net.bc.close(); } if (net && net.cl && net.ch) { net.cl.removeChannel(net.ch); } } });
     win.addEventListener("pageshow", function (event) { if (event.persisted) { win.location.reload(); } });
   }
   return { project: project, mount: mount };

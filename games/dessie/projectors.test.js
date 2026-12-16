@@ -11,7 +11,7 @@ function freeze(value) {
   return value;
 }
 function contract(view) {
-  assert.deepEqual(Object.keys(view).filter(key => !['endsAt', 'durationSeconds'].includes(key)).sort(), outputFields);
+  assert.deepEqual(Object.keys(view).filter(key => !['endsAt', 'durationSeconds', 'question', 'answer', 'progress', 'review', 'prompt', 'cards', 'result', 'board'].includes(key)).sort(), outputFields);
   for (const key of ['phase', 'title', 'summary', 'key']) assert.equal(typeof view[key], 'string');
   assert.equal(typeof view.timed, 'boolean');
   assert.ok(['ready', 'turn', 'timeup', 'result', 'winner', 'lobby'].includes(view.cue));
@@ -46,49 +46,48 @@ test('public session keys distinguish a rematch without looking at private data'
 });
 
 test('public timer metadata contains only the shared deadline and duration', () => {
-  const q = projectors.quiz({ phase: 'game', g: { phase: 'question', timer: 30, cur: forbidden({ ends: 90000 }, ['q', 'a', 'opts']) } });
+  const q = projectors.quiz({ phase: 'game', g: { phase: 'question', timer: 30, cur: forbidden({ ends: 90000, q: 'Public question', opts: ['A', 'B'] }, ['a', 'pick']) } });
   assert.equal(q.endsAt, 90000); assert.equal(q.durationSeconds, 30); contract(q);
   const s = projectors.spoofer(forbidden({ phase: 'talk', timer: 120, ends: 130000 }, ['word', 'spoof', 'votes']));
   assert.equal(s.endsAt, 130000); assert.equal(s.durationSeconds, 120); contract(s);
 });
 
-test('quiz TV projection never reads questions, answers or private answer sheets', () => {
+test('quiz TV exposes the current question and options without reading answers or private answer sheets', () => {
   const teams = [{ name: 'Red team', wedges: ['history'], pos: 2, score: 4, asked: 3 }];
-  const current = forbidden({ timeout: false }, ['q', 'a', 'opts', 'pick']);
-  for (const phase of ['spin', 'question', 'result', 'roundEnd', 'pubq', 'pubBreak', 'mark', 'over']) {
-    const game = forbidden({ phase, game: 'pub', teams, turn: 0, roundNo: 2, qi: 3, timer: 30, cur: current }, ['qs', 'sheet', 'marks', 'used']);
-    const view = projectors.quiz({ phase: 'game', g: game });
-    contract(view);
-    assert.equal(view.players[0].name, 'Red team');
-    assert.equal(view.players[0].score, 4);
-    assert.equal(view.timed, phase === 'question');
-  }
+  const current = forbidden({ q: 'A public question', opts: ['First', 'Second'], ends: 90000 }, ['a', 'pick']);
+  const game = forbidden({ phase: 'question', game: 'wheel', mode: 'mc', teams, turn: 0, roundNo: 2, timer: 30, cur: current }, ['qs', 'sheet', 'marks', 'used']);
+  const view = projectors.quiz(forbidden({ phase: 'game', g: game }, ['ans']));
+  contract(view);
+  assert.equal(view.question.text, 'A public question');
+  assert.deepEqual(view.question.options, ['First', 'Second']);
+  assert.equal(view.answer, undefined); assert.equal(view.players[0].name, 'Red team');
+  assert.equal(view.players[0].score, 1); assert.equal(view.timed, true);
 });
 
 test('quiz progress uses real public metrics and ignores answer-only revisions', () => {
-  const base = { phase: 'game', seq: 1, g: { phase: 'question', game: 'wheel', turn: 0, roundNo: 1, timer: 0, teams: [{ name: 'Blue', asked: 2, wedges: ['a', 'b'], pos: 5, score: 7 }], cur: { q: 'PRIVATE_QUESTION', a: 'PRIVATE_ANSWER', opts: ['PRIVATE_OPTION'] } }, sheet: { player: 'PRIVATE_SHEET' } };
+  const base = { phase: 'game', seq: 1, g: { phase: 'question', game: 'wheel', turn: 0, roundNo: 1, timer: 0, teams: [{ name: 'Blue', asked: 2, wedges: ['a', 'b'], pos: 5, score: 7 }], cur: { q: 'Public question', a: 'PRIVATE_ANSWER', opts: ['Public option'] } }, sheet: { player: 'PRIVATE_SHEET' } };
   const original = JSON.stringify(base);
   const view = projectors.quiz(freeze(base));
   assert.equal(view.players[0].score, 2);
-  assert.match(view.summary, /Slices/);
+  assert.equal(view.progress.mode, 'wheel');
   assert.ok(!JSON.stringify(view).includes('PRIVATE_'));
   assert.equal(JSON.stringify(base), original);
   const changed = JSON.parse(original);
   changed.seq = 20; changed.sheet = { player: 'OTHER_PRIVATE_SHEET' };
-  changed.g.cur.a = 'OTHER_PRIVATE_ANSWER'; changed.g.cur.opts = ['OTHER_PRIVATE_OPTION'];
+  changed.g.cur.a = 'OTHER_PRIVATE_ANSWER'; changed.g.cur.opts = ['Updated public option'];
   assert.equal(projectors.quiz(changed).key, view.key);
   changed.g.teams[0].asked++;
   assert.notEqual(projectors.quiz(changed).key, view.key);
   changed.g.game = 'board';
   assert.equal(projectors.quiz(changed).players[0].score, 5);
-  assert.match(projectors.quiz(changed).summary, /Board squares/);
+  assert.equal(projectors.quiz(changed).progress.mode, 'board');
   changed.g.game = 'score';
   assert.equal(projectors.quiz(changed).players[0].score, 7);
-  assert.match(projectors.quiz(changed).summary, /points/);
+  assert.equal(projectors.quiz(changed).progress.mode, 'score');
 });
 
-test('Harbour projection exposes cash only and does not invent a net-worth winner', () => {
-  const state = forbidden({ phase: 'end', turn: 0, rollSeq: 4, over: true, players: [{ name: 'Mara', cash: 300, hand: ['PRIVATE_HAND'] }, { name: 'Theo', cash: 900 }] }, ['msg', 'own', 'offer', 'card', 'log', 'debt', 'town', 'tide']);
+test('Harbour projection publishes its board and cash without inventing a net-worth winner', () => {
+  const state = forbidden({ phase: 'end', turn: 0, rollSeq: 4, over: true, msg: 'The game is over.', own: {}, players: [{ name: 'Mara', cash: 300, hand: ['PRIVATE_HAND'] }, { name: 'Theo', cash: 900 }] }, ['offer', 'card', 'log', 'debt', 'town', 'tide']);
   const view = projectors.harbour(state);
   contract(view);
   assert.equal(view.phase, 'over');
@@ -98,24 +97,26 @@ test('Harbour projection exposes cash only and does not invent a net-worth winne
   assert.match(view.summary, /full property totals/);
   assert.ok(!view.summary.includes('Mara') && !view.summary.includes('Theo'));
   assert.ok(!JSON.stringify(view).includes('PRIVATE_HAND'));
+  assert.equal(view.board.kind, 'harbour'); assert.equal(view.board.msg, 'The game is over.');
 });
 
 test('Harbour projection is pure and keeps transition keys stable through non-public changes', () => {
-  const state = { phase: 'buy', turn: 0, rollSeq: 2, players: [{ name: 'Mara', cash: 1500 }], offer: { secret: 'PRIVATE_OFFER' }, card: { x: 'PRIVATE_CARD' }, msg: 'PRIVATE_MESSAGE' };
+  const state = { phase: 'buy', turn: 0, rollSeq: 2, players: [{ name: 'Mara', cash: 1500 }], offer: { secret: 'PRIVATE_OFFER' }, card: { x: 'PRIVATE_CARD' }, msg: 'Mara may buy this property.' };
   const original = JSON.stringify(state), view = projectors.harbour(freeze(state));
   assert.equal(JSON.stringify(state), original);
   const changed = JSON.parse(original); changed.offer.secret = 'NEW_OFFER'; changed.card.x = 'NEW_CARD'; changed.msg = 'NEW_MESSAGE';
   assert.equal(projectors.harbour(changed).key, view.key);
+  assert.equal(projectors.harbour(changed).board.msg, 'NEW_MESSAGE');
   assert.ok(!JSON.stringify(view).includes('PRIVATE_'));
   changed.turn = 1;
   assert.notEqual(projectors.harbour(changed).key, view.key);
 });
 
-test('Shower projection never reads hands, submissions or their authors at any phase', () => {
+test('Shower keeps hands and unsubmitted cards private and publishes only the judging round', () => {
   const players = [{ name: 'Reader', score: 1 }, { name: 'Player', score: 2 }];
   players.forEach(player => forbidden(player, ['hand']));
   for (const phase of ['lobby', 'intro', 'pass', 'hand', 'toczar', 'choose', 'judge', 'result', 'over']) {
-    const state = forbidden({ phase, round: 3, czar: 0, players }, ['black', 'subs', 'judge', 'last', 'bdeck', 'wdeck']);
+    const state = forbidden({ phase, round: 3, czar: 0, players, black: 0, ...(phase === 'judge' ? { subs: {}, judge: [] } : {}), ...(['result', 'over'].includes(phase) ? { last: { all: [] } } : {}) }, ['bdeck', 'wdeck', ...(['judge', 'result', 'over'].includes(phase) ? [] : ['subs', 'judge', 'last'])]);
     const view = projectors.shower(state);
     contract(view);
     assert.equal(view.timed, false);
@@ -135,11 +136,11 @@ test('Shower anonymous hand/submission changes neither leak nor create another p
   assert.notEqual(projectors.shower(changed).key, view.key);
 });
 
-test('Spoofer projection never reads the word, roles, votes or final guess', () => {
+test('Spoofer hides the word, roles and votes through an unresolved final guess', () => {
   const players = [{ name: 'Mara', score: 1 }, { name: 'Theo', score: 2 }];
   players.forEach(player => forbidden(player, ['role', 'word']));
   for (const phase of ['lobby', 'pass', 'peek', 'talk', 'vote', 'verdict']) {
-    const state = forbidden({ phase, round: 2, timer: 120, players }, ['word', 'cat', 'spoof', 'votes', 'accused', 'guess', 'guessText', 'result', 'used']);
+    const state = forbidden({ phase, round: 2, timer: 120, players, ...(phase === 'verdict' ? { guess: null } : {}) }, ['word', 'cat', 'spoof', 'votes', 'accused', 'guessText', 'result', 'used', ...(phase === 'verdict' ? [] : ['guess'])]);
     const view = projectors.spoofer(state);
     contract(view);
     assert.equal(view.timed, phase === 'talk');

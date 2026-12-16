@@ -4,7 +4,7 @@
   if (typeof window !== "undefined") { window.DessieAdapters = window.DessieAdapters || {}; window.DessieAdapters.spoofer = project; }
 })(function () {
   function object(value) { return value && typeof value === "object" ? value : {}; }
-  function text(value) { return typeof value === "string" ? value.replace(/[\u0000-\u001f\u007f]/g, "").slice(0, 80) : ""; }
+  function text(value, limit) { return typeof value === "string" ? value.replace(/[\u0000-\u001f\u007f]/g, "").slice(0, limit || 80) : ""; }
   function number(value) { return typeof value === "number" && isFinite(value) ? value : null; }
   function count(value) { return Math.max(0, Math.floor(number(value) || 0)); }
   return function (state) {
@@ -23,6 +23,14 @@
       phase: phase, title: "Spot the Spoofer", summary: summary, players: players, timed: timed, cue: cue,
       key: ["spoofer", count(game.dessieStarted), phase, count(game.round), phase === "lobby" ? players.length : ""].join(":")
     };
+    if (phase !== "lobby") { view.progress = { label: "Round " + Math.max(1, count(game.round)), current: Math.max(1, count(game.round)), total: null, team: "" }; }
+    if (phase === "talk") { view.prompt = "Give a one-word clue. Listen for the bluff."; }
+    if (phase === "vote") { view.prompt = "Who is the Spoofer?"; view.cards = players.map(function (player) { return { label: "Vote on your phone", text: player.name }; }); }
+    if (phase === "verdict") {
+      view.prompt = "The votes are in";
+      var resolved = game.stage === "done" || typeof game.guess === "string" && !!game.guess;
+      if (resolved) { var result = text(game.result, 1400).replace(/<[^>]*>/g, ""), word = text(game.word, 200); view.result = { title: "Round complete", text: (result || "The round is over.") + (word ? " The word was " + word + "." : "") }; }
+    }
     if (timed && number(game.ends) > 0) { view.endsAt = game.ends; view.durationSeconds = game.timer; }
     return view;
   };

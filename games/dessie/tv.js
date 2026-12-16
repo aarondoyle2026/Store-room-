@@ -69,13 +69,17 @@
     var game = win.DessieGames.get(slug), host = win.DessieHost;
     var embedded = params.get("embed") === "1" && params.get("location") === "1";
     if (embedded) { doc.body.setAttribute("data-location-embedded", "true"); }
+    function notifyStage(connected, code) {
+      if (win.CustomEvent && win.dispatchEvent) { win.dispatchEvent(new win.CustomEvent("dessie:stage-room", { detail: { game: slug, code: code || "", connected: !!connected } })); }
+    }
     function notifyRoom(connected, code) {
+      notifyStage(connected, code);
       if (embedded && win.parent !== win) { win.parent.postMessage({ type: "dessie:location-room", game: slug, connected: !!connected, code: connected ? code : "" }, win.location.origin); }
     }
     if (!game) { win.location.replace("./" + (app ? "?app=1" : "")); return; }
     if (slug === "buzzer") { win.location.replace(win.DessieGames.route(slug, "tv", app)); return; }
     var input = doc.getElementById("room-code"), button = doc.getElementById("connect-button"), status = doc.getElementById("connect-status"), setup = doc.getElementById("tv-setup"), live = doc.getElementById("tv-live");
-    var viewer = null, connecting = false, connectEpoch = 0, tick = null, end = 0, duration = 0;
+    var viewer = null, connecting = false, connectEpoch = 0, tick = null, end = 0, duration = 0, currentRoom = "";
     doc.title = game.name + " · Seanie on TV";
     doc.getElementById("game-title").textContent = game.name;
     doc.getElementById("game-description").textContent = game.short + " Seanie and the scores here; game controls on your phones.";
@@ -92,28 +96,70 @@
     qr("setup-qr", "setup-phone-link", "");
     if (app) { doc.getElementById("setup-phone-link").tabIndex = -1; doc.getElementById("live-phone-link").tabIndex = -1; }
     function message(text, error) { status.textContent = text; status.setAttribute("data-error", String(!!error)); }
-    function connection(ok, text) { var badge = doc.getElementById("live-connection"); badge.textContent = text; badge.setAttribute("data-offline", String(!ok)); }
+    function connection(ok, text) {
+      var badge = doc.getElementById("live-connection"); badge.textContent = text; badge.setAttribute("data-offline", String(!ok));
+      if (currentRoom) { notifyStage(ok, currentRoom); }
+    }
     function timer() {
       var el = doc.getElementById("live-timer");
       if (!end) { el.hidden = true; return; }
       var seconds = Math.max(0, Math.ceil((end - Date.now()) / 1000));
       // The room's timer governs the game; this is only a public display.
-      el.hidden = false; el.textContent = seconds > 0 ? Math.min(seconds, duration || seconds) + "s" : "Waiting for the result…";
+      el.hidden = false; el.setAttribute("data-expired", String(seconds <= 0)); el.textContent = seconds > 0 ? Math.min(seconds, duration || seconds) + "s" : "Time’s up";
+    }
+    function setText(id, value) { var el = doc.getElementById(id); if (el) { el.textContent = value == null ? "" : String(value); } return el; }
+    function publicContent(view) {
+      var area = doc.getElementById("live-public"); if (!area) { return; }
+      area.textContent = ""; area.hidden = true;
+      if (view.board && (win.DessieBoards && win.DessieBoards.render || view.board.kind === "harbour" && win.DessieHarbourBoard)) {
+        var board = view.board.kind === "harbour" && win.DessieHarbourBoard ? win.DessieHarbourBoard.render(view, doc) : win.DessieBoards.render(view, doc); if (board) { area.appendChild(board); area.hidden = false; return; }
+      }
+      if (Array.isArray(view.cards) && view.cards.length) {
+        var cards = doc.createElement("div"); cards.className = "public-cards";
+        view.cards.slice(0, 10).forEach(function (item) { var card = doc.createElement("div"); card.className = "public-card"; card.textContent = typeof item === "string" ? item : item.text || ""; if (item.label) { var label = doc.createElement("small"); label.textContent = item.label; card.prepend(label); } cards.appendChild(card); });
+        area.appendChild(cards); area.hidden = false;
+      }
+      if (Array.isArray(view.review) && view.review.length) {
+        var review = doc.createElement("div"); review.className = "stage-review";
+        view.review.slice(0, 10).forEach(function (item) { var row = doc.createElement("p"), answer = doc.createElement("strong"); row.textContent = (item.number ? item.number + ". " : "") + String(item.question || "") + " · "; answer.textContent = item.answer || ""; row.appendChild(answer); review.appendChild(row); }); area.appendChild(review); area.hidden = false;
+      }
     }
     function render(view, code) {
-      setup.hidden = true; live.hidden = false;
+      setup.hidden = true; live.hidden = false; currentRoom = code;
       notifyRoom(true, code);
-      doc.getElementById("live-code").textContent = code;
-      doc.getElementById("live-title").textContent = view.title || game.name;
-      doc.getElementById("live-phase").textContent = String(view.phase || "Game in progress").replace(/([a-z])([A-Z])/g, "$1 $2");
-      doc.getElementById("live-summary").textContent = view.summary || "Follow the game on your devices.";
+      doc.body.setAttribute("data-stage-game", slug); doc.body.setAttribute("data-stage-phase", view.phase || "lobby");
+      doc.body.setAttribute("data-stage-question", String(!!(view.question && view.question.text)));
+      doc.body.setAttribute("data-stage-board", String(!!view.board));
+      setText("stage-game-name", game.name); setText("live-code", code);
+      setText("live-title", view.question && view.question.text ? view.question.text : view.prompt || view.headline || (view.progress && view.progress.team && (view.phase === "turn" || view.phase === "ready") ? view.progress.team + (view.phase === "turn" ? " is up!" : " is next") : view.title || game.name));
+      var phaseNames = { lobby: "Getting everyone in", spin: "Choose your category", question: "Question", pubq: "Question", result: "The result", roundEnd: "Round complete", pubBreak: "Round complete", mark: "Answer time", over: "The final scores", winner: "We have a winner", ready: "Up next", turn: "On the clock", play: "On the clock", roll: "Your move", buy: "Decision time", debt: "A little business", end: "Move complete", intro: "A new round", choose: "Make your choice", judge: "The reader decides", vote: "Cast your vote", verdict: "The verdict", talk: "Talk it out", peek: "Check your card", pass: "Players, get ready", hand: "Make your choice", toczar: "The reader decides" };
+      setText("live-phase", phaseNames[view.phase] || "Game in progress");
+      var progress = view.progress || {}, question = view.question || {};
+      var progressText = progress.label || (question.number ? "Question " + question.number + (question.total ? " of " + question.total : "") : "");
+      if (question.category) { progressText = question.category + (progressText ? " · " + progressText : ""); }
+      setText("live-progress", progressText);
+      setText("live-summary", view.summary || "Watch the game here. Make your choices on your phone.");
+      var options = doc.getElementById("live-options"), answer = view.answer || null;
+      if (options) {
+        options.textContent = ""; options.hidden = !Array.isArray(question.options) || !question.options.length;
+        (Array.isArray(question.options) ? question.options : []).slice(0, 4).forEach(function (value, index) {
+          var box = doc.createElement("div"), letter = doc.createElement("small"), label = doc.createElement("span"); box.className = "stage-option";
+          if (answer && typeof answer.index === "number") { box.className += index === answer.index ? " right" : " wrong"; }
+          if (answer && answer.chosenIndex === index) { box.className += " chosen"; }
+          letter.textContent = "ABCD"[index]; label.textContent = value; box.appendChild(letter); box.appendChild(label); options.appendChild(box);
+        });
+      }
+      var resultText = answer && answer.text ? "Answer · " + answer.text : view.result ? [view.result.title, view.result.text].filter(Boolean).join(" · ") : "";
+      var answerBox = setText("live-answer", resultText); if (answerBox) { answerBox.hidden = !resultText; }
+      publicContent(view);
       var scores = doc.getElementById("live-scores"); scores.textContent = "";
-      (view.players || []).slice(0, 40).forEach(function (player) {
+      (view.players || []).slice(0, 40).forEach(function (player, index) {
         var box = doc.createElement("div"), name = doc.createElement("strong"), score = doc.createElement("span"); box.className = "score-card";
         name.textContent = player.name; score.textContent = typeof player.score === "number" && isFinite(player.score) ? String(player.score) : "—";
+        if (typeof progress.team === "string" && player.name === progress.team) { box.className += " current"; }
         box.appendChild(name); box.appendChild(score); scores.appendChild(box);
       });
-      if (!scores.children.length) { var empty = doc.createElement("p"); empty.className = "empty-score"; empty.textContent = "Waiting for players and teams."; scores.appendChild(empty); }
+      if (!scores.children.length) { var empty = doc.createElement("p"); empty.className = "empty-score"; empty.textContent = "Your players and teams will appear here."; scores.appendChild(empty); }
       end = view.timed && typeof view.endsAt === "number" ? view.endsAt : 0; duration = Number(view.durationSeconds) || 0; timer();
       if (!tick) { tick = win.setInterval(timer, 250); }
       if (host) { host.event({ game: slug, type: view.cue || "ready", key: "tv:" + code + ":" + view.key, timed: !!view.timed, speaker: true }); }
@@ -143,7 +189,7 @@
     doc.getElementById("code-form").addEventListener("submit", connect);
     input.addEventListener("input", function () { input.value = cleanCode(input.value); });
     if (app) { input.readOnly = true; input.tabIndex = -1; input.placeholder = "— — — — —"; }
-    var keypad = doc.getElementById("code-keypad");
+    var keypad = doc.getElementById("code-keypad"); keypad.hidden = !app;
     "ABCDEFGHJKLMNPQRSTUVWXYZ".split("").forEach(function (letter, index) {
       var key = doc.createElement("button"); key.type = "button"; key.textContent = letter; key.setAttribute("aria-label", "Add " + letter);
       if (index === 0) { key.setAttribute("data-remote-default", ""); }
@@ -151,7 +197,7 @@
     });
     [["Delete", function () { input.value = input.value.slice(0, -1); }], ["Clear", function () { input.value = ""; }]].forEach(function (item) { var key = doc.createElement("button"); key.type = "button"; key.textContent = item[0]; key.className = "key-wide"; key.onclick = item[1]; keypad.appendChild(key); });
     doc.getElementById("disconnect-button").onclick = function () {
-      notifyRoom(false, "");
+      notifyRoom(false, ""); currentRoom = "";
       connectEpoch++; connecting = false; button.disabled = false; if (viewer) { viewer.stop(); }
       if (host && host.stop) { host.stop(); } if (tick) { win.clearInterval(tick); tick = null; } end = 0;
       if (host) { host.event({ game: slug, type: "lobby", key: "tv:reset:" + connectEpoch, timed: false, speaker: true }); }

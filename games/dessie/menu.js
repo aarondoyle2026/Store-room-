@@ -5,7 +5,7 @@
   function choose(next) {
     mode = next;
     device.setAttribute("aria-pressed", String(mode === "device")); laptop.setAttribute("aria-pressed", String(mode === "laptop")); tv.setAttribute("aria-pressed", String(mode === "tv"));
-    hint.textContent = mode === "laptop" ? "One shared game across different locations. Each laptop shows Seanie and the camera call; phones stay as buzzers or private controls." : mode === "tv" ? "Seanie and the scores on the big screen. Players use their own phones; connect a new room for each game." : "Play together on one device, or choose online play inside a game.";
+    hint.textContent = mode === "laptop" ? "One shared game across different locations. Questions, boards and cameras on the laptops. Phones are for answers and private cards." : mode === "tv" ? "Seanie and the scores on the big screen. Players use their own phones; connect a new room for each game." : "Play together on one device, or choose online play inside a game.";
     var help = document.getElementById("tv-help-link");
     help.href = mode === "laptop" ? "laptops.html" : "tv.html?game=thirty" + (app ? "&app=1" : "");
     help.textContent = mode === "laptop" ? "Set up linked laptops →" : "How TV play works →";

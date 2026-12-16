@@ -81,9 +81,9 @@ test("linked laptops share display rooms while phones keep their private control
   assert.equal(f.elements["tv-help-link"].href, "laptops.html");
   for (const link of f.links) {
     const slug = link.attrs["data-game"];
-    assert.equal(link.href, slug === "buzzer" ? "../quizshow/laptop.html" : "laptop.html?game=" + slug);
+    assert.equal(link.href, slug === "buzzer" ? "../quizshow/laptop.html?v=laptop-show-1" : "laptop.html?game=" + slug + "&v=laptop-show-1");
   }
-  assert.equal(games.phoneURL("thirty", "https://example.test/games/tv.html", "ABCDE"), "https://example.test/games/thirty.html?dessie=1&quiet=1#ABCDE");
+  assert.equal(games.phoneURL("thirty", "https://example.test/games/tv.html", "ABCDE"), "https://example.test/games/thirty.html?dessie=1&quiet=1&v=laptop-show-1#ABCDE");
   f.elements["mode-tv"].onclick();
   assert.equal(f.elements["mode-laptop"].attrs["aria-pressed"], "false");
   assert.equal(f.elements["tv-help-link"].href, "tv.html?game=thirty");

@@ -8,9 +8,9 @@ Select **Linked laptops + cameras** at `/games/?mode=laptop`. Every location use
 
 For Hit the Buzzer, the first laptop starts the authoritative studio. Other laptops open the invitation to the same four-letter show code and use a read-only public watcher; phones at every location join that studio. The watcher receives public questions, scores and speech sequence IDs, so Seanie's existing recordings play locally without capturing the host laptop's game sound through its microphone.
 
-For the other games, a phone creates a room and controls the game. Each laptop connects its existing read-only TV companion to that same five-letter room. Laptop invitations and phone invitations have separate links. The camera call can be left without leaving the game.
+For the other games, a phone creates the room and stays open as its game engine. Every laptop joins that same five-letter room and shows the shared question, board or public round. Public start, spin and next-round controls are available on the laptop when the host device offers them; answering, private cards and judging remain on phones. Laptop invitations and phone invitations have separate links. The camera call can be left without leaving the game. With other locations connected, the camera rail hides the local preview and gives the remote faces its space; a four-laptop call shows the other three locations. The join code remains available from Show join code.
 
-`camera.js` is shared by the laptop location panels and the six original optional game calls. Media starts only on an explicit join action and browser permission. The module stops tracks, peer connections and signaling on leave, including cancelled permission requests. The existing public configuration supplies STUN and any configured relay service; this change does not provision a TURN service. Tests with synthetic media verify browser behavior; restrictive real-world network combinations may still require configured TURN servers.
+`camera.js` is used by laptop location panels. Phone game pages do not load the camera engine or request media. Media starts only on an explicit join action and browser permission. The module stops tracks, peer connections and signaling on leave, including cancelled permission requests. The existing public configuration supplies STUN and any configured relay service; this change does not provision a TURN service. Tests with synthetic media verify browser behavior; restrictive real-world network combinations may still require configured TURN servers.
 
 ## Playing on a TV
 
@@ -23,7 +23,7 @@ Hit the Buzzer has its original TV display and phone buzzers. For another game:
 3. Enter its five-letter room code on the TV. A remote letter keypad is provided.
 4. Other players scan the connected TV's QR code and join on their phones. The first phone controls the game.
 
-The TV companion subscribes to an existing `hb_rooms` row without adding a player or changing state. Realtime updates are backed by five-second polling. Public projectors explicitly select scores, player names, phase and timer metadata. Secret words, private roles, hands, questions and answer sheets never enter the rendered view. Phones opened from the TV link use `quiet=1` to avoid duplicate commentary.
+The TV companion subscribes to an existing `hb_rooms` row without adding a player or changing state. Realtime updates are backed by five-second polling. Public projectors explicitly select scores, player names, phase and timer metadata. Current quiz questions and choices, public card prompts and board positions are shown on the shared display. Secret words, private roles, hands and team answer sheets stay on phones. Quiz answers are published only after their reveal, and the Spoofer word stays hidden until the final guess is resolved. Phones opened from the TV link use `quiet=1` to avoid duplicate commentary.
 
 ## Seanie's voice
 

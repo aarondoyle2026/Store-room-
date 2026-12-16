@@ -23,16 +23,63 @@ function eventTarget() {
     removeEventListener(type, fn) { events.get(type)?.delete(fn); },
     fire(type, value = {}) { for (const fn of [...(events.get(type) || [])]) fn(value); }, events };
 }
+function cameraDocument(layout) {
+  function node(tag) {
+    const attrs = {}, el = { ...eventTarget(), tagName: tag.toUpperCase(), children: [], dataset: {}, hidden: false, className: '',
+      textContent: '', style: { setProperty(key, value) { this[key] = String(value); } },
+      setAttribute(key, value) { attrs[key] = String(value); if (key === 'class') this.className = String(value); if (key === 'id') this.id = String(value); if (key.startsWith('data-')) this.dataset[key.slice(5)] = String(value); },
+      getAttribute(key) { return key === 'class' ? this.className : attrs[key] || null; },
+      appendChild(child) { if (child.parentNode) child.parentNode.removeChild(child); this.children.push(child); child.parentNode = this; return child; },
+      prepend(child) { if (child.parentNode) child.parentNode.removeChild(child); this.children.unshift(child); child.parentNode = this; },
+      removeChild(child) { this.children = this.children.filter(value => value !== child); child.parentNode = null; },
+      remove() { if (this.parentNode) this.parentNode.removeChild(this); },
+      getBoundingClientRect() { return { width: layout.width }; },
+      play() { return Promise.resolve(); },
+      querySelectorAll(selector) {
+        function matches(value) {
+          if (selector === '*') return true;
+          if (selector === '.vt:not(.me)') return value.classList.contains('vt') && !value.classList.contains('me');
+          const attr = selector.match(/^\[([^=]+)="([^"]+)"\]$/);
+          if (attr) return attr[1].startsWith('data-') ? value.dataset[attr[1].slice(5)] === attr[2] : value.getAttribute(attr[1]) === attr[2];
+          if (selector.startsWith('.')) return selector.slice(1).split('.').every(name => value.classList.contains(name));
+          if (selector.startsWith('link[')) return value.tagName === 'LINK' && /camera\.css/.test(value.href || '');
+          return value.tagName.toLowerCase() === selector;
+        }
+        function walk(value) { return value.children.flatMap(child => [...(matches(child) ? [child] : []), ...walk(child)]); }
+        return walk(this);
+      }, querySelector(selector) { return this.querySelectorAll(selector)[0] || null; }
+    };
+    el.classList = { contains(name) { return el.className.split(/\s+/).includes(name); },
+      add(...names) { el.className = [...new Set([...el.className.split(/\s+/).filter(Boolean), ...names])].join(' '); },
+      remove(...names) { el.className = el.className.split(/\s+/).filter(name => !names.includes(name)).join(' '); },
+      toggle(name, on) { if (on === undefined) on = !this.contains(name); if (on) this.add(name); else this.remove(name); return on; } };
+    Object.defineProperty(el, 'innerHTML', { set(html) {
+      this.children = []; const stack = [this];
+      for (const match of html.matchAll(/<\/?([a-z][\w-]*)([^>]*)>|([^<]+)/gi)) {
+        if (match[3]) { stack.at(-1).textContent += match[3]; continue; }
+        if (match[0].startsWith('</')) { stack.pop(); continue; }
+        const child = node(match[1]);
+        for (const attr of match[2].matchAll(/([\w-]+)(?:="([^"]*)")?/g)) child.setAttribute(attr[1], attr[2] || '');
+        stack.at(-1).appendChild(child); stack.push(child);
+      }
+    } });
+    return el;
+  }
+  const doc = { ...eventTarget(), head: node('head'), body: node('body'), createElement: node,
+    getElementById(id) { return [...this.head.querySelectorAll('*'), ...this.body.querySelectorAll('*')].find(el => el.id === id) || null; },
+    querySelector(selector) { return this.head.querySelector(selector) || this.body.querySelector(selector); } };
+  return doc;
+}
 async function flush() { await new Promise(resolve => setImmediate(resolve)); }
 async function until(predicate, message) {
   for (let i = 0; i < 20; i++) { if (predicate()) return; await flush(); }
   assert.ok(predicate(), message);
 }
-function fixture({ media, getClient, config, initialMicrophone } = {}) {
+function fixture({ media, getClient, config, initialMicrophone, ui = false, remotePriority = false, width = 360 } = {}) {
   const requests = [], channels = [], removed = [], peers = [], timers = new Map(), toasts = [];
   let timerId = 0, clientReads = 0;
   const local = stream();
-  const win = eventTarget(), doc = eventTarget();
+  const layout = { width }, win = eventTarget(), doc = ui ? cameraDocument(layout) : eventTarget();
   class Peer {
     constructor(options) { this.options = options; this.tracks = []; this.connectionState = "new"; this.signalingState = "stable"; this.closed = false; peers.push(this); }
     addTrack(track, stream) { this.tracks.push({ track, stream }); }
@@ -69,10 +116,10 @@ function fixture({ media, getClient, config, initialMicrophone } = {}) {
     },
     removeChannel(channel) { removed.push(channel); return Promise.resolve("ok"); }
   };
-  const camera = create({ window: win, document: doc, ui: false, layout: false, myId: "alice",
+  const camera = create({ window: win, document: doc, ui: ui, layout: false, myId: "alice", remotePriority,
     initialMicrophone, config: config || {}, getClient: async () => { clientReads++; return getClient ? getClient() : client; },
     toast: text => toasts.push(text) });
-  return { camera, win, doc, local, requests, channels, removed, peers, timers, toasts, client,
+  return { camera, win, doc, local, requests, channels, removed, peers, timers, toasts, client, layout,
     get clientReads() { return clientReads; } };
 }
 async function connect(f, code = "ABCDE", name = "Alice") {
@@ -101,6 +148,56 @@ test("constructing a camera does not request media, open a room or start timers"
   assert.equal(f.requests.length, 0); assert.equal(f.clientReads, 0);
   assert.equal(f.channels.length, 0); assert.equal(f.timers.size, 0);
   assert.equal(f.camera.on, false); assert.equal(f.camera.pending, false);
+  f.camera.destroy();
+});
+
+test("a four-location laptop call shows three remote faces and hides its muted own preview", async () => {
+  const f = fixture({ ui: true, remotePriority: true, width: 360 }), counts = [];
+  f.camera.onChange((_, state) => counts.push(state.remoteCount));
+  const channel = await connect(f), me = f.camera.el.querySelector('.vt.me');
+  assert.equal(me.hidden, false); assert.equal(me.querySelector('video').muted, true);
+  for (const id of ['location_b', 'location_c', 'location_d']) {
+    channel.message({ payload: { t: 'hello', from: id, name: id } }); await flush();
+    f.camera.peers[id].pc.ontrack({ streams: [stream()] });
+  }
+  const panel = f.camera.el, tiles = panel.querySelector('.vtiles'), visible = tiles.children.filter(tile => !tile.hidden);
+  assert.equal(f.camera.remoteCount, 3); assert.equal(panel.getAttribute('data-remote-count'), '3');
+  assert.equal(panel.getAttribute('data-remote-priority'), 'true'); assert.equal(panel.classList.contains('dc-remote-stack'), true);
+  assert.equal(visible.length, 3); assert.equal(visible.every(tile => !tile.classList.contains('me')), true);
+  assert.equal(me.hidden, true); assert.equal(me.getAttribute('aria-hidden'), 'true'); assert.equal(tiles.classList.contains('pip'), false);
+  assert.equal(tiles.style['--vc'], '1'); assert.equal(visible.every(tile => tile.querySelector('video').muted === false), true);
+  assert.equal(me.querySelector('video').muted, true, 'the hidden local preview must never play its microphone');
+  assert.equal(f.camera.mic, true); assert.equal(f.camera.cam, true); assert.equal(f.local.getTracks().every(track => track.enabled), true);
+  assert.equal(f.requests.length, 1, 'peer changes do not reopen local devices');
+  assert.ok([1, 2, 3].every(value => counts.includes(value)), 'outer layout receives remote counts');
+  f.camera.stop(); assert.equal(f.camera.remoteCount, 0); assert.equal(f.camera.el, null); assert.equal(f.timers.size, 0);
+  assert.equal(f.local.getTracks().every(track => track.stops >= 1), true); f.camera.destroy();
+});
+
+test("remote-first layout responds to panel size and brings the own preview back only after everyone leaves", async () => {
+  const f = fixture({ ui: true, remotePriority: true, width: 360 }), channel = await connect(f);
+  for (const id of ['location_b', 'location_c', 'location_d']) { channel.message({ payload: { t: 'hello', from: id, name: id } }); await flush(); }
+  const panel = f.camera.el, me = panel.querySelector('.vt.me'), tiles = panel.querySelector('.vtiles');
+  f.layout.width = 700; f.win.fire('resize');
+  assert.equal(tiles.style['--vc'], '2'); assert.equal(panel.classList.contains('dc-remote-stack'), false); assert.equal(me.hidden, true);
+  f.layout.width = 400; f.win.fire('resize'); assert.equal(tiles.style['--vc'], '1');
+  for (const [id, remaining] of [['location_b', 2], ['location_c', 1], ['location_d', 0]]) {
+    channel.message({ payload: { t: 'bye', from: id } }); await flush();
+    assert.equal(panel.getAttribute('data-remote-count'), String(remaining)); assert.equal(f.camera.remoteCount, remaining);
+    assert.equal(me.hidden, remaining > 0);
+    assert.equal(tiles.children.filter(tile => !tile.hidden).length, remaining || 1);
+  }
+  assert.equal(panel.classList.contains('dc-remote-active'), false); assert.equal(me.querySelector('video').muted, true);
+  assert.equal(f.peers.every(peer => peer.closed), true); assert.equal(f.local.getTracks().every(track => track.stops === 0), true);
+  f.camera.destroy();
+});
+
+test("camera callers without remote priority retain their original own-preview and picture-in-picture layout", async () => {
+  const f = fixture({ ui: true }), channel = await connect(f);
+  channel.message({ payload: { t: 'hello', from: 'location_b', name: 'Other room' } }); await flush();
+  const panel = f.camera.el, me = panel.querySelector('.vt.me'), tiles = panel.querySelector('.vtiles');
+  assert.equal(panel.getAttribute('data-remote-priority'), 'false'); assert.equal(panel.classList.contains('dc-remote-active'), false);
+  assert.equal(me.hidden, false); assert.equal(me.querySelector('video').muted, true); assert.equal(tiles.classList.contains('pip'), true);
   f.camera.destroy();
 });
 

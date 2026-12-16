@@ -3,36 +3,38 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#171033">
-<title>Hit the Buzzer · Laptop locations</title>
-<link rel="stylesheet" href="laptop.css?v=laptop-1">
-<link rel="stylesheet" href="../games/dessie/camera.css?v=laptop-1">
+<meta name="theme-color" content="#0e1225">
+<title>Hit the Buzzer · Laptop studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="laptop.css?v=laptop-show-1">
+<link rel="stylesheet" href="../games/dessie/camera.css?v=remote-cams-1">
 </head>
 <body>
-<header class="top"><a href="../games/?mode=laptop">← Seanie's Game Night</a><strong>Hit the Buzzer!</strong><span>One show. Every location.</span></header>
+<header class="top"><a class="night-link" href="../games/?mode=laptop"><span aria-hidden="true">✦</span> Seanie's Game Night</a><strong>HIT THE BUZZER!</strong><span class="top-note">The show on your laptop. Answers on your phones.</span></header>
 <main>
   <section id="welcome" class="welcome">
-    <span class="eyebrow">LAPTOP SCREENS · PHONE BUZZERS · CAMERAS</span>
-    <h1>Bring every room<br>into the show.</h1>
-    <p>One laptop starts Seanie's studio. Other locations join the same show on their laptops. Players use their phones as buzzers.</p>
+    <div class="welcome-copy"><span class="eyebrow">ONE SHOW. EVERY LOCATION.</span><h1>Bring your<br><em>game face.</em></h1><p>Seanie, the questions and your friends on the big screen. Everyone answers on their phone.</p><div class="welcome-rule"><span aria-hidden="true">●</span> Cameras stay on laptops. Phones stay in the game.</div></div>
     <div class="entry-grid">
-      <section class="panel"><h2>First location</h2><p>Open the studio, then share its four-letter code with the other locations. Keep this laptop open while everyone plays.</p><button id="host-button" class="primary" type="button">Start a show</button></section>
-      <form class="panel" id="join-form"><h2>Another location</h2><p>Enter the code from the first location. You'll see that show and its scores, without starting a second game.</p><label for="join-code">Four-letter show code</label><div class="code-row"><input id="join-code" maxlength="4" autocapitalize="characters" autocomplete="off" spellcheck="false" pattern="[A-Za-z]{4}" placeholder="ABCD"><button class="primary" type="submit">Join show</button></div><p id="entry-status" role="status"></p></form>
+      <section class="panel"><span class="entry-number">01</span><h2>Start the studio</h2><p>First laptop here? Open the studio and invite your players. Keep this laptop open while the show runs.</p><button id="host-button" class="primary" type="button">Start a show <span aria-hidden="true">→</span></button></section>
+      <form class="panel" id="join-form"><span class="entry-number">02</span><h2>Join the same show</h2><p>Another location already started? Enter its code to see the same questions, scores and camera call.</p><label for="join-code">Four-letter show code</label><div class="code-row"><input id="join-code" maxlength="4" autocapitalize="characters" autocomplete="off" spellcheck="false" pattern="[A-Za-z]{4}" placeholder="ABCD"><button class="primary" type="submit">Join show</button></div><p id="entry-status" role="status"></p></form>
     </div>
   </section>
   <section id="room" hidden>
-    <div class="room-top"><div><span class="eyebrow" id="role-label"></span><h1>Show <span id="room-code">…</span></h1><p id="room-hint">Open the studio below to create your show.</p></div><button id="connection-retry" type="button" class="secondary" hidden>Retry connection</button><button id="leave-button" type="button" class="secondary">Leave this screen</button></div>
-    <div class="share-row" id="share-row" hidden><div><b>Invite another laptop location</b><a id="invite-link" href="#"></a></div><button id="copy-button" type="button" class="secondary">Copy location link</button><div class="phone-join"><div id="phone-qr" aria-label="QR code for phone buzzers"></div><div><b>Players join on phones</b><a id="phone-link" href="#" target="_blank" rel="noopener"></a></div></div></div>
-    <div class="room-grid">
-      <section class="show-panel"><iframe id="show-frame" title="Seanie's quiz show" allow="autoplay; fullscreen" allowfullscreen></iframe></section>
-      <aside class="camera-panel"><div class="camera-heading"><span class="eyebrow">SEE THE OTHER LOCATIONS</span><h2>Join the camera call</h2><p>Use a name for your room, such as “Aaron's living room”. Players still join separately on phones.</p><label for="location-name">Your location name</label><input id="location-name" maxlength="40" placeholder="Our living room" autocomplete="off"><button id="camera-button" class="primary" type="button" disabled>Join cameras</button><button id="voice-button" class="secondary" type="button">Enable Seanie's voice</button><p id="camera-status" role="status">Create or join a show first.</p></div><div id="camera-mount"></div></aside>
+    <div class="room-top"><div class="show-identity"><span class="eyebrow" id="role-label"></span><h1>Show <span id="room-code">…</span></h1></div><p id="room-hint" role="status">Open the studio below to create your show.</p><nav class="room-actions" aria-label="Laptop display controls"><button id="connection-retry" type="button" class="secondary" hidden>Retry connection</button><button id="cameras-toggle" type="button" class="secondary" aria-expanded="true" aria-controls="camera-rail">Hide cameras</button><button id="fullscreen-button" type="button" class="secondary">Full screen</button><button id="leave-button" type="button" class="secondary quiet">Leave show</button></nav></div>
+    <div class="room-grid" id="room-grid">
+      <section class="show-panel" aria-label="Live game"><iframe id="show-frame" title="Seanie's quiz show" allow="autoplay; fullscreen" allowfullscreen></iframe></section>
+      <aside class="camera-rail" id="camera-rail" aria-label="Cameras and joining">
+        <section class="camera-panel" id="camera-panel"><div class="camera-heading"><span class="eyebrow">AROUND THE ROOM</span><h2>Your camera call</h2><p class="camera-help">See the other locations while you play.</p><label for="location-name">Your location name</label><input id="location-name" maxlength="40" placeholder="e.g. Aaron's living room" autocomplete="off"><div class="camera-actions"><button id="camera-button" class="primary" type="button" disabled>Join cameras</button><button id="voice-button" class="secondary" type="button">Enable Seanie's voice</button></div><p id="camera-status" role="status">Open or join a show first. Cameras start only when you choose.</p></div><div id="camera-mount"></div></section>
+        <section class="share-row" id="share-row" hidden aria-label="Invite players and locations"><details id="join-details" open><summary id="join-details-toggle">Hide join code</summary><div class="join-details-content"><div class="phone-join"><div id="phone-qr" aria-label="QR code for phone buzzers"></div><div><span class="eyebrow">PHONES ARE BUZZERS</span><b>Scan. Join. Play.</b><a id="phone-link" href="#" target="_blank" rel="noopener">Open phone buzzer</a></div></div><div class="location-invite"><a id="invite-link" href="#"></a><button id="copy-button" type="button" class="secondary">Copy laptop invitation</button></div></div></details></section>
+      </aside>
     </div>
-    <p class="footnote" id="host-note" hidden>The first studio laptop runs the show. Keep it open; the captain's phone can start rounds. Cameras are optional and only start when you choose Join cameras.</p>
+    <p class="footnote" id="host-note" hidden>This laptop runs the show. The captain starts rounds on their phone.</p>
   </section>
 </main>
 <script src="online-config.js"></script>
 <script src="../games/dessie/vendor/qrcode.min.js"></script>
-<script src="../games/dessie/camera.js?v=laptop-1"></script>
-<script src="laptop.js?v=phone-camera-1"></script>
+<script src="../games/dessie/camera.js?v=remote-cams-1"></script>
+<script src="laptop.js?v=laptop-show-1"></script>
 </body>
 </html>

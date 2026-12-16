@@ -27,14 +27,14 @@
     var epoch = 0, destroyed = false, client = null, starting = null, listeners = [], subscriptionTimer = null;
     var interval = null, levelTimer = null, audioContext = null, analysers = {}, resizeHandler, oldScroll = null, observer = null;
     var pendingSubscription = null, relayAbort = null, relayTimer = null, cancelRelay = null;
-    var V = { on: false, pending: false, local: null, peers: {}, chan: null, code: null, name: "", ice: [], el: null, stage: null, mic: true, cam: true, status: "off" };
+    var V = { on: false, pending: false, local: null, peers: {}, chan: null, code: null, name: "", ice: [], el: null, stage: null, mic: true, cam: true, status: "off", remoteCount: 0, remotePriority: options.remotePriority === true };
     function current(stamp) { return !destroyed && epoch === stamp; }
     function notify() { listeners.slice().forEach(function (fn) { try { fn(V.on, V); } catch (e) {} }); }
     function toast(message) { if (options.toast) { options.toast(message); } }
     function injectCSS() {
       if (!ui || !doc || !doc.head || doc.getElementById("dessie-camera-css") || doc.querySelector && doc.querySelector('link[href*="camera.css"]')) { return; }
       var link = doc.createElement("link"); link.id = "dessie-camera-css"; link.rel = "stylesheet";
-      link.href = options.cssURL || (scriptURL ? new win.URL("camera.css?v=laptop-cameras-1", scriptURL).href : "camera.css?v=laptop-cameras-1");
+      link.href = options.cssURL || (scriptURL ? new win.URL("camera.css?v=remote-cams-1", scriptURL).href : "camera.css?v=remote-cams-1");
       doc.head.appendChild(link);
     }
     function send(payload) {
@@ -52,13 +52,26 @@
       return V.el.querySelector('[data-id="' + peerID + '"]');
     }
     function count() {
-      if (!V.el) { return; }
+      var previous = V.remoteCount; V.remoteCount = Object.keys(V.peers).length;
+      if (!V.el) { if (previous !== V.remoteCount) { notify(); } return; }
       var box = V.el.querySelector(".vtiles"), n = box.querySelectorAll(".vt:not(.me)").length;
+      V.el.setAttribute("data-remote-count", String(n)); V.el.setAttribute("data-remote-priority", String(V.remotePriority));
+      V.el.classList.toggle("dc-remote-active", V.remotePriority && n > 0);
+      var me = box.querySelector(".vt.me");
+      if (V.remotePriority) {
+        var width = V.el.getBoundingClientRect ? V.el.getBoundingClientRect().width : V.el.clientWidth;
+        var stack = !!(width > 0 && width <= 480 && n <= 3), columns = n <= 1 || stack ? 1 : n <= 4 ? 2 : n <= 9 ? 3 : 4;
+        V.el.classList.toggle("dc-remote-stack", stack && n > 0); box.classList.remove("pip"); box.style.setProperty("--vc", columns);
+        if (me) { me.hidden = n > 0; me.setAttribute("aria-hidden", String(n > 0)); }
+        if (previous !== V.remoteCount) { notify(); }
+        return;
+      }
       var portrait = win.matchMedia ? win.matchMedia("(orientation:portrait)").matches : false;
       var cols = n <= 1 ? 1 : portrait ? (n <= 4 ? 2 : 3) : (n <= 2 ? 1 : n <= 6 ? 2 : 3);
       var spare = cols * Math.ceil(n / cols) > n;
       box.classList.toggle("pip", n > 0 && !spare); box.style.setProperty("--vc", cols);
-      var me = box.querySelector(".vt.me"); if (me) { if (spare) { box.appendChild(me); } else { box.prepend(me); } }
+      if (me) { if (spare) { box.appendChild(me); } else { box.prepend(me); } }
+      if (previous !== V.remoteCount) { notify(); }
     }
     function needTap() {
       if (!V.el || V.el.querySelector(".vsound")) { return; }
@@ -92,7 +105,7 @@
       }, 200);
     }
     function tile(peerID, name, stream, me) {
-      if (!V.el) { return; }
+      if (!V.el) { count(); return; }
       var el = tileFor(peerID);
       if (!el) {
         el = doc.createElement("div"); el.className = "vt" + (me ? " me" : ""); el.dataset.id = peerID;
