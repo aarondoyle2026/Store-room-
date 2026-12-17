@@ -1,0 +1,33 @@
+e|In 'The Bus Pants Utilization', what does the app the guys build do?|Solves equations from a photo|Translates Klingon|Finds parking spaces|Rates comic books
+e|Who replaces Sheldon on Leonard's Physics Bowl team?|Leslie Winkle|Penny|Kripke|Stuart
+e|In 'The Gorilla Experiment', what does Sheldon teach Penny?|Physics|Klingon|Chess|Cooking
+e|How does Sheldon try to train Penny's behaviour?|By rewarding her with chocolates|By ringing a bell|By using strikes|By paying her
+e|Which hero is Penny in the gang's Justice League costumes?|Wonder Woman|Catwoman|Supergirl|Black Canary
+e|Who dresses as Aquaman when the gang goes as the Justice League?|Raj|Howard|Leonard|Sheldon
+e|Howard and Bernadette's daughter Halley is named after what?|A comet|A planet|A star|A moon
+e|What does Bernadette call Howard?|Howie|Howdy|Wolowitz|Howler
+e|Which thought experiment does Sheldon use to advise Penny about dating Leonard?|Schrödinger's cat|The trolley problem|Maxwell's demon|The twin paradox
+e|Where is the object Raj discovers located?|The Kuiper belt|The asteroid belt|The Oort cloud|Near Mars
+e|Where do Sheldon and Amy spend their honeymoon?|New York City|Paris|Hawaii|Las Vegas
+e|Where is Howard straight after his wedding?|In space|In Florida|In India|In hospital
+e|Whose mother is famous for her brisket?|Howard's|Sheldon's|Leonard's|Raj's
+e|Which art school did Stuart attend?|Rhode Island School of Design|Juilliard|CalArts|Parsons
+e|The Big Bang Theory became the longest-running what in US TV history?|Multi-camera sitcom|Drama|Talk show|Cartoon
+e|Which 1986 film starred a young Wil Wheaton?|Stand By Me|The Goonies|Back to the Future|Big
+e|Katey Sagal is famous for playing Peggy Bundy in which sitcom?|Married... with Children|Roseanne|Cheers|Family Ties
+e|Judd Hirsch starred in which classic sitcom?|Taxi|M*A*S*H|Cheers|Barney Miller
+e|Christine Baranski plays Diane Lockhart in which drama?|The Good Wife|Suits|Damages|Ally McBeal
+e|Laurie Metcalf earned an Oscar nomination for which film?|Lady Bird|Little Women|Toy Story 3|The Help
+e|Which daytime talk show did Sara Gilbert create?|The Talk|The View|The Real|Loose Women
+e|In which supernatural series did Kaley Cuoco play Billie Jenkins?|Charmed|Buffy the Vampire Slayer|Supernatural|Angel
+e|Emily Osment co-starred in which Disney series before Young Sheldon?|Hannah Montana|Lizzie McGuire|That's So Raven|Wizards of Waverly Place
+e|Wallace Shawn voices which Toy Story character?|Rex|Hamm|Slinky|Mr Potato Head
+e|Iain Armitage appeared in which HBO drama before Young Sheldon?|Big Little Lies|Game of Thrones|Succession|Euphoria
+e|Melissa Rauch leads which sitcom revival?|Night Court|Frasier|Murphy Brown|Will & Grace
+e|Which 'Star Trek' actor who played Data appears at Wil Wheaton's party?|Brent Spiner|Jonathan Frakes|Patrick Stewart|Michael Dorn
+h|Which Barenaked Ladies member wrote the theme song?|Ed Robertson|Steven Page|Jim Creeggan|Kevin Hearn
+h|How many Golden Globes did Jim Parsons win for playing Sheldon?|One|Two|Four|None
+h|Where did Mayim Bialik earn her PhD in neuroscience?|UCLA|Harvard|Stanford|Caltech
+h|Melissa Rauch co-wrote and starred in which gymnastics comedy?|The Bronze|Stick It|Bring It On|Full Out
+h|Which Craig T. Nelson sitcom ran for nine seasons from 1989?|Coach|Major Dad|Evening Shade|Wings
+h|What is the title of Kunal Nayyar's memoir?|Yes, My Accent Is Real|Raj and Me|Talking to Women|Bollywood Nerd

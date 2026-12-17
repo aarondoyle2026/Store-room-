@@ -1,0 +1,28 @@
+e|On which floor do Sheldon and Leonard live?|Fourth|Second|Third|Fifth
+e|What do Leonard and Sheldon keep in their living room to scribble equations on?|A whiteboard|A blackboard|A flip chart|The fridge door
+e|What does Sheldon wear under his superhero T-shirts?|A long-sleeved top|A shirt and tie|A vest|A hoodie
+e|Which character is known for sweater vests?|Raj|Howard|Leonard|Kripke
+e|Which character typically wears cardigans and long skirts?|Amy|Bernadette|Penny|Priya
+e|What does Penny often call Sheldon?|Sweetie|Shelly|Moonpie|Coop
+e|Which drums does Sheldon play in the middle of the night?|Bongos|A snare drum|Tablas|Steel drums
+e|Where does Howard propose to Bernadette?|The Cheesecake Factory|On the roof|In space|At the comic-book store
+e|Which catchphrase is Stan Lee famous for?|Excelsior!|Bazinga!|Make mine Marvel!|Up, up and away!
+e|Who initially doesn't want to have children?|Bernadette|Amy|Penny|Priya
+e|What is Raj's girlfriend Lucy's main problem?|Social anxiety|Allergies|Jealousy|A fear of birds
+e|Why does Sheldon hold a grudge against Wil Wheaton?|He skipped a convention Sheldon travelled to as a child|He mocked Sheldon on TV|He stole Sheldon's comic|He beat Sheldon at chess
+e|What kind of shop does Dale own in Young Sheldon?|A sporting-goods store|A hardware store|A bar|A barber's
+e|Which country star plays Dale's ex-wife June in Young Sheldon?|Reba McEntire|Dolly Parton|Shania Twain|Faith Hill
+h|In which season is Priya introduced?|Four|Two|Six|Three
+h|In which season do Leonard and Penny get engaged?|Seven|Five|Nine|Eight
+h|In which season's finale does Sheldon propose to Amy?|Ten|Nine|Eleven|Eight
+h|Who plays Raj's mother?|Alice Amter|Aarti Mann|Swati Kapila|Sarayu Blue
+h|What is Dr Sturgis's first name in Young Sheldon?|John|Grant|Arthur|Dale
+h|Why does Sheldon say his spot is ideal in winter?|It's close enough to the radiator to stay warm|It gets the morning sun|It's furthest from the door|It's above the heater vent
+h|What drink does Sheldon order at a bar to stay sober?|A virgin Cuba libre|A Shirley Temple|A lime soda|A Grasshopper
+h|Which of Raj's family members divorce in the later seasons?|His parents|His sister and her husband|His grandparents|His uncle and aunt
+h|Matt Bennett, who plays Howard's half-brother Josh, starred in which Nickelodeon series?|Victorious|iCarly|Drake & Josh|Big Time Rush
+h|Lauren Lapkus, who plays Denise, played guard Susan Fischer in which series?|Orange Is the New Black|Brooklyn Nine-Nine|Parks and Recreation|Veep
+h|McKenna Grace, Young Sheldon's Paige, starred in which 2021 sequel?|Ghostbusters: Afterlife|Halloween Kills|Space Jam: A New Legacy|The Matrix Resurrections
+h|Isabel May, Young Sheldon's Veronica, starred as Elsa Dutton in which western?|1883|Yellowstone|Westworld|Godless
+e|Which show does Sheldon watch early on Saturday mornings on BBC America?|Doctor Who|Star Trek|Firefly|Babylon 5
+h|What does 'PMS' stand for on the gang's Physics Bowl team shirts?|Perpetual Motion Squad|Physics Masters Society|Particle Momentum Squad|Pasadena Mega Scientists

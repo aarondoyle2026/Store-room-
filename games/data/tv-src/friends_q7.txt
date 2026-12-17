@@ -1,0 +1,14 @@
+h|Joey stars in a Japanese advert for which product?|Ichiban lipstick for men|Sake|Sushi rice|A bullet train
+e|In which season do Ross and Rachel first get together?|Season two|Season one|Season four|Season six
+e|In which season do Monica and Chandler get married?|Season seven|Season five|Season eight|Season ten
+h|In which season is Emma born?|Season eight|Season seven|Season nine|Season six
+e|In which season do Phoebe and Mike get married?|Season ten|Season nine|Season eight|Season seven
+h|In which season are Phoebe's triplets born?|Season five|Season four|Season six|Season three
+h|In which season does Joey fall for Rachel?|Season eight|Season six|Season ten|Season four
+h|What is the title of the 100th episode of Friends?|The One Hundredth|The One with the Century|The One Where They Hit 100|The One with the Triplets
+h|What was the name of the mother who raised Phoebe?|Lily|Rose|Daisy|Iris
+h|What is the name of Rachel's colleague who works alongside Joanna at Bloomingdale's?|Sophie|Kim|Hilda|Nancy
+h|Which of these is one of Joey's sisters?|Mary Angela|Mary Beth|Angela Rose|Maria Grace
+e|Why is Joey in Las Vegas at the end of season five?|To shoot a film|For a stag party|To visit his sister|For a poker tournament
+e|When his film is cancelled, what job does Joey take at Caesars Palace?|Dressing up as a gladiator|Dealing blackjack|Singing in a show|Parking cars
+h|Rachel interviews at which fashion house, only to find her Ralph Lauren boss at the next table?|Gucci|Prada|Chanel|Versace

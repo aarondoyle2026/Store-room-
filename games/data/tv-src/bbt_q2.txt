@@ -1,0 +1,56 @@
+e|In 'The Panty Piñata Polarization', how many strikes does it take for Sheldon to ban Penny?|Three|Two|Five|One
+e|In 'The Panty Piñata Polarization', where does Sheldon hang Penny's underwear?|On a telephone wire|On the Caltech flagpole|In the lift shaft|On the Cheesecake Factory sign
+e|Who does Penny phone to end her feud with Sheldon?|Sheldon's mother|Leonard's mother|Howard's mother|Amy
+e|What kind of memory does Sheldon have?|Eidetic|Selective|Photographic only for numbers|Short-term
+e|Which night of the week is Sheldon's laundry night?|Saturday|Monday|Wednesday|Sunday
+e|Who does Sheldon try to befriend using his 'friendship algorithm'?|Barry Kripke|Bert|Stuart|Wil Wheaton
+e|What do the guys nickname Sheldon's telepresence robot?|Shelbot|Sheldroid|Robo-Cooper|Cooperbot
+e|When Penny dislocates her shoulder, who drives her to hospital?|Sheldon|Leonard|Howard|Amy
+e|What does Penny slip on in the bath before dislocating her shoulder?|A non-slip duck sticker|A bar of soap|A rubber duck|Shampoo
+e|What film prop do Leonard, Sheldon, Howard and Raj buy together?|A time machine|A lightsaber|A Star Trek captain's chair|The One Ring
+e|Who discovers he has a half-brother called Josh?|Howard|Raj|Leonard|Sheldon
+e|What stage name does Howard use as a magician?|The Great Howdini|Wolowitz the Wise|The Amazing Howie|Mystic Howard
+e|Which other member of the gang has a brief fling with Leslie Winkle?|Howard|Raj|Sheldon|Stuart
+e|Which of Penny's friends hooks up with Howard in season one?|Christy|Bernadette|Alicia|Amy
+e|Which magazine names Raj one of its '30 Under 30 to Watch'?|People|Time|Wired|Rolling Stone
+e|What was Bernadette's father's job?|Police officer|Firefighter|Doctor|Pharmacist
+e|In which faith was Bernadette raised?|Catholic|Jewish|Hindu|Baptist
+e|Penny, Amy and Bernadette dress up as what on a Disneyland trip?|Disney princesses|Fairies|Star Wars characters|Superheroes
+e|What does Amy give Penny to prove she's her best friend?|A painted portrait of the two of them|A tiara|A friendship bracelet|A harp
+e|Which condition means Leonard carries an inhaler?|Asthma|Hay fever|Bronchitis|Altitude sickness
+e|What does Leonard dress as at Penny's first Halloween party?|Frodo|Harry Potter|Spock|Luke Skywalker
+e|What does Raj dress as at Penny's first Halloween party?|Thor|Batman|Aquaman|Gandalf
+e|Howard keeps being mistaken for which character at Penny's first Halloween party?|Peter Pan|Robin Hood|Link|Legolas
+e|Which college football team does Penny support?|Nebraska Cornhuskers|Texas Longhorns|Alabama Crimson Tide|Notre Dame
+e|What does Penny's Chinese-character tattoo actually mean, according to Sheldon?|Soup|Courage|Love|Noodle
+e|In the pilot, what do Leonard and Sheldon try to collect from Penny's ex-boyfriend?|Her TV|Her car|Her cat|Her laptop
+e|After Sheldon is fired in season one, who flies in to sort him out?|His mother|His twin sister|Meemaw|Leonard's mother
+e|Why do Leonard and Penny first break up?|Penny can't say 'I love you' back|Leonard moves to the North Sea|Penny dates Stuart|Sheldon objects
+e|At the end of season seven, how does Sheldon leave Pasadena?|By train|By plane|By bus|On foot
+e|Which grant does geologist Bert win?|A MacArthur 'genius' grant|A Nobel Prize|A Fulbright scholarship|A Pulitzer Prize
+e|How does Wil Wheaton beat Sheldon at Mystic Warlords of Ka'a?|By faking a sad story|By cheating with marked cards|By bribing the judge|By using a forbidden card
+e|What is the name of young Sheldon's best friend?|Tam|Billy|Georgie|Dale
+e|Which 'Princess Bride' actor plays Dr Sturgis in Young Sheldon?|Wallace Shawn|Billy Crystal|Mandy Patinkin|Cary Elwes
+e|What is Meemaw's real first name?|Connie|Mary|June|Beverly
+e|Who plays Meemaw's boyfriend Dale in Young Sheldon?|Craig T. Nelson|Ed Begley Jr|John Lithgow|Ted Danson
+e|Who plays Mandy, Georgie's wife?|Emily Osment|Miley Cyrus|Hilary Duff|Selena Gomez
+e|Which family member dies in the final season of Young Sheldon?|George Sr|Meemaw|Missy|Pastor Jeff
+e|What does George Cooper Sr do for a living?|High-school football coach|Oil-rig worker|Pastor|Tyre salesman
+e|What is the name of the pastor at Mary's church in Young Sheldon?|Pastor Jeff|Pastor Rob|Pastor Dale|Pastor Tom
+e|Which college does young Sheldon attend?|East Texas Tech|Caltech|MIT|Texas A&M
+e|In which year did Young Sheldon premiere?|2017|2014|2019|2012
+h|What is the name of young Sheldon's rival child prodigy?|Paige Swanson|Veronica Duncan|Brenda Sparks|Missy Cooper
+h|Who plays Dr Linkletter in Young Sheldon?|Ed Begley Jr|Wallace Shawn|Craig T. Nelson|Jason Alexander
+h|What is the name of the Coopers' neighbour who is Billy's mother?|Brenda Sparks|Connie Tucker|June Ballard|Linda Swanson
+h|What is the name of Georgie and Mandy's daughter?|CeeCee|Missy|Halley|Mary
+h|What is the street address of Sheldon and Leonard's building?|2311 North Los Robles Avenue|1600 Caltech Boulevard|221B Pasadena Way|42 Colorado Boulevard
+h|Who plays Zack Johnson?|Brian Thomas Smith|Brian Patrick Wade|Kevin Sussman|Josh Peck
+h|Who plays Stuart's girlfriend Denise?|Lauren Lapkus|Kate Micucci|Aarti Mann|Laura Spencer
+h|Who plays Raj's father?|Brian George|Anupam Kher|Om Puri|Brian Posehn
+h|Who plays Howard's half-brother Josh?|Matt Bennett|Josh Peck|Jesse Eisenberg|Adam Devine
+h|Who plays Raj's girlfriend Claire?|Alessandra Torresani|Laura Spencer|Kate Micucci|Margo Harshman
+h|Who plays Caltech president Dr Siebert?|Joshua Malina|Bradley Whitford|Mark Harelik|Rob Lowe
+h|Which 'Arrested Development' actress plays wealthy donor Mrs Latham?|Jessica Walter|Portia de Rossi|Liza Minnelli|Judy Greer
+h|At the end of which season can Raj finally talk to women without alcohol?|Six|Three|Nine|One
+h|In 'The Luminous Fish Effect', what does Sheldon try to make glow?|Fish|Mice|Plants|Bacteria
+h|Where does Leonard spend a summer on a research ship?|The North Sea|The Pacific|The Antarctic|The Mediterranean

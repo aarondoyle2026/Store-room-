@@ -1,0 +1,36 @@
+e|How does Sheldon claim he learned to swim?|On the internet|At summer camp|From Meemaw|In the Arctic
+e|In season ten, what does Raj give up from his father?|Financial support|His Bentley|His surname|His apartment in India
+e|Meemaw is whose mother?|Mary's|George Sr's|Brenda's|Dale's
+e|Why is Georgie's relationship with Mandy controversial?|She's much older than him|She's his teacher|She's Paige's sister|She's engaged to Pastor Jeff
+e|In Young Sheldon's finale, what is adult Sheldon writing?|His memoirs|A physics paper|A wedding speech|A letter to Leonard
+e|Which Big Bang Theory actors appear on screen in the Young Sheldon finale?|Jim Parsons and Mayim Bialik|Johnny Galecki and Kaley Cuoco|Simon Helberg and Melissa Rauch|Kunal Nayyar and Jim Parsons
+e|How many main characters appear in the pilot?|Five|Four|Six|Seven
+e|LeVar Burton, a guest at Sheldon's party, played which Star Trek character?|Geordi La Forge|Worf|Data|Wesley Crusher
+e|Who tells Penny in the pilot, 'Our babies will be smart and beautiful'?|Leonard|Sheldon|Howard|Raj
+e|Who claims, 'I'm a physicist. I have a working knowledge of the entire universe'?|Sheldon|Leonard|Raj|Kripke
+e|Who mocks engineering as the place where 'semi-skilled labourers execute the vision' of thinkers?|Sheldon|Leonard|Kripke|Amy
+e|Which Blossom co-star was famous for saying 'Whoa!'?|Joey Lawrence|Mark-Paul Gosselaar|Jonathan Taylor Thomas|Will Friedle
+e|On Roseanne, Johnny Galecki's David romanced which character played by Sara Gilbert?|Darlene|Becky|Jackie|DJ
+e|Which Roseanne character was played by Laurie Metcalf?|Jackie|Darlene|Becky|Bev
+e|Katey Sagal played Gemma Teller in which series?|Sons of Anarchy|Breaking Bad|Justified|Ozark
+e|Katey Sagal voices Leela in which cartoon?|Futurama|The Simpsons|Family Guy|American Dad
+e|Judd Hirsch played Jeff Goldblum's father in which 1996 blockbuster?|Independence Day|Jurassic Park|Twister|Mission: Impossible
+e|Which board-game web series does Wil Wheaton host?|TableTop|Critical Role|Game On|Board to Death
+e|Jessica Walter voiced Malory Archer in which animated series?|Archer|Bob's Burgers|BoJack Horseman|Rick and Morty
+e|Adam West voiced Mayor West in which cartoon?|Family Guy|The Simpsons|American Dad|South Park
+e|Stan Lee co-created which web-slinging hero?|Spider-Man|Batman|Superman|Wonder Woman
+e|Which comic series is Neil Gaiman best known for writing?|The Sandman|Watchmen|Maus|Sin City
+e|Katee Sackhoff played which Battlestar Galactica pilot?|Starbuck|Apollo|Athena|Boomer
+e|James Earl Jones also voiced which Lion King character?|Mufasa|Scar|Simba|Rafiki
+e|Mark Hamill, who officiates Sheldon's wedding, is the long-time voice of which villain?|The Joker|The Riddler|Darth Vader|Skeletor
+e|LeVar Burton hosted which children's reading programme?|Reading Rainbow|Sesame Street|Blue's Clues|Bill Nye the Science Guy
+e|Which book made Stephen Hawking a household name?|A Brief History of Time|The Elegant Universe|Cosmos|The Selfish Gene
+e|Simon Helberg appeared in which Aaron Sorkin series with Matthew Perry?|Studio 60 on the Sunset Strip|The West Wing|The Newsroom|Sports Night
+h|Jim Parsons made his Broadway debut in which play?|The Normal Heart|Harvey|The Boys in the Band|Angels in America
+h|Christine Baranski won an Emmy for which 1990s sitcom?|Cybill|Frasier|Murphy Brown|Ellen
+h|What job does Mandy do on local TV in Young Sheldon?|Weather presenter|News anchor|Sports reporter|Cookery host
+h|Leonard Nimoy directed which 1987 comedy hit?|Three Men and a Baby|Big|Planes, Trains and Automobiles|Overboard
+h|Neil deGrasse Tyson directs which New York planetarium?|Hayden Planetarium|Griffith Observatory|Adler Planetarium|Morrison Planetarium
+h|Which popular physics book did Brian Greene write?|The Elegant Universe|A Brief History of Time|The Fabric of Reality|Cosmos
+h|Kip Thorne shared a Nobel Prize for detecting what?|Gravitational waves|The Higgs boson|Dark energy|Neutrino oscillations
+h|Astronaut Mike Massimino flew missions to repair which telescope?|Hubble|James Webb|Spitzer|Kepler
