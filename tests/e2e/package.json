@@ -1,0 +1,7 @@
+{
+  "name": "seanie-browser-tests",
+  "private": true,
+  "description": "Headless browser tests for the Seanie's Game Night games",
+  "scripts": { "test": "node --test --test-concurrency=1 *.e2e.js" },
+  "devDependencies": { "playwright": "1.63.0" }
+}
