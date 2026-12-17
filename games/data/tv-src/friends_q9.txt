@@ -1,0 +1,10 @@
+e|Who replies, 'You're over me? When were you under me?'|Ross|Chandler|Joey|Mike
+e|Who says, 'They don't know that we know they know we know!'?|Phoebe|Rachel|Monica|Joey
+e|Where did Phoebe live as a teenager after her mum died?|On the streets|With Ursula|In Paris|With her grandmother in Ohio
+e|Where did Ross, Monica and Rachel grow up?|Long Island|Brooklyn|New Jersey|Westchester
+h|Who plays Gary, Phoebe's police-officer boyfriend?|Michael Rapaport|Michael Imperioli|Michael Madsen|Michael Chiklis
+h|Who plays Alice, the teacher Frank Jr marries?|Debra Jo Rupp|Megan Mullally|Kathy Najimy|Laurie Metcalf
+h|Who plays the grumpy downstairs neighbour Mr Heckles?|Larry Hankin|Larry David|Jerry Stiller|Wallace Shawn
+h|Who plays the building superintendent Mr Treeger?|Mike Hagerty|John Goodman|Michael Richards|Dennis Franz
+h|Who plays Joey's father?|Robert Costanzo|Danny Aiello|Paul Sorvino|Joe Pantoliano
+h|Who plays Joey's mother?|Brenda Vaccaro|Olympia Dukakis|Estelle Getty|Anne Bancroft

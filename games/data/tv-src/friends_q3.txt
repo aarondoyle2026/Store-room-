@@ -1,0 +1,45 @@
+e|Finish Chandler's line: 'I'm not great at the advice. Can I interest you in a...'|Sarcastic comment|Cup of coffee|Hug|Free sandwich
+e|Finish Phoebe's excuse: 'Oh, I wish I could, but I don't...'|Want to|Have time|Know how|Have a bike
+e|What does Joey say he gets from eating too much Thanksgiving turkey?|The meat sweats|The turkey shakes|The gravy blues|The stuffing hiccups
+e|Which friend says they say more dumb things before 9am than most people say all day?|Chandler|Joey|Phoebe|Ross
+e|Who asks Ross, 'Is that what a dinosaur would do?' to stop him giving up?|Joey|Phoebe|Rachel|Monica
+e|Who tells Rachel in the pilot, 'Welcome to the real world! It sucks. You're gonna love it!'?|Monica|Phoebe|Ross|Chandler
+e|Who admits that until he was 25 he thought the only response to 'I love you' was 'Oh, crap!'?|Chandler|Joey|Ross|Mike
+e|Who introduces himself as making jokes when he's uncomfortable?|Chandler|Ross|Joey|Gunther
+e|Which friend goes on a date with 'Paul the Wine Guy' in the very first episode?|Monica|Rachel|Phoebe|Carol
+h|Who took Rachel to her senior prom?|Chip Matthews|Barry Farber|Ross Geller|Paolo
+h|Which friend later goes on a date with Rachel's prom date, Chip?|Monica|Phoebe|Jill|Amy
+e|What is the name of the copy girl Ross sleeps with while he and Rachel are 'on a break'?|Chloe|Clara|Cleo|Carla
+e|Who tells Rachel that Ross slept with the copy girl?|Gunther|Monica|Joey|Isaac
+h|What does Rachel say she has finally got in her drunken voicemail to Ross?|Closure|Revenge|A new boyfriend|A promotion
+h|How does Phoebe first meet police officer Gary?|She finds his lost badge|He gives her a parking ticket|He arrests her|He rescues her cat
+e|How does Phoebe end up on a blind date with Mike?|Joey picks a random man to be her date|They meet at a gig|Monica sets them up|He's her massage client
+e|Which of Monica's boyfriends does the group love more than Monica does?|Alan|Fun Bobby|Ethan|Julio
+h|What is the name of the Italian woman Chandler dates who already has a husband and another boyfriend?|Aurora|Francesca|Sophia|Valentina
+e|Who turns out to be Chandler's mystery online girlfriend?|Janice|Kathy|Monica|Aurora
+h|What does Joey accidentally throw into the fire that belonged to his girlfriend Ginger?|Her artificial leg|Her wig|Her diary|Her guitar
+e|Which friend does Chandler's mother kiss?|Ross|Joey|Gunther|Mike
+h|What is Rachel's father's first name?|Leonard|Lawrence|Lionel|Leon
+e|What does Jack Geller give Monica after her childhood things are ruined in his garage?|His Porsche|His boat|His watch|His house
+h|What is the job of Ronni, the mistress of Joey's father?|Pet mortician|Florist|Hairdresser|Dental nurse
+h|At which company does Rachel get her first fashion job after quitting Central Perk?|Fortunata Fashions|Bloomingdale's|Ralph Lauren|Gucci
+h|What does Phoebe sell during her stint as a telemarketer?|Printer toner|Encyclopedias|Insurance|Vacuum cleaners
+e|What surrounds the peephole on Monica's purple door?|A yellow picture frame|A horseshoe|A mirror|A wreath
+e|What is hidden in Monica's secret locked cupboard?|A messy pile of junk|Her old diaries|Fat Monica photos|Chandler's cigarettes
+h|What is the title of the episode where the friends play Thanksgiving football in the park?|The One with the Football|The One with the Geller Cup|The One with the Touchdown|The One with the Bowl
+h|What is the official title of the very first episode?|The One Where Monica Gets a Roommate|The One with the Pilot|The One Where It All Began|The One with the Wedding Dress
+e|What is the title of the final episode of Friends?|The Last One|The One Where They Leave|The Final One|The One with the Keys
+e|Which TV show do Joey and Chandler love watching together?|Baywatch|Seinfeld|Knight Rider|The X-Files
+e|In which country did Matthew Perry grow up?|Canada|Ireland|England|Australia
+h|What did Lisa Kudrow study at university?|Biology|Drama|Psychology|Music
+e|Which BBC motoring show did Matt LeBlanc co-present?|Top Gear|Fifth Gear|Wheeler Dealers|The Grand Tour
+h|Jennifer Aniston's father starred in which soap opera that is also featured on Friends?|Days of Our Lives|General Hospital|The Young and the Restless|All My Children
+h|Courteney Cox danced on stage in which Bruce Springsteen music video?|Dancing in the Dark|Born in the USA|Glory Days|Streets of Philadelphia
+h|David Schwimmer played Robert Kardashian in which series?|American Crime Story|The Crown|Mindhunter|Feud
+e|Lisa Kudrow starred alongside Mira Sorvino in which 1997 comedy?|Romy and Michele's High School Reunion|Clueless|The Wedding Singer|Mean Girls
+e|Matthew Perry starred with Salma Hayek in which 1997 romantic comedy?|Fools Rush In|Serendipity|Hitch|Kate & Leopold
+e|Matthew Perry starred with Bruce Willis in which 2000 comedy?|The Whole Nine Yards|Bad Boys|Meet the Parents|Rush Hour
+e|Courteney Cox plays reporter Gale Weathers in which horror franchise?|Scream|Halloween|Saw|Final Destination
+h|Matt LeBlanc starred in which 1998 science-fiction film?|Lost in Space|Armageddon|Deep Impact|Starship Troopers
+e|Which Friends star won the Emmy for Outstanding Lead Actress in a Comedy in 2002?|Jennifer Aniston|Lisa Kudrow|Courteney Cox|Helen Hunt
+h|Which of the six was the first to win an Emmy for Friends?|Lisa Kudrow|Jennifer Aniston|Matt LeBlanc|Matthew Perry
