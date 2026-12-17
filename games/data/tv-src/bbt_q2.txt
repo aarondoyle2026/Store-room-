@@ -1,5 +1,5 @@
 e|In 'The Panty Piñata Polarization', how many strikes does it take for Sheldon to ban Penny?|Three|Two|Five|One
-e|Where does Penny hang Sheldon's underwear in revenge?|On a telephone wire|On the Caltech flagpole|In the lift shaft|On the Cheesecake Factory sign
+e|In 'The Panty Piñata Polarization', where does Sheldon hang Penny's underwear?|On a telephone wire|On the Caltech flagpole|In the lift shaft|On the Cheesecake Factory sign
 e|Who does Penny phone to end her feud with Sheldon?|Sheldon's mother|Leonard's mother|Howard's mother|Amy
 e|What kind of memory does Sheldon have?|Eidetic|Selective|Photographic only for numbers|Short-term
 e|Which night of the week is Sheldon's laundry night?|Saturday|Monday|Wednesday|Sunday
@@ -54,4 +54,3 @@ h|Which 'Arrested Development' actress plays wealthy donor Mrs Latham?|Jessica W
 h|At the end of which season can Raj finally talk to women without alcohol?|Six|Three|Nine|One
 h|In 'The Luminous Fish Effect', what does Sheldon try to make glow?|Fish|Mice|Plants|Bacteria
 h|Where does Leonard spend a summer on a research ship?|The North Sea|The Pacific|The Antarctic|The Mediterranean
-h|In high school, which title did Penny win?|Corn Queen|Prom King|Miss Nebraska|Homecoming Queen

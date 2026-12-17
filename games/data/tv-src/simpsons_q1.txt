@@ -6,7 +6,7 @@ e|What job does Homer do in 'Mr Plow'?|Snow ploughing|Pizza delivery|Taxi drivin
 e|What is the name of Barney's rival ploughing business in 'Mr Plow'?|Plow King|Snow Kings|Barney's Blades|The Ice Man
 e|In 'Bart the Daredevil', what does Homer end up trying to jump on a skateboard?|Springfield Gorge|Lake Springfield|Mount Springfield|The dam
 e|What does Homer become in 'Homer at the Bat'?|A softball star|A boxer|A wrestler|A jockey
-e|Which family lives next door to the Simpsons?|The Flanders|The Van Houtens|The Wiggums|The Lovejoys
+e|Who founded Springfield's rival town, Shelbyville?|Shelbyville Manhattan|Jebediah Springfield|Abraham Simpson|Hans Sprungfeld
 e|What are Ned Flanders's sons called?|Rod and Todd|Bart and Milhouse|Sherri and Terri|Dolph and Kearney
 e|What is the name of Ned's first wife?|Maude|Edna|Helen|Luann
 e|Which character says 'Me fail English? That's unpossible'?|Ralph Wiggum|Milhouse|Nelson|Martin
@@ -16,8 +16,6 @@ e|What does Bart write on the side of buildings as his graffiti tag?|El Barto|Ba
 e|What is Bart's superhero alter ego?|Bartman|Radioactive Bart|Captain Bart|Bart-Boy
 e|What is Bart's middle name?|Jojo|Jay|James|John
 e|What is Lisa's middle name?|Marie|Jane|Jacqueline|Mona
-e|What is Maggie's middle name?|Evelyn|Mona|Lisa|Jacqueline
-e|What is Marge's middle name?|Jacqueline|Mona|Evelyn|Patricia
 e|Which Springfield resident does Edna Krabappel marry?|Ned Flanders|Seymour Skinner|Moe Szyslak|Kirk Van Houten
 e|What is Selma's pet iguana called?|Jub-Jub|Chomper|Ziggy|Iggy
 e|What do Patty and Selma love to smoke?|Cigarettes|Cigars|Pipes|Nothing

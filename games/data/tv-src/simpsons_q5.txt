@@ -56,3 +56,5 @@ h|Which UK prime minister appears in 'The Regina Monologues'?|Tony Blair|John Ma
 h|Which British comedian wrote and guest-starred in 'Homer Simpson, This Is Your Wife'?|Ricky Gervais|Stephen Merchant|Eddie Izzard|Simon Pegg
 h|Which reclusive novelist appears with a paper bag on his head?|Thomas Pynchon|J. D. Salinger|Cormac McCarthy|Harper Lee
 h|Besides Spider-Pig, what name does Homer give his pig in The Simpsons Movie?|Plopper|Porky|Hammy|Pinky
+e|Who runs the Android's Dungeon & Baseball Card Shop?|Comic Book Guy|Moe|Apu|Otto
+e|What colour is Maggie's dummy?|Red|Blue|Yellow|Green

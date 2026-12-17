@@ -50,6 +50,16 @@ The tests cover private-data projection, phase hooks, fresh room entry, voice ca
 
 ## TV comedy packs
 
-Big Night Quiz, Thirty Seconds Flat and Forehead Frenzy include The Simpsons, Friends and The Big Bang Theory. Existing decks, questions, cards, room IDs and default selections are retained. The show data in `games/data/tv-*.js` is merged additively: quiz stems are deduplicated across standard/hard questions, and guessing cards are deduplicated without regard to case. The Big Night Quiz also gains a Simpsons category. In Big Night Quiz and Thirty Seconds, the optional TV Comedy Night preset selects the three shows together.
+Big Night Quiz, Thirty Seconds Flat and Forehead Frenzy each carry The Simpsons, Friends and The Big Bang Theory, with exactly 400 playable items per show per game (3,600 in total):
 
-Each data file carries 60 standard and 50 hard quiz questions, 120 clue terms and 80 Forehead cards. Correct answers remain private until their normal game reveal; word cards stay on their players' phones.
+| Show | Big Night Quiz | Thirty Seconds Flat | Forehead Frenzy |
+|---|---|---|---|
+| Friends | 400 (218 standard, 182 hard) | 400 | 400 |
+| The Big Bang Theory | 400 (264 standard, 136 hard) | 400 | 400 |
+| The Simpsons | 400 (284 standard, 116 hard) | 400 | 400 |
+
+The show material lives only in `games/data/tv-*.js` and **replaces** the older Friends/Big Bang/Simpsons rows and cards, which have been removed from `quiz.html`, `thirty.html` and `forehead.html`. The same 400 terms serve as Thirty Seconds clues and Forehead cards; an item never repeats within one game. If a show's data script fails to load, that show's deck is withdrawn and presets skip it, rather than falling back to old material. Deck IDs (`simpsons`, `friends`, `bbt`), their position, the TV Comedy Night preset and every other deck are unchanged.
+
+`games/data/tv-src/` holds the plain-text sources (`<show>_q*.txt` as `e|h|question|correct|wrong|wrong|wrong`, `<show>_t*.txt` one term per line, `<show>_p8.txt` the PR #8 rows kept after review). `games/dessie/fixtures/tv-retired.json` lists the retired pre-PR #8 material; the tests check no refreshed question stem or card repeats it.
+
+Correct answers remain private until their normal game reveal; word cards stay on their players' phones.

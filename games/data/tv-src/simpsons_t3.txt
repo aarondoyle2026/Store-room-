@@ -1,7 +1,7 @@
 Julie Kavner
 Nancy Cartwright
 Yeardley Smith
-Hank Azaria
+Alf Clausen
 Harry Shearer
 Phil Hartman
 Kelsey Grammer
@@ -21,13 +21,13 @@ Film Roman
 Konami arcade game
 Michael Jackson
 Dustin Hoffman
-Danny DeVito
+Simpsorama
 Albert Brooks
 Meryl Streep
 Johnny Cash
-Leonard Nimoy
+The Ramones
 Conan O'Brien
-Buzz Aldrin
+Spinal Tap
 George H. W. Bush
 John Waters
 Paul and Linda McCartney
@@ -44,11 +44,11 @@ Tony Blair
 J. K. Rowling
 Ricky Gervais
 Thomas Pynchon
-Winona Ryder
+Life in Hell
 Rodney Dangerfield
 Beverly D'Angelo
 Michelle Pfeiffer
-Elon Musk
+The Simpsons Guy
 Lady Gaga
 Darryl Strawberry
 Ken Griffey Jr
@@ -92,7 +92,7 @@ The DMV
 Fudd beer
 Krusty Burger's Ribwich
 The Clogger
-The Krusty Partially Gelatinated Non-Dairy Gum-Based Beverage
+Krusty Partially Gelatinated Gum-Based Beverage
 Krusty's pacemaker
 Hyman Krustofsky
 H.M.S. Pinafore
