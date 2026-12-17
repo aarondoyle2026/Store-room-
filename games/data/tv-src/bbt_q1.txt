@@ -1,0 +1,76 @@
+e|Which main character wears thick-rimmed glasses?|Leonard|Sheldon|Howard|Raj
+e|Who works as a waitress at the Cheesecake Factory alongside Penny while finishing her PhD?|Bernadette|Amy|Priya|Leslie
+e|Which piece of equipment did Howard design for the International Space Station?|A toilet|A robotic arm|A telescope|A solar panel
+e|Which 'Science Guy' guest-stars as himself?|Bill Nye|Brian Cox|Carl Sagan|Michio Kaku
+e|Which Apple co-founder has a cameo at the Cheesecake Factory?|Steve Wozniak|Steve Jobs|Tim Cook|Bill Gates
+e|Which actor famous as the 1960s Batman attends Sheldon's birthday party?|Adam West|Michael Keaton|George Clooney|Val Kilmer
+e|Which Microsoft founder visits Penny's company?|Bill Gates|Paul Allen|Steve Ballmer|Satya Nadella
+e|Which comic-book legend serves Sheldon with a restraining order?|Stan Lee|Jack Kirby|Frank Miller|Alan Moore
+e|Which main character cannot drive for most of the series?|Sheldon|Leonard|Howard|Penny
+e|Which online game is Penny addicted to in 'The Barbarian Sublimation'?|Age of Conan|World of Warcraft|EverQuest|RuneScape
+e|What is Sheldon's World of Warcraft character called?|Sheldor the Conqueror|Cooper the Great|Shelbo the Wise|Lord Sheldonius
+e|Which phone assistant does Raj fall for?|Siri|Alexa|Cortana|Google Assistant
+e|Which hobby does Howard perform at children's parties?|Magic tricks|Juggling|Balloon modelling|Puppetry
+e|What happens to Stuart's comic-book store in season six?|It burns down|It floods|It is sold to Sheldon|It moves to Texas
+e|How does Sheldon like his spaghetti?|With cut-up hot dogs|With meatballs|With ketchup only|Without sauce
+e|What is Sheldon's weekly 'Anything Can Happen' night?|Thursday|Monday|Friday|Sunday
+e|Who gets Penny her pharmaceutical sales job?|Bernadette|Amy|Leonard|Howard's mother
+e|Which comic-shop owner does Penny briefly date in season two?|Stuart|Kripke|Bert|Wil Wheaton
+e|What is the opening line of the theme song?|Our whole universe was in a hot, dense state|In the beginning there was nothing|Once upon a time in space|Fourteen billion years ago
+e|Which 1990s sitcom featured Johnny Galecki, Sara Gilbert and Laurie Metcalf?|Roseanne|Home Improvement|Full House|Frasier
+e|Which 1990s sitcom starred Mayim Bialik in the title role?|Blossom|Clarissa Explains It All|Sabrina|Moesha
+e|Which quiz show did Mayim Bialik later host?|Jeopardy!|Wheel of Fortune|Family Feud|Who Wants to Be a Millionaire?
+e|Which earlier sitcom starred Kaley Cuoco as Bridget Hennessy?|8 Simple Rules|That '70s Show|Malcolm in the Middle|Reba
+e|Which animated antiheroine does Kaley Cuoco voice in her own series?|Harley Quinn|Catwoman|Poison Ivy|Wonder Woman
+e|Which later thriller series starred Kaley Cuoco as an air stewardess?|The Flight Attendant|Flightplan|Jet Lag|Turbulence
+e|Which Chuck Lorre sitcom starred Charlie Sheen?|Two and a Half Men|Mom|Mike & Molly|Dharma & Greg
+e|Which actor's decision to move on was the main reason the show ended?|Jim Parsons|Johnny Galecki|Kaley Cuoco|Kunal Nayyar
+e|Who plays Leonard's father Alfred?|Judd Hirsch|Alan Alda|Danny DeVito|Richard Dreyfuss
+e|Who plays Penny's mother Susan?|Katey Sagal|Lea Thompson|Kathy Bates|Christine Baranski
+e|Who plays Penny's brother Randall?|Jack McBrayer|Jim Rash|Matt Walsh|Thomas Lennon
+e|Which British comedian plays Dave, whom Amy dates during her break-up with Sheldon?|Stephen Merchant|Ricky Gervais|Simon Pegg|Matt Lucas
+e|Which Star Wars voice actor spends a day with Sheldon in 'The Convention Conundrum'?|James Earl Jones|Mark Hamill|Harrison Ford|Anthony Daniels
+e|Which tech billionaire is seen serving food at a Thanksgiving soup kitchen?|Elon Musk|Jeff Bezos|Mark Zuckerberg|Bill Gates
+e|Which Apollo 11 astronaut makes a cameo appearance?|Buzz Aldrin|Neil Armstrong|Michael Collins|John Glenn
+e|Which 'Terminator: The Sarah Connor Chronicles' star meets the guys on a train?|Summer Glau|Lena Headey|Jessica Lucas|Natalie Martinez
+e|Which 'Battlestar Galactica' actress appears in Howard's fantasy?|Katee Sackhoff|Tricia Helfer|Grace Park|Mary McDonnell
+e|Which author tweets a photo of Stuart's shop, boosting its sales?|Neil Gaiman|Stephen King|George R. R. Martin|J. K. Rowling
+e|Who plays Raj's sister Priya?|Aarti Mann|Mindy Kaling|Priyanka Chopra|Archie Panjabi
+e|What is Priya's profession?|Lawyer|Doctor|Engineer|Teacher
+e|Which main character has a robotic arm get stuck on him, needing a trip to A&E?|Howard|Raj|Leonard|Sheldon
+h|What does Sheldon call his game of imagining alternative worlds?|Counterfactuals|Paradoxes|Parallels|What-Ifs
+h|During the Arctic expedition, what do Leonard, Howard and Raj secretly fake to keep Sheldon happy?|His data|His rations|His diary|His sleep schedule
+h|How long is the gang's Arctic expedition meant to last?|Three months|Three weeks|Six months|One year
+h|What do the guys bounce a laser off in 'The Lunar Excitation'?|A reflector left on the Moon|A satellite|The International Space Station|Mars
+h|What is the name of Howard's battle robot?|M.O.N.T.E.|R.O.S.C.O.E.|The Kripke Krippler|Robo-Wolowitz
+h|What is the name of Kripke's battle robot?|The Kripke Krippler|The Barry Basher|M.O.N.T.E.|Kripke Kong
+h|What does Sheldon buy so that his gift will match whatever Penny gives him?|Several bath-item gift baskets|A dozen comic books|A box of chocolates in every size|Gift cards in every amount
+h|In 'The Einstein Approximation', where does Sheldon take a menial job to help him think?|The Cheesecake Factory|The comic-book store|A car wash|The Caltech post room
+h|On which occasion do Sheldon and Amy first sleep together?|Amy's birthday|Their wedding night|Valentine's Day|New Year's Eve
+h|What is Leonard's father's profession?|Anthropologist|Psychiatrist|Physicist|Dentist
+h|Leonard's father Alfred hits it off with whose mother?|Sheldon's|Howard's|Raj's|Penny's
+h|What does Sheldon call his late grandfather?|Pop-Pop|Grandpa Cooper|Papaw|Grandpappy
+h|What business does Sheldon's brother Georgie run as an adult?|Tyre shops|A car dealership|A bar|A gym
+h|Besides waitressing, what other job does Penny do at the Cheesecake Factory?|Bartender|Manager|Chef|Hostess
+h|Penny lands a small part on which real crime drama?|NCIS|CSI|Law & Order|Criminal Minds
+h|Who hacks Sheldon's World of Warcraft account?|Todd Zarnecki|Barry Kripke|Bert Kibbler|Stuart Bloom
+h|Which emotion-purging Vulcan ritual does Sheldon attempt after Amy breaks up with him?|Kolinahr|Pon farr|Kal-if-fee|Tal-shaya
+h|Which ex-girlfriend of Leonard turns out to be a North Korean spy?|Joyce Kim|Stephanie Barnett|Leslie Winkle|Dennis Kim
+h|Which Nobel-winning physicist plays himself in season twelve?|Kip Thorne|Peter Higgs|Steven Weinberg|Richard Feynman
+h|Which theoretical physicist and author does Sheldon heckle at a book signing?|Brian Greene|Lawrence Krauss|Sean Carroll|Michio Kaku
+h|Which 'Science Friday' host interviews Sheldon on the radio?|Ira Flatow|Ira Glass|Terry Gross|Neil Conan
+h|How many episodes of The Big Bang Theory were made?|279|236|201|312
+h|Leonard and Sheldon's first names honour which TV producer?|Sheldon Leonard|Leonard Sheldon|Norman Lear|Garry Marshall
+h|In the unaired pilot, what was the female lead called?|Katie|Penny|Kelly|Gilda
+h|What is the title of the series finale?|The Stockholm Syndrome|The Nobel Excitation|The Final Approximation|The Big Bang Conclusion
+h|In which city was Kunal Nayyar born?|London|New Delhi|Mumbai|Toronto
+h|Which Oscar-nominated film features Jim Parsons as NASA engineer Paul Stafford?|Hidden Figures|Apollo 13|First Man|The Martian
+h|Which Meryl Streep film features Simon Helberg as pianist Cosmé McMoon?|Florence Foster Jenkins|The Devil Wears Prada|Julie & Julia|Into the Woods
+h|Which festive film features a young Johnny Galecki as Rusty Griswold?|Christmas Vacation|Home Alone|Elf|Jingle All the Way
+h|Which UCLA physicist was the show's science consultant?|David Saltzberg|Brian Cox|Sean Carroll|Michio Kaku
+h|What did the main cast reportedly earn per episode in the later seasons?|$1 million|$100,000|$250,000|$5 million
+h|The original cast took pay cuts to increase the salaries of which two actresses?|Mayim Bialik and Melissa Rauch|Kaley Cuoco and Sara Gilbert|Laurie Metcalf and Christine Baranski|Mayim Bialik and Kaley Cuoco
+h|What does Chuck Lorre display for a split second at the end of each episode?|A vanity card|A blooper|A cast photo|A physics equation
+h|What breed is Raj's dog Cinnamon?|Yorkshire terrier|Chihuahua|Pomeranian|Shih Tzu
+h|What is the name of Raj's girlfriend, a screenwriter, in season nine?|Claire|Emily|Lucy|Anu
+h|How old was Howard when his father left?|11|5|16|8
