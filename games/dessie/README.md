@@ -62,4 +62,6 @@ The show material lives only in `games/data/tv-*.js` and **replaces** the older 
 
 `games/data/tv-src/` holds the plain-text sources (`<show>_q*.txt` as `e|h|question|correct|wrong|wrong|wrong`, `<show>_t*.txt` one term per line, `<show>_p8.txt` the PR #8 rows kept after review). `games/dessie/fixtures/tv-retired.json` lists the retired pre-PR #8 material; the tests check no refreshed question stem or card repeats it.
 
+Hit the Buzzer (`/quizshow/`) uses the same quiz rows: `quizshow/index.html` loads the three data files before `questions.js`, which fills its `friends` and `bbt` decks and adds `simpsons` after them (400 questions each). Its retired show questions are removed; a missing data file withdraws that deck.
+
 Correct answers remain private until their normal game reveal; word cards stay on their players' phones.
