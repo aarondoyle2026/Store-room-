@@ -1,0 +1,58 @@
+e|How does Troy McClure introduce himself?|'You may remember me from...'|'Hi, everybody!'|'Hey hey!'|'Oh yeah!'
+e|Which line does Lisa use when storming off?|If anyone wants me, I'll be in my room|I'm going to my room forever|Nobody understands me|Goodbye, cruel world
+e|What does Homer shout before strangling Bart?|Why you little...!|D'oh!|Eat my shorts!|Get here, boy!
+e|What does Marge affectionately call Homer?|Homie|Homey-bear|Hommy|Mr Simpson
+e|How does Nelson often say goodbye?|Smell ya later|See ya, sucker|Ha-ha, bye|Later, loser
+e|Which prank-call name does Moe shout across the bar, asking for 'Amanda ___'?|Hugginkiss|Hugnkiss|Kissinger|Lovejoy
+e|Which lawyer advertises 'Works on contingency? No, money down!'?|Lionel Hutz|Blue-Haired Lawyer|Gil|Roy Snyder
+e|Who says 'I bent my Wookiee'?|Ralph Wiggum|Milhouse|Martin|Database
+e|What does Milhouse shout when things finally go his way?|Everything's coming up Milhouse!|Milhouse rules!|Thrillhouse!|Woo-hoo!
+e|What is Springfield's newspaper called?|The Springfield Shopper|The Springfield Times|The Daily Springfield|The Springfield Herald
+e|What is Springfield's Italian restaurant called?|Luigi's|Mario's|Pino's|Gino's
+e|What colour is Homer's car?|Pink|Red|Blue|Green
+e|Who is the school's music teacher?|Mr Largo|Mr Bergstrom|Mr Frink|Mr Hoover
+e|Rainier Wolfcastle is a parody of which actor?|Arnold Schwarzenegger|Sylvester Stallone|Jean-Claude Van Damme|Bruce Willis
+e|Drederick Tatum is a parody of which boxer?|Mike Tyson|Muhammad Ali|George Foreman|Evander Holyfield
+e|Where do Patty and Selma work?|The DMV|The post office|The library|The police station
+e|What is Selma's adopted daughter called?|Ling|Lily|Mai|Lin
+h|What is Lisa's teacher's surname?|Hoover|Krabappel|Largo|Pryor
+h|What is Miss Hoover's first name?|Elizabeth|Edna|Helen|Doris
+h|In the Be Sharps, who replaces Chief Wiggum?|Barney|Lenny|Moe|Ned Flanders
+h|What is Carl's surname?|Carlson|Leonard|Gumble|Mann
+h|What is Otto's surname?|Mann|Moleman|Muntz|Gumble
+h|What is Groundskeeper Willie's surname?|MacDougal|MacGregor|McCallister|Mackenzie
+h|What is Dr Hibbert's first name?|Julius|Nick|Marvin|Clarence
+h|What is Kent Brockman's real name?|Kenny Brocklestein|Kent Brockmann|Kenneth Brockwell|Ken Bronski
+h|What is Professor Frink's first name?|John|Jerry|Joe|Jonathan
+h|How old does Hans Moleman claim to be?|31|99|65|104
+h|What is Cletus's wife called?|Brandine|Brandy|Bernice|Belle
+h|What is Sideshow Mel's real name?|Melvin Van Horne|Mel Terwilliger|Mel Krustofsky|Melvin Moleman
+h|Which channel shows Bumblebee Man?|Channel Ocho|Channel 6|KBBL|Channel 12
+h|From which planet do Kang and Kodos come?|Rigel VII|Omicron Persei 8|Kolob|Mars
+h|What is Fat Tony's real name?|Marion Anthony D'Amico|Anthony Fattolini|Tony Corleone|Anthony Soprano
+h|What is Kearney's surname?|Zzyzwicz|Muntz|Jones|Starbeam
+h|What is Dolph's surname?|Starbeam|Zzyzwicz|Jones|Shapiro
+h|What IQ is Homer said to have?|55|105|85|35
+h|Which university did Mr Burns attend?|Yale|Harvard|Princeton|Springfield University
+h|Who is the school's guidance counsellor?|Dr J. Loren Pryor|Dr Marvin Monroe|Dr Hibbert|Mr Largo
+h|What are the call letters of Springfield's radio station?|KBBL|KSPR|WKRP|KZOO
+h|Who was principal of Springfield High when Homer was a student?|Principal Dondelinger|Principal Skinner|Principal Chalmers|Principal Hutz
+h|Which nonsense word does Professor Frink often blurt?|Glavin|Cromulent|Meh|Yoink
+h|Which tattoo does Sideshow Bob have?|Die Bart Die|Bart Must Die|I Hate Krusty|Mother
+h|In which year did the first Treehouse of Horror air?|1990|1989|1992|1995
+h|Who voices Comic Book Guy?|Hank Azaria|Harry Shearer|Dan Castellaneta|Phil Hartman
+h|Who voices Milhouse?|Pamela Hayden|Nancy Cartwright|Tress MacNeille|Yeardley Smith
+h|Who voices Agnes Skinner?|Tress MacNeille|Julie Kavner|Marcia Wallace|Maggie Roswell
+h|Which voice actor plays Grampa, Barney and Krusty?|Dan Castellaneta|Hank Azaria|Harry Shearer|Phil Hartman
+h|Who voices Dr Hibbert and Lenny?|Harry Shearer|Hank Azaria|Dan Castellaneta|Phil Hartman
+h|Who voices Patty and Selma?|Julie Kavner|Tress MacNeille|Yeardley Smith|Marcia Wallace
+h|Who voiced Bleeding Gums Murphy?|Ron Taylor|Barry White|Ray Charles|B.B. King
+h|Who voiced Lurleen Lumpkin?|Beverly D'Angelo|Dolly Parton|Reba McEntire|Michelle Pfeiffer
+h|Which band appears in 'Homerpalooza'?|The Smashing Pumpkins|Nirvana|Pearl Jam|Radiohead
+h|Which Star Wars actor appears in 'Mayored to the Mob'?|Mark Hamill|Harrison Ford|Carrie Fisher|Billy Dee Williams
+h|Which physicist guest-stars in 'They Saved Lisa's Brain'?|Stephen Hawking|Carl Sagan|Neil deGrasse Tyson|Richard Feynman
+h|Which tech billionaire appears in 'The Musk Who Fell to Earth'?|Elon Musk|Bill Gates|Jeff Bezos|Steve Jobs
+h|Which UK prime minister appears in 'The Regina Monologues'?|Tony Blair|John Major|Gordon Brown|Margaret Thatcher
+h|Which British comedian wrote and guest-starred in 'Homer Simpson, This Is Your Wife'?|Ricky Gervais|Stephen Merchant|Eddie Izzard|Simon Pegg
+h|Which reclusive novelist appears with a paper bag on his head?|Thomas Pynchon|J. D. Salinger|Cormac McCarthy|Harper Lee
+h|Besides Spider-Pig, what name does Homer give his pig in The Simpsons Movie?|Plopper|Porky|Hammy|Pinky

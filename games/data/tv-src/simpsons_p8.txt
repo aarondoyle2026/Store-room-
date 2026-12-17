@@ -1,0 +1,95 @@
+e|What is the name of Homer and Marge's eldest child?|Bart|Todd|Rod|Ralph
+e|What is the name of the youngest Simpson child?|Maggie|Lisa|Ling|Janey
+e|What colour is Marge's tall beehive hair?|Blue|Purple|Green|Pink
+e|Who is Bart's blue-haired best friend?|Milhouse Van Houten|Martin Prince|Nelson Muntz|Ralph Wiggum
+e|Who is Springfield's police chief?|Clancy Wiggum|Eddie|Lou|Joe Quimby
+e|Which exclamation is Homer's best-known expression of frustration?|D'oh!|Bazinga!|Cowabunga, dude!|Good grief!
+e|Which cheeky catchphrase is strongly associated with Bart?|Eat my shorts!|Excellent!|Okily-dokily!|Hi, everybody!
+e|Which former television sidekick repeatedly tries to kill Bart?|Sideshow Bob|Sideshow Mel|Krusty the Clown|Mr Teeny
+e|Which Scottish character works as the school's groundskeeper?|Willie|Otto|Lenny|Kirk
+e|Who drives the Springfield school bus?|Otto Mann|Barney Gumble|Hans Moleman|Snake Jailbird
+e|Who teaches Bart's class in many classic episodes?|Edna Krabappel|Elizabeth Hoover|Doris Freedman|Helen Lovejoy
+e|Which school bully is known for his 'Ha-ha!' laugh?|Nelson Muntz|Martin Prince|Ralph Wiggum|Milhouse Van Houten
+e|What does Maggie usually have in her mouth?|A dummy or pacifier|A whistle|A lollipop|A kazoo
+e|What is Grampa Simpson's first name?|Abraham|Clancy|Jasper|Seymour
+e|What is the first name of Homer's mother?|Mona|Edna|Jacqueline|Agnes
+e|What was Marge's surname before she married Homer?|Bouvier|Van Houten|Krustofsky|Powell
+e|What are the first names of Marge's twin sisters?|Patty and Selma|Sherri and Terri|Agnes and Edna|Helen and Maude
+e|Which of Homer's drinking friends is known for his loud belches?|Barney Gumble|Ned Flanders|Kent Brockman|Martin Prince
+e|Which pair are Homer's regular workmates and friends?|Lenny and Carl|Rod and Todd|Eddie and Lou|Kirk and Luann
+e|Which school do Bart and Lisa attend?|Springfield Elementary|Springfield High|West Springfield High|Shelbyville Academy
+e|Where does Bart make many of his prank telephone calls?|Moe's Tavern|The police station|The town hall|The retirement home
+e|Which fast-food chain carries Krusty's name?|Krusty Burger|Krusty Chicken|Krusty Pizza|Krusty Taco
+e|What is the name of the Simpsons' greyhound?|Santa's Little Helper|Snowball II|Laddie|Stampy
+e|In classic 1990s episodes, what is the name of the Simpsons' black cat?|Snowball II|Snowball I|Cinnamon|Pinchy
+e|Which violent cartoon do Bart and Lisa watch on Krusty's show?|Itchy and Scratchy|Tom and Jerry|The Road Runner Show|Happy Tree Friends
+e|What kind of animal is Itchy?|Mouse|Cat|Rabbit|Squirrel
+e|Which Simpson child becomes a vegetarian?|Lisa|Bart|Maggie|Homer
+e|What is the title of the show's recurring Halloween specials?|Treehouse of Horror|Springfield After Dark|Nightmare on Evergreen Terrace|Krusty's Creepy Carnival
+e|Which pair of green aliens regularly appear in the Halloween specials?|Kang and Kodos|Itchy and Scratchy|Lenny and Carl|Rod and Todd
+e|Which character is associated with the complaint 'Worst episode ever'?|Comic Book Guy|Kent Brockman|Professor Frink|Troy McClure
+e|Who is Springfield's mayor?|Joe Quimby|Montgomery Burns|Seymour Skinner|Clancy Wiggum
+e|Which Springfield doctor is known for his distinctive chuckle?|Dr Hibbert|Dr Nick Riviera|Dr Marvin Monroe|Professor Frink
+e|Which doctor greets people with 'Hi, everybody!'?|Dr Nick Riviera|Dr Hibbert|Dr Marvin Monroe|Dr Colossus
+e|Which Springfield scientist is known for his strange inventions?|Professor Frink|Seymour Skinner|Kent Brockman|Lionel Hutz
+e|Who is Springfield's best-known television news anchor?|Kent Brockman|Troy McClure|Arnie Pye|Rainier Wolfcastle
+e|What is Troy McClure's profession?|Actor|Lawyer|Doctor|Police officer
+e|Which school superintendent frequently loses patience with Principal Skinner?|Gary Chalmers|Dewey Largo|Clancy Wiggum|Joe Quimby
+e|Which classmate of Lisa's is Chief Wiggum's son?|Ralph|Martin|Milhouse|Nelson
+e|Which jazz musician becomes a mentor to Lisa?|Bleeding Gums Murphy|Krusty the Clown|Dewey Largo|Disco Stu
+e|What is the Kwik-E-Mart's colourful frozen drink called?|Squishee|Slurm|Buzz Cola|Flaming Moe
+e|Which piece of furniture is central to the changing gag at the end of the opening titles?|The couch|The kitchen table|Bart's bed|Homer's hammock
+e|Which icing-covered, ring-shaped treat is Homer regularly shown eating?|Doughnuts|Bagels|Pretzels|Onion rings
+e|Which character often steeples his fingers and says 'Excellent'?|Mr Burns|Principal Skinner|Chief Wiggum|Comic Book Guy
+e|What kind of animal is Blinky, the three-eyed creature?|Fish|Frog|Lizard|Turtle
+e|What is the name of Reverend Lovejoy's wife?|Helen|Maude|Luann|Agnes
+e|Which family member writes lines on a blackboard during the opening titles?|Bart|Lisa|Homer|Maggie
+h|What does the J in Homer J. Simpson stand for?|Jay|James|John|Joseph
+h|In 'The Principal and the Pauper', what is revealed as Principal Skinner's original name?|Armin Tamzarian|Cecil Terwilliger|Guy Incognito|Artie Ziff
+h|Which company recruits Homer in 'You Only Move Twice'?|Globex Corporation|Powell Motors|Duff Brewing|Krustyco
+h|Who is Homer's unusually friendly new boss in 'You Only Move Twice'?|Hank Scorpio|Herb Powell|Artie Ziff|Lyle Lanley
+h|In 'You Only Move Twice', where do the Simpsons move for Homer's new job?|Cypress Creek|Capital City|Shelbyville|North Haverbrook
+h|What is Sideshow Bob's surname?|Terwilliger|Krustofsky|Albertson|Van Houten
+h|What is the first name of Sideshow Bob's brother?|Cecil|Clancy|Cletus|Carl
+h|Who sells Springfield a monorail in 'Marge vs. the Monorail'?|Lyle Lanley|Hank Scorpio|Lionel Hutz|Troy McClure
+h|Who says that he was saying 'Boo-urns' during Mr Burns's film screening?|Hans Moleman|Jasper Beardly|Grampa Simpson|Barney Gumble
+h|Which Beatle appears in 'Homer's Barbershop Quartet'?|George Harrison|Paul McCartney|Ringo Starr|John Lennon
+h|What is the name of Homer's barbershop quartet?|The Be Sharps|The Pin Pals|The Party Posse|Sadgasm
+h|What is the name of Krusty's rabbi father?|Hyman Krustofsky|Marvin Monroe|Abe Simpson|Jasper Beardly
+h|What is Krusty the Clown's real first name?|Herschel|Herbert|Harold|Horatio
+h|What is Comic Book Guy's real name?|Jeff Albertson|Arnie Pye|Gil Gunderson|Dewey Largo
+h|What does Moe call his short-lived family restaurant?|Uncle Moe's Family Feedbag|Moe's House of Pancakes|The Frying Dutchman|The Happy Sumo
+h|What medicine is the secret ingredient in Homer's Flaming Homer drink?|Cough syrup|Antacid|Aspirin|Eye drops
+h|Which secret society does Homer join in 'Homer the Great'?|The Stonecutters|The Ancient Mystic Society of No Homers|The Flying Hellfish|The Movementarians
+h|What title is used by the leader of the Stonecutters?|Number One|The Grand Nagus|The Leader|The Great Exalted Ruler
+h|What does Bart name the elephant he wins in a radio contest?|Stampy|Laddie|Pinchy|Duncan
+h|What is the name of Krusty's small monkey companion?|Mr Teeny|Marcel|Mojo|Bobo
+h|In which country is the Mr Sparkle dishwashing product made?|Japan|South Korea|China|Singapore
+h|What is the first name of Homer's wealthy half-brother?|Herb|Hank|Artie|Kirk
+h|Which car company makes the disastrous vehicle called The Homer?|Powell Motors|Globex Corporation|Burns Motors|Duff Automotive
+h|What is the name of Ned Flanders's shop for left-handed customers?|The Leftorium|The Left Stop|Lefty's Emporium|The Wrong Hand
+h|Who is eventually revealed as the person who shot Mr Burns?|Maggie Simpson|Waylon Smithers|Barney Gumble|Sideshow Bob
+h|What product does Mr Burns make using trawled sea-life in 'The Old Man and the Lisa'?|Little Lisa's Slurry|Krusty's Fishy Bites|Duff's Ocean Feast|Captain McCallister's Catch
+h|Which sector of the nuclear power plant is Homer's usual workplace?|Sector 7-G|Sector 3-C|Sector 9-B|Sector 5-A
+h|In 'Lisa's First Word', what is Lisa's first word?|Bart|Homer|Marge|Daddy
+h|What word does Maggie say while alone in her cot at the end of 'Lisa's First Word'?|Daddy|Mummy|Bart|Lisa
+h|What does Homer call his pet lobster?|Pinchy|Stampy|Blinky|Mojo
+h|Homer's 'Spider-Pig' song in The Simpsons Movie parodies the theme for which superhero?|Spider-Man|Batman|Superman|Iron Man
+h|What is the name of Homer's bowling team?|The Pin Pals|The Be Sharps|The Isotopes|The Stonecutters
+h|Which amusement park do the Simpsons visit in an episode featuring murderous robot mascots?|Itchy and Scratchy Land|Krustyland|Duff Gardens|Mount Splashmore
+h|What loose garment does Homer wear after gaining weight in 'King-Size Homer'?|A muumuu|A kaftan and turban|A poncho|A dressing gown
+h|In 'Cape Feare', what surname are the Simpsons given in the witness relocation programme?|Thompson|Johnson|Anderson|Robinson
+h|Which operetta does Bart ask Sideshow Bob to perform in 'Cape Feare'?|H.M.S. Pinafore|The Pirates of Penzance|The Mikado|Trial by Jury
+h|What is the name of the ventriloquist's dummy who becomes Krusty's television rival?|Gabbo|Mr Teeny|Worker|Parasite
+h|What is the name of Bart's long-lost twin in 'The Thing and I' from Treehouse of Horror VII?|Hugo|Herb|Hubert|Hank
+h|What is the racehorse's name before Bart gives him the image of Furious D?|Duncan|Stampy|Laddie|Jasper
+h|Which cult does the family join in 'The Joy of Sect'?|The Movementarians|The Stonecutters|The Flying Hellfish|The Springfield Atoms
+h|What is the first name of Marge's mother?|Jacqueline|Agnes|Mona|Edna
+h|What catchphrase makes Bart a brief television star in 'Bart Gets Famous'?|I didn't do it|Eat my shorts|Don't have a cow, man|Ay caramba
+h|Which Beatle appears with his wife in 'Lisa the Vegetarian'?|Paul McCartney|George Harrison|Ringo Starr|John Lennon
+h|Which Beatle eventually replies to Marge's old fan letter in 'Brush with Greatness'?|Ringo Starr|Paul McCartney|George Harrison|John Lennon
+h|What is the name of Radioactive Man's sidekick?|Fallout Boy|Atomic Lad|Radiation Kid|Nuclear Boy
+h|Who plays Radioactive Man in the film made in Springfield?|Rainier Wolfcastle|Troy McClure|Krusty the Clown|Duffman
+h|Which country singer does Homer manage in 'Colonel Homer'?|Lurleen Lumpkin|Tabitha Vixx|Princess Penelope|Ginger Flanders
+h|What is the name of the giant doughnut-boy mascot in 'Attack of the 50-Foot Eyesores'?|Lard Lad|Big Boy|Duffman|Bumblebee Man
+h|What is the name of Mr Burns's childhood teddy bear?|Bobo|Hugsy|Mr Teeny|Mojo

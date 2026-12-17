@@ -1,0 +1,74 @@
+e|What colour is the Simpsons' skin?|Yellow|Orange|Green|Pink
+e|How many fingers do Simpsons characters have on each hand?|Four|Five|Three|Six
+e|What does Homer shout when he's delighted?|Woo-hoo!|Cowabunga!|Excellent!|Yippee!
+e|Which of Homer's friends trains alongside him for NASA in 'Deep Space Homer'?|Barney Gumble|Lenny Leonard|Carl Carlson|Moe Szyslak
+e|What job does Homer do in 'Mr Plow'?|Snow ploughing|Pizza delivery|Taxi driving|Window cleaning
+e|What is the name of Barney's rival ploughing business in 'Mr Plow'?|Plow King|Snow Kings|Barney's Blades|The Ice Man
+e|In 'Bart the Daredevil', what does Homer end up trying to jump on a skateboard?|Springfield Gorge|Lake Springfield|Mount Springfield|The dam
+e|What does Homer become in 'Homer at the Bat'?|A softball star|A boxer|A wrestler|A jockey
+e|Which family lives next door to the Simpsons?|The Flanders|The Van Houtens|The Wiggums|The Lovejoys
+e|What are Ned Flanders's sons called?|Rod and Todd|Bart and Milhouse|Sherri and Terri|Dolph and Kearney
+e|What is the name of Ned's first wife?|Maude|Edna|Helen|Luann
+e|Which character says 'Me fail English? That's unpossible'?|Ralph Wiggum|Milhouse|Nelson|Martin
+e|Which character says 'I'm Idaho!'?|Ralph Wiggum|Milhouse|Bart|Uter
+e|What is Milhouse's surname?|Van Houten|Prince|Muntz|Wiggum
+e|What does Bart write on the side of buildings as his graffiti tag?|El Barto|Bartman|Bart Rules|Ay Caramba
+e|What is Bart's superhero alter ego?|Bartman|Radioactive Bart|Captain Bart|Bart-Boy
+e|What is Bart's middle name?|Jojo|Jay|James|John
+e|What is Lisa's middle name?|Marie|Jane|Jacqueline|Mona
+e|What is Maggie's middle name?|Evelyn|Mona|Lisa|Jacqueline
+e|What is Marge's middle name?|Jacqueline|Mona|Evelyn|Patricia
+e|Which Springfield resident does Edna Krabappel marry?|Ned Flanders|Seymour Skinner|Moe Szyslak|Kirk Van Houten
+e|What is Selma's pet iguana called?|Jub-Jub|Chomper|Ziggy|Iggy
+e|What do Patty and Selma love to smoke?|Cigarettes|Cigars|Pipes|Nothing
+e|Which TV character do Patty and Selma adore?|MacGyver|Magnum|Columbo|Knight Rider
+e|Which hairstyle does Homer have?|Two hairs on top and a zigzag at the side|A quiff|A mohawk|A ponytail
+e|What does Mr Burns say when he unleashes his guard dogs?|Release the hounds|Get them, boys|Fetch, my pets|Attack, Smithers
+e|By which first name is Mr Burns usually known?|Montgomery|Charles|Waylon|Seymour
+e|How old is Mr Burns usually said to be?|104|78|92|150
+e|What is Smithers's first name?|Waylon|Wendell|Walter|Warren
+e|What does Apu say as customers leave the Kwik-E-Mart?|Thank you, come again|Have a nice day|Bye-bye now|Excellent
+e|How many children do Apu and Manjula have?|Eight|Two|Four|Six
+e|What is Apu's wife called?|Manjula|Priya|Lalita|Anjali
+e|What is the name of the bartender Homer drinks with, whose surname is Szyslak?|Moe|Lenny|Carl|Barney
+e|What does Moe sell to make his bar famous?|The Flaming Moe|Duff Lite|Squishees|Lard Lad doughnuts
+e|Which band performs 'Flaming Moe's' in the episode of that name?|Aerosmith|U2|The Ramones|The Who
+e|What does Chief Wiggum love to eat?|Doughnuts|Hot dogs|Pizza|Steak
+e|What are the names of Chief Wiggum's two officers?|Lou and Eddie|Lenny and Carl|Rod and Todd|Jimbo and Kearney
+e|Which bully wears a woolly hat?|Jimbo Jones|Nelson Muntz|Dolph|Kearney
+e|Which bully is famously older than he looks, with a beard and a son?|Kearney|Jimbo|Dolph|Nelson
+e|Who is the school's lunch lady?|Doris|Edna|Agnes|Luann
+e|Who is the nerdy student who loves to tell on others?|Martin Prince|Ralph Wiggum|Milhouse|Database
+e|What is the name of the Simpsons' local comic shop?|The Android's Dungeon|Comic Center|The Comic Vault|Krusty's Comics
+e|What is the name of the Springfield shopping mall's discount store?|Try-N-Save|Costington's|Monstromart|Leftorium
+e|Which channel news reporter Kent Brockman works for?|Channel 6|Channel 9|Channel 2|Channel 11
+e|Who is the Springfield lawyer who rarely wins?|Lionel Hutz|Blue-Haired Lawyer|Roy Snyder|Gil
+e|What do Lionel Hutz's business cards turn into when wet?|Sponges|Napkins|Paper planes|Bookmarks
+e|Which unlucky salesman says 'Ol' Gil'?|Gil Gunderson|Hans Moleman|Disco Stu|Cletus
+e|Which character is a hillbilly with many children?|Cletus|Gil|Jasper|Otto
+e|Which character says 'Disco Stu doesn't advertise'?|Disco Stu|Gil|Moe|Lenny
+e|Which character speaks only Spanish on his TV show?|Bumblebee Man|Duffman|Krusty|Sideshow Mel
+e|What is Duffman's catchphrase?|Oh yeah!|Woo-hoo!|Excellent!|Cowabunga!
+e|Which action star appears in 'McBain' films?|Rainier Wolfcastle|Troy McClure|Krusty|Drederick Tatum
+e|Who is Springfield's boxing champion?|Drederick Tatum|Rainier Wolfcastle|Moe|Snake
+e|Which criminal says 'Bye!' as he drives off?|Snake|Fat Tony|Sideshow Bob|Kearney
+e|Who is Springfield's mob boss?|Fat Tony|Legs|Louie|Johnny Tightlips
+e|What is the name of Springfield's rival town?|Shelbyville|Capital City|Ogdenville|North Haverbrook
+e|Who founded Springfield?|Jebediah Springfield|Shelbyville Manhattan|Abraham Simpson|Montgomery Burns
+e|What is Springfield's town motto?|A noble spirit embiggens the smallest man|In God we trust|Never give up|Strength through unity
+e|Which word, from Springfield's motto, does Lisa learn is 'perfectly cromulent'?|Embiggens|Cromulent|Unpossible|Craptacular
+e|Which TV network airs The Simpsons in the US?|Fox|NBC|CBS|ABC
+e|In which year did The Simpsons Movie come out?|2007|2003|2011|1999
+e|What does the town become trapped under in The Simpsons Movie?|A giant dome|An ice sheet|A cloud|A volcano
+e|What pet does Homer adopt in The Simpsons Movie?|A pig|A dog|A cat|A duck
+e|Which US state does the family flee to in The Simpsons Movie?|Alaska|Hawaii|Texas|Florida
+e|Who voices Homer Simpson?|Dan Castellaneta|Hank Azaria|Harry Shearer|Nancy Cartwright
+e|Who voices Marge Simpson?|Julie Kavner|Yeardley Smith|Tress MacNeille|Pamela Hayden
+e|Who voices Lisa Simpson?|Yeardley Smith|Nancy Cartwright|Julie Kavner|Tress MacNeille
+e|Which voice actor plays Mr Burns, Smithers and Ned Flanders?|Harry Shearer|Hank Azaria|Dan Castellaneta|Phil Hartman
+e|Which voice actor plays Moe, Apu and Chief Wiggum?|Hank Azaria|Harry Shearer|Dan Castellaneta|Phil Hartman
+e|Which comedian voiced Troy McClure and Lionel Hutz?|Phil Hartman|Kelsey Grammer|Jon Lovitz|Albert Brooks
+e|Which 'Frasier' star voices Sideshow Bob?|Kelsey Grammer|David Hyde Pierce|John Mahoney|Dan Castellaneta
+e|Which character does Nancy Cartwright voice besides Bart?|Nelson|Milhouse|Martin|Lisa
+e|What is the name of the Simpsons' town's baseball team?|The Springfield Isotopes|The Springfield Atoms|The Springfield Nukes|The Springfield Duffs
+e|What is the Springfield American football team called?|The Atoms|The Isotopes|The Nukes|The Shelbyvillians

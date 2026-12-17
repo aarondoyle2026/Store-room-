@@ -1,0 +1,44 @@
+e|Which office does Mr Burns run for in the Blinky episode?|Governor|Mayor|President|Senator
+e|What does Bart ruin in 'Bart vs. Thanksgiving'?|Lisa's centrepiece|The turkey|Grampa's dentures|The TV
+e|In 'Dead Putting Society', which game pits Bart against Todd Flanders?|Mini golf|Chess|Bowling|Spelling bee
+e|Which of Marge's sisters does Skinner date in 'Principal Charming'?|Patty|Selma|Both|Neither
+e|What is Grampa's girlfriend called in 'Old Money'?|Bea|Zelda|Mona|Agnes
+e|Whose life does Bart's rare blood save in 'Blood Feud'?|Mr Burns's|Grampa's|Smithers's|Krusty's
+e|Who buys the power plant in 'Burns Verkaufen der Kraftwerk'?|German investors|Japanese investors|Homer|Fat Tony
+e|Which dream land does Homer imagine in 'Burns Verkaufen der Kraftwerk'?|The Land of Chocolate|Doughnut Island|Beer Mountain|Candy Kingdom
+e|What does Homer help Bart build in 'Saturdays of Thunder'?|A soapbox racer|A treehouse|A robot|A go-kart track
+e|What career test result upsets Lisa in 'Separate Vocations'?|Homemaker|Police officer|Doctor|Clown
+e|Where does Marge escape to in 'Homer Alone'?|Rancho Relaxo|Duff Gardens|Shelbyville Spa|Lake Springfield
+e|What name does Bart use in fake love letters to Mrs Krabappel?|Woodrow|Bartholomew|Seymour|Ned
+e|Which film is Bart banned from seeing until adulthood?|Itchy & Scratchy: The Movie|McBain: The Movie|Radioactive Man|The Krusty Story
+e|Where does Selma take Bart and Lisa in 'Selma's Choice'?|Duff Gardens|Itchy & Scratchy Land|Mount Splashmore|Krustyland
+e|What does Lisa's Valentine card to Ralph say?|I choo-choo-choose you|Bee mine|You're dino-mite|Owl always love you
+e|Under whose name do Bart and Lisa submit an Itchy & Scratchy script?|Grampa's|Homer's|Krusty's|Milhouse's
+e|Which singer helps save the snakes on Whacking Day?|Barry White|Barry Manilow|Tom Jones|Lionel Richie
+e|Why is Marge sent to prison in 'Marge in Chains'?|She forgot to pay for a bottle of bourbon|She crashed the car|She punched Mr Burns|She lied in court
+e|What does Bart join after a Squishee binge?|The Junior Campers|The army|A biker gang|The Stonecutters
+e|What does Springfield legalise in '$pringfield'?|Gambling|Fireworks|Beer at school|Graffiti
+e|Who does Mr Burns choose as his heir in 'Burns' Heir'?|Bart|Smithers|Lisa|Homer
+e|Which critic from another cartoon judges Springfield's film festival?|Jay Sherman|Roger Ebert|Barry Norman|Comic Book Guy
+e|What does Mr Burns want to make from the greyhound puppies?|A tuxedo|A coat|Slippers|A rug
+e|Who looks after the Simpson children when they're taken into foster care?|The Flanders|Patty and Selma|Grampa|The Van Houtens
+e|Which designer suit does Marge find at the outlet store?|Chanel|Gucci|Prada|Versace
+e|What does Krusty fake to escape his tax debts?|His own death|A kidnapping|Amnesia|A move to Mexico
+e|What song do the Maison Derrière performers sing in 'Bart After Dark'?|We Put the Spring in Springfield|Springfield, Springfield|See My Vest|Baby on Board
+e|Which bully does Lisa date in 'Lisa's Date with Density'?|Nelson|Jimbo|Kearney|Dolph
+e|Which TV agents investigate Homer's alien sighting in 'The Springfield Files'?|Mulder and Scully|Starsky and Hutch|Cagney and Lacey|Crockett and Tubbs
+e|Which Mary Poppins-like nanny comes to look after the Simpsons?|Shary Bobbins|Mary Bobbins|Sherry Poppins|Nanny McFee
+e|What secret identity does Homer adopt during Springfield's prohibition?|The Beer Baron|The Duff Avenger|Mr X|Max Power
+e|What is Apu's surname?|Nahasapeemapetilon|Nahasapetilon|Nahasa|Peemapetilon
+e|Which job does Marge take in 'Realty Bites'?|Estate agent|Teacher|Cop|Pretzel seller
+e|Which novel is parodied when the kids are stranded in 'Das Bus'?|Lord of the Flies|Robinson Crusoe|Treasure Island|Swiss Family Robinson
+e|Which job does Homer win in 'Trash of the Titans'?|Sanitation commissioner|Mayor|Fire chief|Power plant manager
+e|Which band appears in 'Trash of the Titans'?|U2|Aerosmith|The Ramones|Spinal Tap
+e|Which mountain does Homer climb in the episode 'King of the Hill'?|The Murderhorn|Mount Springfield|The Matterhorn|Everest
+e|What colour is Marge's dress?|Green|Red|Blue|Purple
+e|What colour is Lisa's dress?|Orange-red|Blue|Green|Yellow
+e|What colour is Bart's T-shirt?|Orange-red|Blue|Green|Yellow
+e|What is written on the blackboard at the start of each episode?|Lines Bart has to copy|The episode title|Homer's to-do list|A joke from Krusty
+h|Who claims to have created Itchy in 'The Day the Violence Died'?|Chester J. Lampwick|Roger Meyers Sr|Walt Disney|Krusty
+h|Which musical does Troy McClure star in?|Stop the Planet of the Apes, I Want to Get Off!|Oh, Streetcar!|Kamp Krusty: The Musical|Monorail!
+h|Where do Bart and his friends drive in 'Bart on the Road'?|Knoxville|Capital City|Branson|Las Vegas
